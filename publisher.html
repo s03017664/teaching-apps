@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="zh-HK"><head>
+<html lang="zh-HK">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#1e3a8a">
@@ -7,9 +8,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="HTML一鍵變網址">
-<link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22HTML%20%E4%B8%80%E9%8D%B5%E8%AE%8A%E7%B6%B2%E5%9D%80%20Pro%22%2C%22short_name%22%3A%22%E4%B8%80%E9%8D%B5%E8%AE%8A%E7%B6%B2%E5%9D%80%22%2C%22display%22%3A%22standalone%22%2C%22theme_color%22%3A%22%231e3a8a%22%2C%22background_color%22%3A%22%23eef2f7%22%7D">
+<link rel="manifest" href='data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22HTML%20%E4%B8%80%E9%8D%B5%E8%AE%8A%E7%B6%B2%E5%9D%80%20Pro%22%2C%22short_name%22%3A%22%E4%B8%80%E9%8D%B5%E8%AE%8A%E7%B6%B2%E5%9D%80%22%2C%22display%22%3A%22standalone%22%2C%22theme_color%22%3A%22%231e3a8a%22%2C%22background_color%22%3A%22%23eef2f7%22%7D'>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='43' font-size='32' text-anchor='middle'%3E%F0%9F%9A%80%3C/text%3E%3C/svg%3E">
-<title>HTML 一鍵變網址 Pro v2.0.1｜跨裝置互動教學平台發布庫</title>
+<title>HTML 一鍵變網址 Pro v2.1.0｜跨裝置互動教學平台發布庫</title>
 <style>
   :root {
     --bg: #eef2f7;
@@ -690,6 +691,40 @@
     flex-wrap: wrap;
     gap: 10px;
   }
+  .history-list.hide-urls .history-url { display: none; }
+  .history-item.pinned {
+    border-color: #fbbf24;
+    background: linear-gradient(180deg, #fffbeb 0%, #f8fafc 100%);
+  }
+  body.dark .history-item.pinned {
+    border-color: #d97706;
+    background: linear-gradient(180deg, rgba(217, 119, 6, 0.16) 0%, #1e293b 100%);
+  }
+  .btn-pin {
+    background: transparent;
+    border: 1.5px solid var(--border);
+    color: var(--text-muted);
+    padding: 5px 9px;
+    font-size: 0.77rem;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .btn-pin.active {
+    background: #fef3c7;
+    border-color: #f59e0b;
+    color: #b45309;
+  }
+  body.dark .btn-pin.active {
+    background: rgba(245, 158, 11, 0.22);
+    color: #fcd34d;
+  }
+  .badge.system-guard {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    font-size: 0.72rem;
+  }
   .history-url {
     font-size: 0.78rem;
     color: var(--primary);
@@ -820,13 +855,13 @@
   <header>
     <div class="header-top">
       <div class="brand">
-        <h1>🚀 HTML 一鍵變網址 Pro <span class="pro-tag">v2.0.1</span></h1>
+        <h1>🚀 HTML 一鍵變網址 Pro <span class="pro-tag">v2.1.0</span></h1>
         <p>Gemini Canvas 互動教學平台發布庫｜電腦上載・手機即時同步・跨 Android / iOS</p>
       </div>
       <div class="header-actions">
         <button type="button" class="status-pill" id="btnToggleSetup">
-          <span class="dot online" id="statusDot"></span>
-          <span id="statusLabel">@s03017664/teaching-apps</span>
+          <span class="dot" id="statusDot"></span>
+          <span id="statusLabel">未連線（按此設定）</span>
         </button>
         <button type="button" class="status-pill" id="btnOpenSyncModal">📱 手機同步 / 裝 App</button>
         <button type="button" class="status-pill" id="btnToggleTheme" title="切換深色/淺色模式">🌙 深色</button>
@@ -835,14 +870,14 @@
     </div>
     <div class="sync-strip">
       <div class="sync-meta">
-        <span id="syncStatusText">🟢 雲端實時同步中（上次同步 16:00:10）</span>
+        <span id="syncStatusText">☁️ 連線後自動支援電腦與手機實時雲端同步</span>
         <label class="switch-label">
-          <input type="checkbox" id="chkAutoSync" checked="">
+          <input type="checkbox" id="chkAutoSync" checked>
           <span>每 15 秒自動同步</span>
         </label>
       </div>
       <div class="sync-meta">
-        <span id="libraryStatsText">共 0 份教材 • 6 個資料夾</span>
+        <span id="libraryStatsText">共 0 份教材</span>
       </div>
     </div>
   </header>
@@ -858,14 +893,14 @@
     <div class="card setup-banner" id="setupCard">
       <div class="card-title">
         <span>🔑 一次性雲端連線設定（電腦與手機填相同資料即實時同步）</span>
-        <button type="button" class="btn btn-outline btn-sm" id="btnCollapseSetup">收起</button>
+        <button type="button" class="btn btn-outline btn-sm hidden" id="btnCollapseSetup">收起</button>
       </div>
       <div class="form-row two-col">
         <div>
           <label for="ghToken">GitHub 授權碼（Personal Access Token）</label>
           <input type="password" id="ghToken" placeholder="貼上 ghp_ 開頭的授權碼...">
           <div class="hint">
-            未有授權碼？<a href="https://github.com/settings/tokens/new?scopes=repo&amp;description=HTML-OneClick-Publisher" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700;">按此直達 GitHub 生成（已預勾 repo）↗</a>
+            未有授權碼？<a href="https://github.com/settings/tokens/new?scopes=repo&description=HTML-OneClick-Publisher" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700;">按此直達 GitHub 生成（已預勾 repo）↗</a>
           </div>
         </div>
         <div>
@@ -878,7 +913,7 @@
         <button type="button" class="btn btn-primary" id="btnConnect">⚡ 一鍵自動連線及設定</button>
         <button type="button" class="btn btn-outline" id="btnImportQuick">📲 貼上跨裝置同步碼</button>
         <button type="button" class="btn btn-outline" id="btnGuideInline">查看設定教學</button>
-        <button type="button" class="btn btn-danger-outline" id="btnDisconnect">清除本機授權碼</button>
+        <button type="button" class="btn btn-danger-outline hidden" id="btnDisconnect">清除本機授權碼</button>
       </div>
     </div>
 
@@ -896,7 +931,7 @@
 
       <div id="srcFileArea">
         <div class="dropzone" id="dropzone">
-          <input type="file" id="fileInput" accept=".html,.htm,text/html" multiple="" class="hidden">
+          <input type="file" id="fileInput" accept=".html,.htm,text/html" multiple class="hidden">
           <div class="dropzone-icon">📄</div>
           <div class="dropzone-title">點擊揀選一個或多個 .html 檔，或直接全部拖放至此</div>
           <div class="dropzone-sub">支援單檔及「一次批量上載多個 .html」，每份均自動套用原本檔名</div>
@@ -924,7 +959,7 @@
         <div>
           <label for="folderSelect">歸類資料夾</label>
           <div class="inline-group">
-            <select id="folderSelect"><option value="中三">📁 中三</option><option value="中四">📁 中四</option><option value="中五">📁 中五</option><option value="中六">📁 中六</option><option value="互動遊戲">📁 互動遊戲</option><option value="未分類">📁 未分類</option></select>
+            <select id="folderSelect"></select>
             <button type="button" class="btn btn-outline btn-sm" id="btnAddFolderQuick" title="新增資料夾">＋</button>
           </div>
         </div>
@@ -934,7 +969,7 @@
         </div>
       </div>
 
-      <div class="url-preview" id="urlPreview" style="margin-bottom:14px;">預計網址：https://s03017664.github.io/teaching-apps/lesson-app.html</div>
+      <div class="url-preview" id="urlPreview" style="margin-bottom:14px;">預計網址：請先完成上方連線設定</div>
 
       <button type="button" class="btn btn-primary btn-lg" id="btnPublish">
         🚀 一鍵發布並同步到所有裝置
@@ -989,6 +1024,8 @@
       <div class="card-title">
         <span>📚 已發布的互動教材庫</span>
         <div class="action-row">
+          <button type="button" class="btn btn-teal btn-sm" id="btnPublishShowcase" title="生成學生專用的精美目錄總覽頁 (index.html)">🎓 更新學生展示首頁</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnToggleUrls">🔗 顯示全部網址</button>
           <button type="button" class="btn btn-outline btn-sm" id="btnSelectAllVisible">☑️ 全選</button>
           <button type="button" class="btn btn-outline btn-sm" id="btnExportJson" title="匯出資料夾與清單備份">💾 匯出備份</button>
           <button type="button" class="btn btn-outline btn-sm" id="btnImportJson" title="匯入備份檔">📥 匯入</button>
@@ -999,7 +1036,7 @@
       </div>
 
       <!-- Folder Filter Pills -->
-      <div class="folder-bar" id="folderBar"><button type="button" class="folder-pill active"><span>全部教材</span><span class="folder-count">0</span></button><button type="button" class="folder-pill"><span>📁 中三</span><span class="folder-count">0</span></button><button type="button" class="folder-pill"><span>📁 中四</span><span class="folder-count">0</span></button><button type="button" class="folder-pill"><span>📁 中五</span><span class="folder-count">0</span></button><button type="button" class="folder-pill"><span>📁 中六</span><span class="folder-count">0</span></button><button type="button" class="folder-pill"><span>📁 互動遊戲</span><span class="folder-count">0</span></button><button type="button" class="folder-pill"><span>📁 未分類</span><span class="folder-count">0</span></button></div>
+      <div class="folder-bar" id="folderBar"></div>
 
       <!-- Search & Sort Toolbar -->
       <div class="library-toolbar">
@@ -1016,14 +1053,16 @@
       <div class="batch-action-bar" id="batchActionBar">
         <div style="font-weight:800;font-size:0.88rem;color:#1e3a8a;" id="batchSelectedCount">已選取 0 份教材</div>
         <div class="action-row" style="align-items:center;">
-          <select id="batchMoveFolderSelect" style="width:auto;padding:6px 10px;font-size:0.82rem;"><option value="中三">📁 中三</option><option value="中四">📁 中四</option><option value="中五">📁 中五</option><option value="中六">📁 中六</option><option value="互動遊戲">📁 互動遊戲</option><option value="未分類">📁 未分類</option></select>
+          <select id="batchMoveFolderSelect" style="width:auto;padding:6px 10px;font-size:0.82rem;"></select>
           <button type="button" class="btn btn-outline btn-sm" id="btnBatchMove">📁 批量搬移</button>
           <button type="button" class="btn btn-danger-outline btn-sm" id="btnBatchDelete" style="background:var(--danger);color:#fff;border-color:var(--danger);">🗑️ 一次刪除已選</button>
           <button type="button" class="btn btn-outline btn-sm" id="btnClearSelection">取消</button>
         </div>
       </div>
 
-      <div class="history-list" id="historyList"><div class="empty-state">連線 GitHub 後，你從電腦或手機發布的所有互動教材都會自動同步顯示在這裡。</div></div>
+      <div class="history-list" id="historyList">
+        <div class="empty-state">連線 GitHub 後，你從電腦或手機發布的所有互動教材都會自動同步顯示在這裡，並支援資料夾分類與日期／名稱排序。</div>
+      </div>
     </div>
   </div>
 
@@ -1083,7 +1122,7 @@
         <span class="step-num">2</span>
         <div>點擊下方直達按鈕開啟授權碼頁面（已自動勾選 <code>repo</code> 權限）：
           <div style="margin-top:8px;">
-            <a href="https://github.com/settings/tokens/new?scopes=repo&amp;description=HTML-OneClick-Publisher" target="_blank" rel="noopener" class="btn btn-primary btn-sm">🔑 直達 GitHub 生成授權碼 ↗</a>
+            <a href="https://github.com/settings/tokens/new?scopes=repo&description=HTML-OneClick-Publisher" target="_blank" rel="noopener" class="btn btn-primary btn-sm">🔑 直達 GitHub 生成授權碼 ↗</a>
           </div>
         </div>
       </li>
@@ -1125,7 +1164,7 @@
       </li>
     </ol>
     <div class="action-row" style="margin-bottom:12px;">
-      <button type="button" class="btn btn-teal" id="btnSelfPublish" style="flex:1;" disabled="">⏳ 正在發布本工具到 GitHub Pages...</button>
+      <button type="button" class="btn btn-teal" id="btnSelfPublish" style="flex:1;">🚀 一鍵發布本工具上網（免揀檔）</button>
       <button type="button" class="btn btn-primary" id="btnCopySyncCode" style="flex:1;">📋 複製跨裝置同步碼</button>
     </div>
     <div id="selfPublishResult" class="hidden" style="background:var(--success-soft);border:1.5px solid #6ee7b7;border-radius:14px;padding:14px;margin-bottom:14px;text-align:center;">
@@ -1192,7 +1231,7 @@
       </div>
       <div>
         <label for="editFolderSelect">所屬資料夾</label>
-        <select id="editFolderSelect"><option value="中三">📁 中三</option><option value="中四">📁 中四</option><option value="中五">📁 中五</option><option value="中六">📁 中六</option><option value="互動遊戲">📁 互動遊戲</option><option value="未分類">📁 未分類</option></select>
+        <select id="editFolderSelect"></select>
       </div>
     </div>
     <div class="action-row" style="justify-content:flex-end;margin-top:12px;">
@@ -1270,6 +1309,7 @@
     searchQuery: '',
     sortBy: 'date-desc',
     autoSync: true,
+    showUrls: false,
     syncTimer: null,
     isSyncing: false,
     lastSyncTime: ''
@@ -1286,6 +1326,7 @@
         if (parsed.branch) state.branch = parsed.branch;
         if (parsed.pagesBaseUrl) state.pagesBaseUrl = parsed.pagesBaseUrl;
         if (typeof parsed.autoSync === 'boolean') state.autoSync = parsed.autoSync;
+        if (typeof parsed.showUrls === 'boolean') state.showUrls = parsed.showUrls;
         if (Array.isArray(parsed.folders) && parsed.folders.length) state.folders = parsed.folders;
       }
     } catch (e) {}
@@ -1300,6 +1341,7 @@
         branch: state.branch,
         pagesBaseUrl: state.pagesBaseUrl,
         autoSync: state.autoSync,
+        showUrls: state.showUrls,
         folders: state.folders
       }));
     } catch (e) {}
@@ -1784,6 +1826,7 @@
         originalFileName: it.originalFileName || it.fileName,
         displayName: it.displayName || stripHtmlExt(it.fileName),
         folder: it.folder || '未分類',
+        pinned: Boolean(it.pinned),
         size: it.size || 0,
         createdAt: it.createdAt || it.updatedAt || new Date().toISOString(),
         updatedAt: it.updatedAt || new Date().toISOString()
@@ -1819,7 +1862,7 @@
       ]);
 
       const remoteHtmlFiles = (dirRes.ok && Array.isArray(dirRes.data))
-        ? dirRes.data.filter(f => f.type === 'file' && /\.html?$/i.test(f.name))
+        ? dirRes.data.filter(f => f.type === 'file' && /\.html?$/i.test(f.name) && f.name !== 'index.html')
         : [];
 
       let catItems = [];
@@ -1852,6 +1895,7 @@
           originalFileName: (meta && meta.originalFileName) || rf.name,
           displayName: (meta && meta.displayName) || rf.name,
           folder: (meta && meta.folder) || '未分類',
+          pinned: Boolean(meta && meta.pinned),
           createdAt: (meta && meta.createdAt) || '',
           updatedAt: (meta && meta.updatedAt) || ''
         };
@@ -2000,12 +2044,14 @@
       counts[f] = (counts[f] || 0) + 1;
     });
 
-    const allFolders = ['ALL', ...state.folders];
+    const pinnedCount = state.items.filter(it => it.pinned).length;
+    counts['PINNED'] = pinnedCount;
+    const allFolders = ['ALL', 'PINNED', ...state.folders];
     allFolders.forEach(f => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'folder-pill' + (state.activeFolder === f ? ' active' : '');
-      const label = f === 'ALL' ? '全部教材' : ('📁 ' + f);
+      const label = f === 'ALL' ? '全部教材' : (f === 'PINNED' ? '⭐ 精選置頂' : ('📁 ' + f));
       btn.innerHTML = '';
       const spanTxt = document.createElement('span');
       spanTxt.textContent = label;
@@ -2116,7 +2162,8 @@
   function getVisibleFilteredItems() {
     const q = state.searchQuery.trim().toLowerCase();
     return state.items.filter(it => {
-      if (state.activeFolder !== 'ALL' && (it.folder || '未分類') !== state.activeFolder) return false;
+      if (state.activeFolder === 'PINNED' && !it.pinned) return false;
+      if (state.activeFolder !== 'ALL' && state.activeFolder !== 'PINNED' && (it.folder || '未分類') !== state.activeFolder) return false;
       if (q) {
         const hay = ((it.displayName || '') + ' ' + (it.originalFileName || '') + ' ' + (it.fileName || '') + ' ' + (it.folder || '')).toLowerCase();
         if (hay.indexOf(q) === -1) return false;
@@ -2134,7 +2181,8 @@
     const bar = document.getElementById('batchActionBar');
     const visible = getVisibleFilteredItems();
     const selAllBtn = document.getElementById('btnSelectAllVisible');
-    const allVisSelected = visible.length > 0 && visible.every(it => state.selectedFiles.has(it.fileName));
+    const selectable = visible.filter(it => it.fileName !== 'publisher.html');
+    const allVisSelected = selectable.length > 0 && selectable.every(it => state.selectedFiles.has(it.fileName));
     selAllBtn.textContent = allVisSelected ? '❎ 取消全選' : '☑️ 全選';
 
     if (count > 0) {
@@ -2150,7 +2198,7 @@
     const liveUrl = buildLiveUrl(base, item.fileName);
     const isSelected = state.selectedFiles.has(item.fileName);
     const row = document.createElement('div');
-    row.className = 'history-item' + (isSelected ? ' selected' : '');
+    row.className = 'history-item' + (isSelected ? ' selected' : '') + (item.pinned ? ' pinned' : '');
 
     const top = document.createElement('div');
     top.className = 'history-top';
@@ -2183,6 +2231,12 @@
     nameEl.textContent = item.displayName || item.originalFileName || item.fileName;
 
     titleRow.appendChild(folderBadge);
+    if (item.fileName === 'publisher.html') {
+      const guard = document.createElement('span');
+      guard.className = 'badge system-guard';
+      guard.textContent = '🛡️ 控制台本體';
+      titleRow.appendChild(guard);
+    }
     titleRow.appendChild(nameEl);
 
     const metaEl = document.createElement('div');
@@ -2227,6 +2281,22 @@
     linkOpen.className = 'btn btn-outline btn-xs';
     linkOpen.textContent = '🔗 開啟';
 
+    const btnPin = document.createElement('button');
+    btnPin.type = 'button';
+    btnPin.className = 'btn-pin' + (item.pinned ? ' active' : '');
+    btnPin.textContent = item.pinned ? '⭐ 已置頂' : '☆ 置頂';
+    btnPin.addEventListener('click', async () => {
+      item.pinned = !item.pinned;
+      renderFolderControls();
+      renderHistoryList();
+      try {
+        await saveCatalogToGithub();
+        showToast(item.pinned ? '⭐ 已置頂至教材庫最上方' : '已取消置頂');
+      } catch (e) {
+        showToast('⚠️ 同步置頂狀態失敗');
+      }
+    });
+
     const btnEdit = document.createElement('button');
     btnEdit.type = 'button';
     btnEdit.className = 'btn btn-outline btn-xs';
@@ -2244,6 +2314,7 @@
     actions.appendChild(linkWa);
     actions.appendChild(btnQr);
     actions.appendChild(linkOpen);
+    actions.appendChild(btnPin);
     actions.appendChild(btnEdit);
     actions.appendChild(btnDel);
 
@@ -2277,14 +2348,15 @@
     const getTime = it => new Date(it.updatedAt || it.createdAt || 0).getTime() || 0;
     const getName = it => (it.displayName || it.fileName || '').toLowerCase();
 
+    const pinCmp = (a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
     if (state.sortBy === 'date-desc') {
-      filtered.sort((a, b) => getTime(b) - getTime(a) || getName(a).localeCompare(getName(b), 'zh-Hant', { numeric: true }));
+      filtered.sort((a, b) => pinCmp(a, b) || getTime(b) - getTime(a) || getName(a).localeCompare(getName(b), 'zh-Hant', { numeric: true }));
     } else if (state.sortBy === 'date-asc') {
-      filtered.sort((a, b) => getTime(a) - getTime(b) || getName(a).localeCompare(getName(b), 'zh-Hant', { numeric: true }));
+      filtered.sort((a, b) => pinCmp(a, b) || getTime(a) - getTime(b) || getName(a).localeCompare(getName(b), 'zh-Hant', { numeric: true }));
     } else if (state.sortBy === 'name-asc') {
-      filtered.sort((a, b) => getName(a).localeCompare(getName(b), 'zh-Hant', { numeric: true }));
+      filtered.sort((a, b) => pinCmp(a, b) || getName(a).localeCompare(getName(b), 'zh-Hant', { numeric: true }));
     } else if (state.sortBy === 'name-desc') {
-      filtered.sort((a, b) => getName(b).localeCompare(getName(a), 'zh-Hant', { numeric: true }));
+      filtered.sort((a, b) => pinCmp(a, b) || getName(b).localeCompare(getName(a), 'zh-Hant', { numeric: true }));
     }
     updateBatchActionBar();
 
@@ -2743,8 +2815,8 @@
   });
 
   document.getElementById('btnSelectAllVisible').addEventListener('click', () => {
-    const visible = getVisibleFilteredItems();
-    if (!visible.length) return;
+    const visible = getVisibleFilteredItems().filter(it => it.fileName !== 'publisher.html');
+    if (!visible.length) { showToast('⚠️ 目前沒有可批量勾選的教材（已自動保護控制台本體）'); return; }
     const allSelected = visible.every(it => state.selectedFiles.has(it.fileName));
     if (allSelected) visible.forEach(it => state.selectedFiles.delete(it.fileName));
     else visible.forEach(it => state.selectedFiles.add(it.fileName));
@@ -3001,6 +3073,88 @@
     if (!document.hidden && state.connected && state.autoSync) syncLibrary(true);
   });
 
+  // Global URL Visibility Toggle
+  function applyUrlVisibility() {
+    const listEl = document.getElementById('historyList');
+    const btn = document.getElementById('btnToggleUrls');
+    listEl.classList.toggle('hide-urls', !state.showUrls);
+    btn.textContent = state.showUrls ? '🙈 收埋全部網址' : '🔗 顯示全部網址';
+  }
+  document.getElementById('btnToggleUrls').addEventListener('click', () => {
+    state.showUrls = !state.showUrls;
+    saveConfig();
+    applyUrlVisibility();
+  });
+  applyUrlVisibility();
+
+  // Student Showcase Portal Generator (publishes index.html to repo root)
+  function buildStudentShowcaseHtml() {
+    const base = getPagesBaseUrl();
+    const publicItems = state.items.filter(it => it.fileName !== 'publisher.html' && it.fileName !== 'index.html');
+    const dataJson = JSON.stringify({
+      repo: state.repo,
+      updatedAt: new Date().toISOString(),
+      folders: state.folders,
+      items: publicItems.map(it => ({
+        name: it.displayName || it.fileName,
+        fileName: it.fileName,
+        url: buildLiveUrl(base, it.fileName),
+        folder: it.folder || '未分類',
+        pinned: Boolean(it.pinned),
+        date: formatDateTime(it.updatedAt || it.createdAt)
+      }))
+    }).replace(/<\/script>/gi, '<\\/script>');
+
+    return '<!DOCTYPE html>\n<html lang="zh-HK"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">' +
+      '<title>互動教學平台展示庫</title><style>' +
+      '*{box-sizing:border-box;margin:0;padding:0}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang HK","Microsoft JhengHei",sans-serif;background:#eef2f7;color:#0f172a;padding:16px;min-height:100vh}' +
+      '.wrap{max-width:920px;margin:0 auto}header{background:linear-gradient(135deg,#1e3a8a,#2563eb,#0d9488);color:#fff;padding:24px;border-radius:20px;margin-bottom:18px;box-shadow:0 12px 30px rgba(30,58,138,.2)}' +
+      'header h1{font-size:1.45rem;font-weight:800}header p{font-size:.88rem;opacity:.9;margin-top:4px}' +
+      '.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.pill{border:1.5px solid #cbd5e1;background:#fff;padding:7px 14px;border-radius:999px;font-size:.84rem;font-weight:700;cursor:pointer}' +
+      '.pill.active{background:#2563eb;border-color:#2563eb;color:#fff}.search{width:100%;padding:11px 14px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:.95rem;margin-bottom:16px}' +
+      '.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}' +
+      '.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;box-shadow:0 4px 16px rgba(15,23,42,.05);text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}' +
+      '.card:hover{transform:translateY(-2px);border-color:#2563eb}.tag{display:inline-block;font-size:.74rem;font-weight:700;padding:3px 9px;border-radius:999px;background:#eef2ff;color:#4338ca;margin-bottom:6px}' +
+      '.pin{background:#fef3c7;color:#b45309;margin-left:5px}.title{font-weight:800;font-size:1rem;word-break:break-word}.meta{font-size:.78rem;color:#64748b;margin-top:4px}' +
+      '.go{display:inline-block;text-align:center;background:#2563eb;color:#fff;font-weight:700;font-size:.86rem;padding:9px 12px;border-radius:10px}' +
+      '</style></head><body><div class="wrap"><header><h1>📚 互動教學平台展示庫</h1><p>支援手機、iPad 及電腦直接開啟使用</p></header>' +
+      '<div class="bar" id="bar"></div><input class="search" id="q" placeholder="🔍 搜尋互動教材名稱..."><div class="grid" id="grid"></div></div>' +
+      '<script>const DATA=' + dataJson + ';let cur="ALL",q="";' +
+      'function render(){const bar=document.getElementById("bar");bar.innerHTML="";["ALL",...DATA.folders].forEach(f=>{const cnt=f==="ALL"?DATA.items.length:DATA.items.filter(i=>i.folder===f).length;if(f!=="ALL"&&!cnt)return;const b=document.createElement("button");b.className="pill"+(cur===f?" active":"");b.textContent=(f==="ALL"?"全部教材":("📁 "+f))+" ("+cnt+")";b.onclick=()=>{cur=f;render();};bar.appendChild(b);});' +
+      'const g=document.getElementById("grid");g.innerHTML="";const list=DATA.items.filter(i=>(cur==="ALL"||i.folder===cur)&&(!q||i.name.toLowerCase().includes(q)||i.folder.toLowerCase().includes(q))).sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0));' +
+      'if(!list.length){g.innerHTML="<p style=color:#64748b>暫無符合的教材</p>";return;}' +
+      'list.forEach(i=>{const a=document.createElement("a");a.className="card";a.href=i.url;a.target="_blank";a.rel="noopener";a.innerHTML="<div><span class=tag>📁 "+i.folder+"</span>"+(i.pinned?"<span class=\"tag pin\">⭐ 精選</span>":"")+"<div class=title></div><div class=meta>📅 "+i.date+"</div></div><span class=go>🚀 開啟互動平台</span>";a.querySelector(".title").textContent=i.name;g.appendChild(a);});}' +
+      'document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render();});render();<\/script></body></html>';
+  }
+
+  document.getElementById('btnPublishShowcase').addEventListener('click', async () => {
+    if (!state.connected) { showToast('⚠️ 請先完成 GitHub 連線設定'); return; }
+    const btn = document.getElementById('btnPublishShowcase');
+    btn.disabled = true; btn.textContent = '⏳ 正在生成學生展示首頁...';
+    try {
+      const showcaseHtml = buildStudentShowcaseHtml();
+      const apiPath = '/repos/' + encodeURIComponent(state.owner) + '/' + encodeURIComponent(state.repo) + '/contents/index.html';
+      let sha = null;
+      const ex = await ghFetch(apiPath + '?ref=' + encodeURIComponent(state.branch), { noCache: true });
+      if (ex.ok && ex.data && ex.data.sha) sha = ex.data.sha;
+      const payload = {
+        message: 'Update student showcase portal (index.html)',
+        content: utf8ToBase64(showcaseHtml),
+        branch: state.branch
+      };
+      if (sha) payload.sha = sha;
+      const res = await ghFetch(apiPath, { method: 'PUT', body: JSON.stringify(payload) });
+      if (!res.ok) throw new Error((res.data && res.data.message) || res.status);
+      const showcaseUrl = getPagesBaseUrl() + '/';
+      showResult(showcaseUrl, '📚 學生專用互動教學平台展示庫（總入口）');
+      showToast('🎓 已更新學生展示首頁！複製總網址即可分享給全班');
+    } catch (e) {
+      showToast('❌ 更新展示首頁失敗：' + e.message);
+    } finally {
+      btn.disabled = false; btn.textContent = '🎓 更新學生展示首頁';
+    }
+  });
+
   // Dark Mode Toggle (persisted + system fallback)
   function applyTheme(isDark) {
     document.body.classList.toggle('dark', isDark);
@@ -3123,5 +3277,5 @@
   }
 })();
 </script>
-
-</body></html>
+</body>
+</html>
