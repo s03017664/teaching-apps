@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>聖公會梁季彜中學｜化學科 — 返滴定 (Back Titration) 互動實驗室</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #4f46e5;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.28);
+      cursor: pointer;
+    }
+    .canvas-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+    }
+    @keyframes stepPop {
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .step-pop {
+      animation: stepPop 0.3s ease-out forwards;
+    }
+
+    /* Device Mode Responsive Overrides */
+    body.device-mobile #app-container {
+      max-width: 430px;
+      margin: 0 auto;
+      box-shadow: 0 0 40px rgba(15, 23, 42, 0.14);
+      border-left: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+    }
+    body.device-mobile .adaptive-grid-2,
+    body.device-mobile .adaptive-grid-3 {
+      grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+    }
+    body.device-tablet #app-container {
+      max-width: 860px;
+      margin: 0 auto;
+      box-shadow: 0 0 36px rgba(15, 23, 42, 0.09);
+    }
+    body.device-desktop #app-container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-100 text-slate-900 device-desktop">
+
+  <div id="app-container" class="w-full min-h-screen flex flex-col bg-slate-50 transition-all duration-300">
+
+    <!-- ==================== HEADER & SCHOOL BRANDING ==================== -->
+    <header class="bg-white border-b border-slate-200 shadow-sm sticky top-0 z-30">
+      <div class="w-full px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <!-- Left: Inline SVG School Crest + Title -->
+        <div class="flex items-center gap-3">
+          <svg viewBox="0 0 120 138" class="w-12 h-14 sm:w-14 sm:h-16 flex-shrink-0 drop-shadow-sm" aria-label="SKHLKYSS Crest">
+            <defs>
+              <clipPath id="shield-clip">
+                <path d="M16,10 H104 V66 C104,96 60,114 60,114 C60,114 16,96 16,66 Z" />
+              </clipPath>
+            </defs>
+            <g clip-path="url(#shield-clip)">
+              <rect x="14" y="8" width="92" height="108" fill="#1d4ed8" />
+              <g fill="#facc15">
+                <polygon points="60,54 14,10 34,10" />
+                <polygon points="60,54 86,10 106,10" />
+                <polygon points="60,54 106,36 106,52" />
+                <polygon points="60,54 14,36 14,52" />
+                <polygon points="60,54 14,82 32,102" />
+                <polygon points="60,54 106,82 88,102" />
+                <polygon points="60,54 44,114 54,114" />
+                <polygon points="60,54 76,114 66,114" />
+              </g>
+              <rect x="48" y="8" width="24" height="108" fill="#ffffff" stroke="#eab308" stroke-width="2" />
+              <rect x="14" y="40" width="92" height="22" fill="#ffffff" stroke="#eab308" stroke-width="2" />
+              <rect x="49.5" y="10" width="21" height="104" fill="#ffffff" />
+              <rect x="16" y="41.5" width="88" height="19" fill="#ffffff" />
+            </g>
+            <path d="M16,10 H104 V66 C104,96 60,114 60,114 C60,114 16,96 16,66 Z" fill="none" stroke="#1e3a8a" stroke-width="3.5" />
+            <g fill="#dc2626" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="14" text-anchor="middle">
+              <text x="60" y="33">L</text>
+              <text x="34" y="56">S</text>
+              <text x="60" y="56">K</text>
+              <text x="86" y="56">H</text>
+              <text x="60" y="75">Y</text>
+              <text x="60" y="91">S</text>
+              <text x="60" y="106">S</text>
+            </g>
+            <path d="M8,108 Q60,126 112,108 L106,125 Q60,141 14,125 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1.8" />
+            <text x="60" y="125" fill="#78350f" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="7.3" text-anchor="middle" letter-spacing="0.4">THE LORD IS MY LIGHT</text>
+          </svg>
+
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="hdr-school" class="text-xs sm:text-sm font-bold tracking-wide text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-200">聖公會梁季彜中學｜化學科</span>
+              <span id="hdr-credit" class="text-xs font-semibold text-slate-500">由吳柏霖老師設計</span>
+            </div>
+            <h1 id="hdr-title" class="text-base sm:text-2xl font-black text-slate-900 tracking-tight mt-0.5">
+              聖公會梁季彜中學｜化學科 — 返滴定互動平台 (Ch. 19.8)
+            </h1>
+          </div>
+        </div>
+
+        <!-- Right: Device Mode Switcher + Bilingual Toggle -->
+        <div class="flex flex-wrap items-center gap-2 ml-auto">
+          <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200" role="group" aria-label="Device Mode">
+            <button type="button" data-device="mobile" class="device-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-white transition cursor-pointer flex items-center gap-1">
+              <span>📱</span><span class="dev-lbl-mobile">手機</span>
+            </button>
+            <button type="button" data-device="tablet" class="device-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-white transition cursor-pointer flex items-center gap-1">
+              <span>📟</span><span class="dev-lbl-tablet">平板</span>
+            </button>
+            <button type="button" data-device="desktop" class="device-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm transition cursor-pointer flex items-center gap-1">
+              <span>💻</span><span class="dev-lbl-desktop">電腦</span>
+            </button>
+          </div>
+
+          <button id="lang-toggle" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+            <span>🌐</span>
+            <span id="lang-toggle-label">繁體中文 / EN</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="flex-1 w-full px-4 sm:px-6 py-5 space-y-5">
+
+      <!-- 1. TEXTBOOK EXAMPLES SELECTOR & PARAMETER SLIDERS -->
+      <section class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="ex-select-title" class="text-base font-extrabold text-slate-800 flex items-center gap-2">
+            <span>📖</span> 選擇課本第 19.8 節經典例子 (p.180–182)
+          </h2>
+          <div id="ex-eq-badge" class="text-xs sm:text-sm font-black text-indigo-800 bg-indigo-50 border border-indigo-200 px-3 py-1.5 rounded-xl"></div>
+        </div>
+
+        <div id="example-btns" class="grid grid-cols-1 md:grid-cols-3 gap-2.5 adaptive-grid-3"></div>
+
+        <!-- Sliders: Sample Mass, Excess Reagent Concentration & Volume -->
+        <div class="pt-2 border-t border-slate-100 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div id="insufficient-warning" class="hidden px-3 py-1.5 rounded-xl bg-rose-100 border border-rose-300 text-rose-800 text-xs sm:text-sm font-black animate-pulse">
+              ⚠️ 警告：所加試劑不足以完全溶解樣本（並非過量）！請增加試劑濃度／體積或減少樣本質量。
+            </div>
+            <button id="btn-reset-textbook" type="button" class="ml-auto px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs font-extrabold cursor-pointer transition">
+              ↺ 重置課本數值
+            </button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 adaptive-grid-3">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <span id="lbl-mass" class="text-xs sm:text-sm font-extrabold text-slate-800">樣本質量 (g)</span>
+                <span id="val-mass" class="text-sm sm:text-base font-black text-indigo-700">3.00 g</span>
+              </div>
+              <input id="slider-mass" type="range" min="0.50" max="6.00" step="0.10" value="3.00" class="w-full" />
+              <div id="desc-sample" class="text-[11px] font-semibold text-slate-500"></div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <span id="lbl-acid-conc" class="text-xs sm:text-sm font-extrabold text-slate-800">過量試劑濃度 (M)</span>
+                <span id="val-acid-conc" class="text-sm sm:text-base font-black text-sky-700">1.20 M</span>
+              </div>
+              <input id="slider-acid-conc" type="range" min="0.50" max="2.50" step="0.05" value="1.20" class="w-full" />
+              <div id="desc-conc" class="text-[11px] font-semibold text-slate-500"></div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <span id="lbl-acid-vol" class="text-xs sm:text-sm font-extrabold text-slate-800">過量試劑體積 (cm³)</span>
+                <span id="val-acid-vol" class="text-sm sm:text-base font-black text-sky-700">50.0 cm<sup>3</sup></span>
+              </div>
+              <input id="slider-acid-vol" type="range" min="25" max="90" step="0.5" value="50.0" class="w-full" />
+              <div id="desc-titrant-req" class="text-[11px] font-semibold text-slate-500"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. MANUAL STEP-BY-STEP CONTROLS & EXPLANATION CARD -->
+      <section class="bg-white rounded-2xl border-2 border-indigo-200 p-4 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-prev" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-extrabold cursor-pointer">← 上一步</button>
+            <button id="btn-next" type="button" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold shadow-sm cursor-pointer">下一步 →</button>
+            <button id="btn-reset" type="button" class="px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-bold cursor-pointer">↺ 重置</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-autoplay" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs sm:text-sm font-bold cursor-pointer">▶ 自動播放：關</button>
+            <button id="btn-zoom" type="button" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs sm:text-sm font-bold cursor-pointer">🔍 微觀放大：關</button>
+            <div class="flex items-center bg-slate-100 rounded-lg p-0.5 border border-slate-200">
+              <button data-speed="0.5" class="spd-btn px-2 py-1 text-xs font-bold rounded-md text-slate-600 cursor-pointer">0.5x</button>
+              <button data-speed="1" class="spd-btn px-2 py-1 text-xs font-bold rounded-md bg-white text-indigo-700 shadow-sm cursor-pointer">1x</button>
+              <button data-speed="2" class="spd-btn px-2 py-1 text-xs font-bold rounded-md text-slate-600 cursor-pointer">2x</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 Step Pills -->
+        <div id="step-pills" class="flex flex-wrap gap-2"></div>
+
+        <!-- Current Step Explanation -->
+        <div id="step-detail-card" class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200 text-sm sm:text-base font-semibold text-slate-800 step-pop"></div>
+      </section>
+
+      <!-- 3. SYNCHRONIZED DUAL-VIEW: MACROSCOPIC & MICROSCOPIC -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-5 adaptive-grid-2">
+        <!-- Macroscopic Lab View -->
+        <div class="canvas-card p-4 flex flex-col">
+          <div class="flex items-center justify-between mb-2">
+            <h3 id="macro-title" class="font-extrabold text-slate-800 text-base flex items-center gap-1.5">
+              <span>🧪</span> 宏觀實驗室視角 (HKDSE 實驗裝置)
+            </h3>
+            <span id="burette-readout" class="text-xs font-black px-2.5 py-1 rounded-full bg-sky-100 text-sky-900 border border-sky-200">讀數: 0.00 cm³</span>
+          </div>
+          <div class="w-full h-72 sm:h-80 relative">
+            <canvas id="macro-canvas" class="w-full h-full rounded-xl bg-slate-50 border border-slate-200"></canvas>
+          </div>
+          <div id="macro-status-bar" class="mt-2.5 text-xs font-bold text-slate-600 text-center bg-slate-100 py-1.5 rounded-lg"></div>
+        </div>
+
+        <!-- Microscopic Particle View -->
+        <div class="canvas-card p-4 flex flex-col">
+          <div class="flex items-center justify-between mb-2">
+            <h3 id="micro-title" class="font-extrabold text-slate-800 text-base flex items-center gap-1.5">
+              <span>🔬</span> 微觀粒子視角 (離子與分子反應)
+            </h3>
+            <span id="micro-zoom-badge" class="hidden text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300">🔍 2.0x 放大檢視</span>
+          </div>
+          <div class="w-full h-72 sm:h-80 relative">
+            <canvas id="micro-canvas" class="w-full h-full rounded-xl bg-slate-900 border border-slate-700"></canvas>
+          </div>
+          <div id="micro-legend" class="flex flex-wrap items-center gap-3 mt-2.5 text-xs font-bold text-slate-700"></div>
+        </div>
+      </section>
+
+      <!-- 4. FIGURE 19.10 FOUR-STEP SUBTRACTION & STOICHIOMETRY PANEL -->
+      <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+        <div>
+          <h3 id="calc-title" class="font-black text-slate-900 text-base sm:text-lg flex items-center gap-2">
+            <span>🧮</span> 圖 19.10 返滴定四步相減運算
+          </h3>
+          <p id="calc-sub" class="text-xs text-slate-500 mt-0.5">「開始時所加入的量」−「返滴定測出的過量」＝「與樣本反應的量」</p>
+        </div>
+
+        <!-- Visual Subtraction Bar -->
+        <div id="visual-subtraction-bar" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2"></div>
+
+        <!-- 4 Calculation Step Cards -->
+        <div id="calc-steps-container" class="grid grid-cols-1 md:grid-cols-2 gap-3 adaptive-grid-2"></div>
+      </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-3 px-4 text-center text-xs text-slate-500">
+      <span id="footer-text">聖公會梁季彜中學 化學科｜第 19.8 節：返滴定 (Back Titration) 互動教學平台｜由吳柏霖老師設計</span>
+    </footer>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const I18N = {
+        zh: {
+          school: '聖公會梁季彜中學｜化學科',
+          credit: '由吳柏霖老師設計',
+          title: '聖公會梁季彜中學｜化學科 — 返滴定互動平台 (Ch. 19.8)',
+          langBtn: '繁體中文 / EN',
+          devMobile: '手機',
+          devTablet: '平板',
+          devDesktop: '電腦',
+          exSelectTitle: '選擇課本第 19.8 節經典例子 (p.180–182)',
+          lblMass: '樣本質量 (g)',
+          resetTextbook: '↺ 重置課本數值',
+          insufficientWarn: '⚠️ 警告：所加試劑不足以完全溶解樣本（並非過量）！請增加試劑濃度／體積或減少樣本質量。',
+          prev: '← 上一步',
+          next: '下一步 →',
+          reset: '↺ 重置',
+          autoOff: '▶ 自動播放：關',
+          autoOn: '⏸ 自動播放：開',
+          zoomOff: '🔍 微觀放大：關',
+          zoomOn: '🔍 微觀放大：開',
+          zoomBadge: '🔍 2.0x 放大檢視',
+          macroTitle: '宏觀實驗室視角 (HKDSE 實驗裝置)',
+          microTitle: '微觀粒子視角 (離子與分子反應)',
+          calcTitle: '圖 19.10 返滴定四步相減運算',
+          calcSub: '「開始時所加入的量」−「返滴定測出的過量」＝「與樣本反應的量」',
+          stepLabels: [
+            '步驟 0：認識問題與稱量',
+            '步驟 1：加入過量標準試劑',
+            '步驟 2：準備返滴定與指示劑',
+            '步驟 3：滴定至終點',
+            '步驟 4：四步相減計算 %'
+          ],
+          footer: '聖公會梁季彜中學 化學科｜第 19.8 節：返滴定 (Back Titration) 互動教學平台｜由吳柏霖老師設計'
+        },
+        en: {
+          school: 'SKH Leung Kwai Yee Secondary School | Chemistry',
+          credit: 'Designed by Mr. Ng Pak Lam',
+          title: 'SKHLKYSS | Chemistry — Back Titration Interactive Platform (Ch. 19.8)',
+          langBtn: 'EN / 繁體中文',
+          devMobile: 'Mobile',
+          devTablet: 'Tablet',
+          devDesktop: 'Desktop',
+          exSelectTitle: 'Select Textbook Section 19.8 Example (p.180–182)',
+          lblMass: 'Sample Mass (g)',
+          resetTextbook: '↺ Reset Textbook Default',
+          insufficientWarn: '⚠️ Warning: Reagent added is NOT in excess! Increase concentration/volume or reduce sample mass.',
+          prev: '← Prev',
+          next: 'Next →',
+          reset: '↺ Reset',
+          autoOff: '▶ Auto-Play: OFF',
+          autoOn: '⏸ Auto-Play: ON',
+          zoomOff: '🔍 Micro Zoom: OFF',
+          zoomOn: '🔍 Micro Zoom: ON',
+          zoomBadge: '🔍 2.0x Magnifier',
+          macroTitle: 'Macroscopic Lab View (HKDSE Apparatus)',
+          microTitle: 'Microscopic Particle View',
+          calcTitle: 'Fig. 19.10 Four-Step Back Titration Calculation',
+          calcSub: 'Initial Amount Added − Excess Amount Found = Amount Reacted with Sample',
+          stepLabels: [
+            'Step 0: Problem & Weighing',
+            'Step 1: Add Excess Reagent',
+            'Step 2: Prepare Titration',
+            'Step 3: Titrate to Endpoint',
+            'Step 4: Subtract & Calc %'
+          ],
+          footer: 'SKH Leung Kwai Yee Secondary School | Ch. 19.8: Back Titration Interactive Lab | Designed by Mr. Ng Pak Lam'
+        }
+      };
+
+      const EXAMPLES = [
+        {
+          id: 'ex19_11',
+          badge: { zh: '例題 19.11 (p.180)', en: 'Example 19.11 (p.180)' },
+          icon: '🪨',
+          name: { zh: '大理石樣本中的碳酸鈣 (CaCO₃)', en: 'Marble Sample (CaCO₃)' },
+          sampleMass: 3.00,
+          defaultPurity: 76.0,
+          formulaHtml: 'CaCO<sub>3</sub>',
+          mm: 100.1,
+          excessName: 'HCl(aq)',
+          excessConc: 1.20,
+          defaultExcessVol: 50.0,
+          minVol: 40, maxVol: 70,
+          titrantName: 'NaOH(aq)',
+          titrantConc: 0.500,
+          ratioSampleToExcess: 2,
+          dilutionFactor: 1,
+          indicator: { zh: '酚酞 (無色 → 淺粉紅色)', en: 'Phenolphthalein (Colourless → Pale Pink)' },
+          colorStart: 'rgba(224, 242, 254, 0.48)',
+          colorEnd: 'rgba(244, 114, 182, 0.42)',
+          hasGas: 'CO₂',
+          needsHeating: false,
+          eq1: 'CaCO<sub>3</sub>(s) + 2HCl(aq) → CaCl<sub>2</sub>(aq) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g)',
+          whyText: {
+            zh: '碳酸鈣 (CaCO<sub>3</sub>) <b>不溶於水</b>，無法製成水溶液進行直接滴定，因此必須加入過量標準 HCl(aq) 使其完全溶解反應，再用 NaOH(aq) 返滴定。',
+            en: 'CaCO<sub>3</sub> is <b>insoluble in water</b> and cannot be titrated directly. Add excess standard HCl(aq) to dissolve it completely, then back titrate with NaOH(aq).'
+          }
+        },
+        {
+          id: 'ex19_12',
+          badge: { zh: '例題 19.12 (p.181)', en: 'Example 19.12 (p.181)' },
+          icon: '🌱',
+          name: { zh: '肥料中的硝酸銨 (NH₄NO₃)', en: 'Fertilizer (NH₄NO₃)' },
+          sampleMass: 4.0,
+          defaultPurity: 88.0,
+          formulaHtml: 'NH<sub>4</sub>NO<sub>3</sub>',
+          mm: 80.0,
+          excessName: 'NaOH(aq)',
+          excessConc: 1.0,
+          defaultExcessVol: 50.0,
+          minVol: 45, maxVol: 70,
+          titrantName: 'HCl(aq)',
+          titrantConc: 0.050,
+          ratioSampleToExcess: 1,
+          dilutionFactor: 10,
+          indicator: { zh: '甲基橙 (黃色 → 橙色)', en: 'Methyl Orange (Yellow → Orange)' },
+          colorStart: 'rgba(250, 204, 21, 0.55)',
+          colorEnd: 'rgba(249, 115, 22, 0.60)',
+          hasGas: 'NH₃',
+          needsHeating: true,
+          eq1: 'NH<sub>4</sub>NO<sub>3</sub>(aq) + NaOH(aq) → NaNO<sub>3</sub>(aq) + NH<sub>3</sub>(g) + H<sub>2</sub>O(l)',
+          whyText: {
+            zh: '加入過量標準 NaOH(aq) 並<b>輕微加熱</b>，使氨氣 (NH<sub>3</sub>) 完全逸走；冷卻後稀釋至 250.0 cm<sup>3</sup>，抽取 25.0 cm<sup>3</sup> 以 0.050 M HCl(aq) 返滴定。',
+            en: 'Add excess standard NaOH(aq) and <b>heat gently</b> until all NH<sub>3</sub>(g) escapes. Dilute to 250.0 cm<sup>3</sup>, pipette 25.0 cm<sup>3</sup>, and back titrate with 0.050 M HCl(aq).'
+          }
+        },
+        {
+          id: 'cw19_9',
+          badge: { zh: '課堂練習 19.9 (p.182)', en: 'Classwork 19.9 (p.182)' },
+          icon: '💊',
+          name: { zh: '制酸劑藥片中的氫氧化鎂 Mg(OH)₂', en: 'Antacid Tablet Mg(OH)₂' },
+          sampleMass: 1.20,
+          defaultPurity: 94.7,
+          formulaHtml: 'Mg(OH)<sub>2</sub>',
+          mm: 58.3,
+          excessName: 'HNO₃(aq)',
+          excessConc: 1.00,
+          defaultExcessVol: 75.0,
+          minVol: 50, maxVol: 90,
+          titrantName: 'NaOH(aq)',
+          titrantConc: 2.00,
+          ratioSampleToExcess: 2,
+          dilutionFactor: 1,
+          indicator: { zh: '酚酞 (無色 → 淺粉紅色)', en: 'Phenolphthalein (Colourless → Pale Pink)' },
+          colorStart: 'rgba(224, 242, 254, 0.48)',
+          colorEnd: 'rgba(244, 114, 182, 0.42)',
+          hasGas: null,
+          needsHeating: false,
+          eq1: '2HNO<sub>3</sub>(aq) + Mg(OH)<sub>2</sub>(s) → Mg(NO<sub>3</sub>)<sub>2</sub>(aq) + 2H<sub>2</sub>O(l)',
+          whyText: {
+            zh: '制酸劑中的氫氧化鎂 Mg(OH)<sub>2</sub> <b>幾乎不溶於水</b>，難以直接滴定。加入過量 1.00 M HNO<sub>3</sub>(aq) 完全溶解後，再用 2.00 M NaOH(aq) 返滴定。',
+            en: 'Mg(OH)<sub>2</sub> in antacid tablets is <b>nearly insoluble in water</b>. Dissolve completely in excess 1.00 M HNO<sub>3</sub>(aq), then back titrate with 2.00 M NaOH(aq).'
+          }
+        }
+      ];
+
+      let lang = 'zh';
+      let deviceMode = window.innerWidth < 640 ? 'mobile' : window.innerWidth < 1024 ? 'tablet' : 'desktop';
+
+      const state = {
+        exIdx: 0,
+        sampleMass: 3.00,
+        purity: 76.0,
+        excessConc: 1.20,
+        excessVol: 50.0,
+        step: 0, // Default Manual Step-by-Step Mode
+        animProgress: 1,
+        autoPlay: false,
+        speed: 1,
+        zoom: false,
+        particles: [],
+        ripples: []
+      };
+
+      function computeStoich() {
+        const ex = EXAMPLES[state.exIdx];
+        const pureMass = state.sampleMass * (state.purity / 100);
+        const sampleMol = pureMass / ex.mm;
+        const totalExcessMol = (state.excessVol / 1000) * state.excessConc;
+        const requiredMol = sampleMol * ex.ratioSampleToExcess;
+        const isInsufficient = totalExcessMol <= requiredMol;
+        const reactedExcessMol = Math.min(totalExcessMol, requiredMol);
+        const remExcessMol = Math.max(0, totalExcessMol - reactedExcessMol);
+        const titratedRemMol = remExcessMol / ex.dilutionFactor;
+        const titrantVolCm3 = (titratedRemMol / ex.titrantConc) * 1000;
+        return { ex, pureMass, sampleMol, totalExcessMol, requiredMol, isInsufficient, reactedExcessMol, remExcessMol, titratedRemMol, titrantVolCm3 };
+      }
+
+      function initParticles() {
+        state.particles = [];
+        const st = computeStoich();
+        const totalReagent = 22;
+        const reactedCount = Math.max(2, Math.round((st.reactedExcessMol / st.totalExcessMol) * totalReagent));
+        for (let i = 0; i < totalReagent; i++) {
+          state.particles.push({
+            type: 'REAGENT',
+            consumedInStep1: i < reactedCount,
+            x: 0.14 + Math.random() * 0.72,
+            y: 0.30 + Math.random() * 0.54,
+            vx: (Math.random() - 0.5) * 0.22,
+            vy: (Math.random() - 0.5) * 0.22
+          });
+        }
+        for (let i = 0; i < 8; i++) {
+          state.particles.push({
+            type: 'SAMPLE',
+            x: 0.22 + (i / 8) * 0.56,
+            y: 0.84 + (i % 2) * 0.04,
+            vx: (Math.random() - 0.5) * 0.04,
+            vy: 0
+          });
+        }
+      }
+
+      function getStepDescription() {
+        const st = computeStoich();
+        const ex = st.ex;
+        if (lang === 'zh') {
+          if (state.step === 0) return `📌 <b>認識問題與稱量：</b>${ex.whyText.zh} 現用電子天平稱量 <b>${state.sampleMass.toFixed(2)} g</b> 不純樣本並轉移至錐形瓶。`;
+          if (state.step === 1) return `⚗️ <b>加入已知過量標準試劑：</b>用移液管加入 <b>${state.excessVol.toFixed(1)} cm<sup>3</sup> 的 ${state.excessConc.toFixed(2)} M ${ex.excessName}</b>${ex.needsHeating ? '並<b>輕微加熱</b>使 NH<sub>3</sub>(g) 逸走' : ''}。樣本完全反應後，溶液中仍留下過量的 ${ex.excessName}。`;
+          if (state.step === 2) return `🧪 <b>準備返滴定：</b>${ex.dilutionFactor > 1 ? '將反應後溶液稀釋至 250.0 cm<sup>3</sup> 容量瓶，再用移液管抽取 <b>25.0 cm<sup>3</sup></b> 至潔淨錐形瓶，' : ''}加入數滴指示劑 <b>${ex.indicator.zh}</b>，並將標準 <b>${ex.titrantConc.toFixed(3)} M ${ex.titrantName}</b> 注入滴定管。`;
+          if (state.step === 3) return `💧 <b>進行返滴定至終點：</b>逐滴加入 ${ex.titrantName} 並不斷搖勻置於白瓷磚上的錐形瓶，當指示劑顏色剛好轉變（${ex.indicator.zh}）即達終點！錄得滴定管讀數為 <b>${st.titrantVolCm3.toFixed(2)} cm<sup>3</sup></b>。`;
+          return `🧮 <b>四步相減與計算 %：</b>用「總加入量 (${st.totalExcessMol.toFixed(4)} mol) − 剩餘過量 (${st.remExcessMol.toFixed(4)} mol)」求出實際反應量，再按摩爾比算出樣本純度為 <b>${state.purity.toFixed(1)}%</b>！`;
+        } else {
+          if (state.step === 0) return `📌 <b>Problem & Weighing:</b> ${ex.whyText.en} Weigh <b>${state.sampleMass.toFixed(2)} g</b> of impure sample on an electronic balance into a conical flask.`;
+          if (state.step === 1) return `⚗️ <b>Add Known Excess Reagent:</b> Pipette <b>${state.excessVol.toFixed(1)} cm<sup>3</sup> of ${state.excessConc.toFixed(2)} M ${ex.excessName}</b>${ex.needsHeating ? ' and <b>heat gently</b> to expel NH<sub>3</sub>(g)' : ''}. Excess ${ex.excessName} remains after complete reaction.`;
+          if (state.step === 2) return `🧪 <b>Prepare Back Titration:</b> ${ex.dilutionFactor > 1 ? 'Dilute mixture to 250.0 cm<sup>3</sup> in a volumetric flask and pipette <b>25.0 cm<sup>3</sup></b> into a conical flask. ' : ''}Add indicator <b>${ex.indicator.en}</b> and fill the burette with standard <b>${ex.titrantConc.toFixed(3)} M ${ex.titrantName}</b>.`;
+          if (state.step === 3) return `💧 <b>Back Titrate to Endpoint:</b> Add ${ex.titrantName} dropwise while swirling on a white tile until the sharp colour change (${ex.indicator.en}). Titre = <b>${st.titrantVolCm3.toFixed(2)} cm<sup>3</sup></b>.`;
+          return `🧮 <b>4-Step Subtraction & Purity %:</b> Subtract remaining excess (${st.remExcessMol.toFixed(4)} mol) from total added (${st.totalExcessMol.toFixed(4)} mol) to find sample purity = <b>${state.purity.toFixed(1)}%</b>!`;
+        }
+      }
+
+      // ==================== CANVAS DRAWING HELPERS ====================
+      function drawLabelTag(ctx, text, x, y, targetX, targetY, color = '#1e293b') {
+        ctx.save();
+        if (targetX !== null && targetY !== null) {
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1.2;
+          ctx.setLineDash([3, 2]);
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(targetX, targetY);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.arc(targetX, targetY, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.font = 'bold 11px Inter, Noto Sans TC, sans-serif';
+        const padX = 7;
+        const w = ctx.measureText(text).width + padX * 2;
+        const h = 20;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.roundRect(x - w / 2, y - h / 2, w, h, 6);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = color;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, x, y + 0.5);
+        ctx.restore();
+      }
+
+      function drawConicalFlask(ctx, cx, botY, fillColor, fillLevel, swirlAngle = 0) {
+        ctx.save();
+        ctx.translate(cx, botY);
+        ctx.rotate(swirlAngle);
+        const topY = -126, neckW = 15, shoulderY = -96, baseW = 62;
+
+        ctx.beginPath();
+        ctx.moveTo(-neckW, topY);
+        ctx.lineTo(-neckW, shoulderY);
+        ctx.lineTo(-baseW, -8);
+        ctx.quadraticCurveTo(-baseW - 2, 0, -baseW + 8, 0);
+        ctx.lineTo(baseW - 8, 0);
+        ctx.quadraticCurveTo(baseW + 2, 0, baseW, -8);
+        ctx.lineTo(neckW, shoulderY);
+        ctx.lineTo(neckW, topY);
+        ctx.closePath();
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+        ctx.fill();
+
+        if (fillLevel > 0.02) {
+          ctx.save();
+          ctx.clip();
+          const liqH = fillLevel * 82;
+          ctx.fillStyle = fillColor;
+          ctx.fillRect(-baseW - 5, -liqH, (baseW + 5) * 2, liqH + 5);
+          ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(-baseW, -liqH);
+          ctx.quadraticCurveTo(0, -liqH + 4, baseW, -liqH);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 2.4;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.roundRect(-neckW - 3, topY - 3, (neckW + 3) * 2, 5, 2);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.strokeStyle = '#64748b';
+        ctx.lineWidth = 1.2;
+        [-26, -44, -62].forEach((gy) => {
+          ctx.beginPath();
+          ctx.moveTo(-18, gy);
+          ctx.lineTo(-6, gy);
+          ctx.stroke();
+        });
+        ctx.restore();
+      }
+
+      function drawMacroCanvas(timeSec) {
+        const canvas = document.getElementById('macro-canvas');
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+        const W = rect.width, H = rect.height;
+        ctx.clearRect(0, 0, W, H);
+
+        const benchY = H - 26;
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillRect(0, benchY, W, 26);
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(0, benchY); ctx.lineTo(W, benchY); ctx.stroke();
+
+        const st = computeStoich();
+        const ex = st.ex;
+        const p = state.animProgress;
+        const readoutEl = document.getElementById('burette-readout');
+
+        // STEP 0: Electronic Balance + Weighing Bottle + Conical Flask
+        if (state.step === 0) {
+          readoutEl.textContent = `${ex.titrantName} ${lang === 'zh' ? '讀數' : 'Reading'}: 0.00 cm³`;
+          const balX = W * 0.27;
+          ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.roundRect(balX - 58, benchY - 46, 116, 46, 8); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#94a3b8'; ctx.fillRect(balX - 38, benchY - 54, 76, 8);
+          ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.roundRect(balX - 36, benchY - 34, 72, 22, 4); ctx.fill();
+          ctx.fillStyle = '#22c55e'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center';
+          ctx.fillText(`${state.sampleMass.toFixed(2)} g`, balX, benchY - 19);
+
+          ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.roundRect(balX - 16, benchY - 86, 32, 32, 4); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#94a3b8'; ctx.fillRect(balX - 13, benchY - 64, 26, 8);
+
+          const fkX = W * 0.68;
+          drawConicalFlask(ctx, fkX, benchY, 'rgba(224,242,254,0.2)', 0.15);
+          for (let i = 0; i < 6; i++) {
+            ctx.fillStyle = '#64748b';
+            ctx.beginPath(); ctx.arc(fkX - 24 + i * 9, benchY - 8, 4, 0, Math.PI * 2); ctx.fill();
+          }
+
+          drawLabelTag(ctx, lang === 'zh' ? '電子天平' : 'Electronic Balance', balX, benchY - 108, balX, benchY - 54, '#1e293b');
+          drawLabelTag(ctx, lang === 'zh' ? '稱量瓶 + 樣本' : 'Weighing Bottle', balX, 30, balX, benchY - 86, '#4f46e5');
+          drawLabelTag(ctx, lang === 'zh' ? '錐形瓶 (不溶於水)' : 'Conical Flask (Insoluble)', fkX, 42, fkX, benchY - 126, '#be123c');
+          return;
+        }
+
+        // STEP 1: Pipette Adding Excess Reagent + Reaction
+        if (state.step === 1) {
+          readoutEl.textContent = `${ex.titrantName} ${lang === 'zh' ? '讀數' : 'Reading'}: 0.00 cm³`;
+          const fkX = W * 0.5;
+          const liqLevel = 0.25 + 0.35 * Math.min(1, p * 1.3);
+          drawConicalFlask(ctx, fkX, benchY - (ex.needsHeating ? 18 : 0), 'rgba(224, 242, 254, 0.55)', liqLevel);
+
+          const pipY = 22;
+          ctx.fillStyle = 'rgba(224, 242, 254, 0.85)'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.8;
+          ctx.fillRect(fkX - 4, pipY, 8, 28); ctx.strokeRect(fkX - 4, pipY, 8, 28);
+          ctx.beginPath(); ctx.ellipse(fkX, pipY + 46, 11, 20, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(fkX - 4, pipY + 66); ctx.lineTo(fkX - 2, pipY + 102); ctx.lineTo(fkX + 2, pipY + 102); ctx.lineTo(fkX + 4, pipY + 66); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+          if (p < 0.85) {
+            ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5; ctx.setLineDash([5, 4]);
+            ctx.beginPath(); ctx.moveTo(fkX, pipY + 104); ctx.lineTo(fkX, benchY - 40); ctx.stroke();
+            ctx.setLineDash([]);
+          }
+
+          const solidFrac = Math.max(0, 1 - p);
+          if (solidFrac > 0.03) {
+            ctx.fillStyle = '#64748b';
+            for (let i = 0; i < Math.ceil(6 * solidFrac); i++) {
+              ctx.beginPath(); ctx.arc(fkX - 22 + i * 9, benchY - (ex.needsHeating ? 26 : 8), 4, 0, Math.PI * 2); ctx.fill();
+            }
+          }
+
+          if (ex.hasGas && p < 0.95) {
+            for (let i = 0; i < 7; i++) {
+              const by = benchY - 22 - ((timeSec * 85 + i * 22) % 78);
+              const bx = fkX - 24 + ((i * 17) % 48);
+              ctx.fillStyle = 'rgba(168, 85, 247, 0.65)';
+              ctx.beginPath(); ctx.arc(bx, by, 3.5, 0, Math.PI * 2); ctx.fill();
+            }
+            drawLabelTag(ctx, `${ex.hasGas}(g) ↑`, fkX + 78, benchY - 78, fkX + 22, benchY - 58, '#7e22ce');
+          }
+
+          if (ex.needsHeating) {
+            ctx.fillStyle = 'rgba(249, 115, 22, 0.78)';
+            ctx.beginPath(); ctx.ellipse(fkX, benchY - 8, 24, 7, 0, 0, Math.PI * 2); ctx.fill();
+            // Animated rising heat waves
+            ctx.strokeStyle = 'rgba(249, 115, 22, 0.65)';
+            ctx.lineWidth = 1.6;
+            for (let w = -1; w <= 1; w++) {
+              ctx.beginPath();
+              const wx = fkX + w * 14;
+              const wy0 = benchY - 14;
+              ctx.moveTo(wx, wy0);
+              ctx.quadraticCurveTo(wx + Math.sin(timeSec * 6 + w) * 5, wy0 - 10, wx, wy0 - 20);
+              ctx.stroke();
+            }
+            drawLabelTag(ctx, lang === 'zh' ? '輕微加熱' : 'Gentle Heating', fkX - 88, benchY - 14, fkX - 24, benchY - 10, '#ea580c');
+          }
+
+          drawLabelTag(ctx, `${lang === 'zh' ? '移液管加入過量' : 'Pipette: Excess'} ${ex.excessName}`, fkX - 108, 46, fkX - 12, 66, '#0284c7');
+          drawLabelTag(ctx, lang === 'zh' ? '錐形瓶' : 'Conical Flask', fkX + 94, benchY - 36, fkX + 46, benchY - 36, '#334155');
+          return;
+        }
+
+        // STEP 2: Prepare Titration (+ Volumetric Flask for Ex 19.12)
+        if (state.step === 2) {
+          readoutEl.textContent = `${ex.titrantName} ${lang === 'zh' ? '讀數' : 'Reading'}: 0.00 cm³`;
+          const fkX = ex.dilutionFactor > 1 ? W * 0.68 : W * 0.5;
+
+          if (ex.dilutionFactor > 1) {
+            const vfX = W * 0.28;
+            ctx.fillStyle = 'rgba(224, 242, 254, 0.55)'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 2.2;
+            ctx.beginPath(); ctx.arc(vfX, benchY - 36, 36, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = 'rgba(255,255,255,0.8)';
+            ctx.fillRect(vfX - 8, benchY - 124, 16, 56); ctx.strokeRect(vfX - 8, benchY - 124, 16, 56);
+            ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(vfX - 11, benchY - 96); ctx.lineTo(vfX + 11, benchY - 96); ctx.stroke();
+            drawLabelTag(ctx, lang === 'zh' ? '250.0 cm³ 容量瓶' : '250.0 cm³ Volumetric Flask', vfX, 34, vfX, benchY - 124, '#0284c7');
+          }
+
+          drawConicalFlask(ctx, fkX, benchY, ex.colorStart, 0.52);
+
+          const dropY = 38 + ((timeSec * 65) % 52);
+          ctx.fillStyle = ex.id === 'ex19_12' ? '#facc15' : '#ec4899';
+          ctx.beginPath(); ctx.arc(fkX, dropY, 4, 0, Math.PI * 2); ctx.fill();
+
+          drawLabelTag(ctx, `${lang === 'zh' ? '滴管加入指示劑' : 'Indicator'}: ${ex.id === 'ex19_12' ? (lang === 'zh' ? '甲基橙' : 'Methyl Orange') : (lang === 'zh' ? '酚酞' : 'Phenolphthalein')}`, fkX, 24, fkX, 42, '#be185d');
+          drawLabelTag(ctx, lang === 'zh' ? '白瓷磚' : 'White Tile', fkX - 95, benchY - 6, fkX - 65, benchY - 4, '#475569');
+          return;
+        }
+
+        // STEP 3 & STEP 4: Full DSE Titration Setup + Zoomed Meniscus
+        const titrateFrac = state.step === 3 ? p : 1;
+        const curVol = st.titrantVolCm3 * titrateFrac;
+        readoutEl.textContent = `${ex.titrantName} ${lang === 'zh' ? '讀數' : 'Reading'}: ${curVol.toFixed(2)} cm³`;
+
+        const cx = W * 0.46;
+        const standX = cx - 86;
+
+        ctx.fillStyle = '#334155'; ctx.fillRect(standX - 24, benchY - 10, 128, 10);
+        ctx.fillStyle = '#64748b'; ctx.fillRect(standX - 4, 14, 8, benchY - 24);
+
+        ctx.fillStyle = '#475569'; ctx.fillRect(standX + 4, 62, cx - standX - 16, 7);
+        ctx.beginPath(); ctx.roundRect(cx - 14, 57, 28, 17, 4); ctx.strokeStyle = '#334155'; ctx.lineWidth = 2; ctx.stroke();
+
+        ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.8;
+        ctx.fillRect(cx - 72, benchY - 9, 144, 9); ctx.strokeRect(cx - 72, benchY - 9, 144, 9);
+
+        const burTop = 14, burBot = 122;
+        ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+        ctx.fillRect(cx - 9, burTop, 18, burBot - burTop); ctx.strokeRect(cx - 9, burTop, 18, burBot - burTop);
+
+        const liqTop = burTop + 10 + titrateFrac * 62;
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.72)';
+        ctx.fillRect(cx - 7.5, liqTop, 15, burBot - liqTop);
+
+        ctx.strokeStyle = '#475569'; ctx.lineWidth = 1;
+        for (let gy = burTop + 10; gy < burBot - 6; gy += 8) {
+          ctx.beginPath(); ctx.moveTo(cx - 9, gy); ctx.lineTo(cx - 2, gy); ctx.stroke();
+        }
+
+        ctx.fillStyle = '#e11d48';
+        ctx.beginPath(); ctx.roundRect(cx - 14, burBot + 2, 28, 8, 3); ctx.fill();
+        ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(cx - 3, burBot + 10); ctx.lineTo(cx - 1.5, burBot + 24); ctx.lineTo(cx + 1.5, burBot + 24); ctx.lineTo(cx + 3, burBot + 10); ctx.stroke();
+
+        if (state.step === 3 && p < 0.96) {
+          const dropY = burBot + 28 + ((timeSec * 140) % 42);
+          ctx.fillStyle = '#38bdf8';
+          ctx.beginPath(); ctx.arc(cx, dropY, 3.2, 0, Math.PI * 2); ctx.fill();
+        }
+
+        const isEndpoint = state.step >= 4 || (state.step === 3 && p > 0.90);
+        const swirl = (state.step === 3 && p < 0.96) ? Math.sin(timeSec * 7) * 0.045 : 0;
+        drawConicalFlask(ctx, cx, benchY - 9, isEndpoint ? ex.colorEnd : ex.colorStart, 0.56, swirl);
+
+        // Zoomed Meniscus Inset
+        const zoomX = W * 0.82, zoomY = 74, zoomR = 44;
+        ctx.save();
+        ctx.beginPath(); ctx.arc(zoomX, zoomY, zoomR, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff'; ctx.fill();
+        ctx.lineWidth = 2.5; ctx.strokeStyle = '#4f46e5'; ctx.stroke();
+        ctx.clip();
+
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.55)';
+        ctx.beginPath();
+        ctx.moveTo(zoomX - 24, zoomY - 8);
+        ctx.quadraticCurveTo(zoomX, zoomY + 12, zoomX + 24, zoomY - 8);
+        ctx.lineTo(zoomX + 24, zoomY + zoomR);
+        ctx.lineTo(zoomX - 24, zoomY + zoomR);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(zoomX - 24, zoomY - 8); ctx.quadraticCurveTo(zoomX, zoomY + 12, zoomX + 24, zoomY - 8); ctx.stroke();
+
+        ctx.strokeStyle = '#e11d48'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
+        ctx.beginPath(); ctx.moveTo(zoomX - 38, zoomY + 2); ctx.lineTo(zoomX + 38, zoomY + 2); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+
+        ctx.fillStyle = '#1e293b'; ctx.font = 'bold 11px Inter, Noto Sans TC, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(`${lang === 'zh' ? '彎液面讀數' : 'Meniscus'}: ${curVol.toFixed(2)} cm³`, zoomX, zoomY + zoomR + 14);
+
+        drawLabelTag(ctx, `${lang === 'zh' ? '滴定管' : 'Burette'} (${ex.titrantName})`, cx + 76, 28, cx + 10, 32, '#0284c7');
+        drawLabelTag(ctx, lang === 'zh' ? '滴定管夾' : 'Clamp', standX + 38, 46, cx - 22, 62, '#475569');
+        drawLabelTag(ctx, lang === 'zh' ? '白瓷磚' : 'White Tile', cx + 96, benchY - 8, cx + 68, benchY - 5, '#334155');
+      }
+
+      function drawMicroCanvas(dt) {
+        const canvas = document.getElementById('micro-canvas');
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+        const W = rect.width, H = rect.height;
+
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, W, H);
+
+        const ex = EXAMPLES[state.exIdx];
+        const isAlkaliExcess = ex.id === 'ex19_12';
+
+        ctx.save();
+        if (state.zoom) {
+          ctx.translate(W / 2, H / 2);
+          ctx.scale(2.0, 2.0);
+          ctx.translate(-W / 2, -H / 2);
+        }
+
+        // Draw subtle collision ripples
+        for (let i = state.ripples.length - 1; i >= 0; i--) {
+          const rp = state.ripples[i];
+          rp.r += dt * 36;
+          rp.alpha -= dt * 1.4;
+          if (rp.alpha <= 0) {
+            state.ripples.splice(i, 1);
+            continue;
+          }
+          ctx.strokeStyle = `rgba(56, 189, 248, ${rp.alpha.toFixed(2)})`;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(rp.x * W, rp.y * H, rp.r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        state.particles.forEach((pt, idx) => {
+          pt.x += pt.vx * dt * state.speed;
+          pt.y += pt.vy * dt * state.speed;
+          if (pt.x < 0.08 || pt.x > 0.92) pt.vx *= -1;
+          if (pt.y < 0.12 || pt.y > 0.88) pt.vy *= -1;
+          const px = pt.x * W, py = pt.y * H;
+
+          if (pt.type === 'SAMPLE') {
+            if (state.step === 0 || (state.step === 1 && state.animProgress < 0.85)) {
+              ctx.fillStyle = '#cbd5e1';
+              ctx.strokeStyle = '#64748b';
+              ctx.lineWidth = 1.5;
+              ctx.beginPath();
+              ctx.roundRect(px - 8, py - 8, 16, 16, 4);
+              ctx.fill();
+              ctx.stroke();
+            }
+          } else if (pt.type === 'REAGENT' && state.step >= 1) {
+            const reactedInStep1 = pt.consumedInStep1 && (state.step > 1 || (state.step === 1 && state.animProgress > 0.45));
+            const neutralizedInStep3 = !pt.consumedInStep1 && (state.step > 3 || (state.step === 3 && state.animProgress > (idx % 10) / 10));
+
+            // Remove H2O completely: once reacted or neutralized, the ion is consumed and disappears cleanly
+            if (reactedInStep1 || neutralizedInStep3) {
+              if (!pt.rippled && state.animProgress > 0.05 && state.animProgress < 0.95) {
+                pt.rippled = true;
+                state.ripples.push({ x: pt.x, y: pt.y, r: 5, alpha: 0.85 });
+              }
+              return;
+            }
+
+            const baseCol = isAlkaliExcess ? '#38bdf8' : '#f43f5e';
+            const glowCol = isAlkaliExcess ? '#0284c7' : '#be123c';
+            const grad = ctx.createRadialGradient(px - 2, py - 2, 1, px, py, 8);
+            grad.addColorStop(0, '#ffffff');
+            grad.addColorStop(0.35, baseCol);
+            grad.addColorStop(1, glowCol);
+
+            ctx.fillStyle = grad;
+            ctx.beginPath(); ctx.arc(px, py, 7.5, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 7.5px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(isAlkaliExcess ? 'OH⁻' : 'H⁺', px, py + 2.5);
+          }
+        });
+
+        ctx.restore();
+      }
+
+      function renderCalculationPanel() {
+        const st = computeStoich();
+        const ex = st.ex;
+        const reactedPct = (st.reactedExcessMol / st.totalExcessMol) * 100;
+        const remPct = 100 - reactedPct;
+
+        document.getElementById('visual-subtraction-bar').innerHTML = `
+          <div class="flex flex-wrap items-center justify-between text-xs sm:text-sm font-extrabold text-slate-800 gap-2">
+            <span>${lang === 'zh' ? `開始加入 ${ex.excessName}` : `Initial ${ex.excessName}`}: <b class="text-indigo-700">${st.totalExcessMol.toFixed(4)} mol</b></span>
+            <span>− ${lang === 'zh' ? `過量 ${ex.excessName} (返滴定測出)` : `Excess ${ex.excessName} (Back Titration)`}: <b class="text-sky-700">${st.remExcessMol.toFixed(4)} mol</b></span>
+            <span>＝ ${lang === 'zh' ? `與樣本反應的 ${ex.excessName}` : `Reacted ${ex.excessName}`}: <b class="text-rose-700">${st.reactedExcessMol.toFixed(4)} mol</b></span>
+          </div>
+          <div class="w-full h-7 rounded-xl overflow-hidden flex border border-slate-300 bg-white">
+            <div style="width:${reactedPct.toFixed(1)}%" class="bg-rose-500 text-white text-[11px] font-black flex items-center justify-center transition-all duration-300">
+              ${lang === 'zh' ? '與樣本反應' : 'Reacted'} (${reactedPct.toFixed(0)}%)
+            </div>
+            <div style="width:${remPct.toFixed(1)}%" class="bg-sky-500 text-white text-[11px] font-black flex items-center justify-center transition-all duration-300">
+              ${lang === 'zh' ? '過量剩餘' : 'Excess Left'} (${remPct.toFixed(0)}%)
+            </div>
+          </div>
+        `;
+
+        const activeS = state.step;
+        const cardCls = (minS) => `p-3.5 rounded-xl border-2 transition ${activeS >= minS ? 'border-indigo-300 bg-indigo-50/40 step-pop' : 'border-slate-200 bg-slate-50 opacity-45'}`;
+
+        document.getElementById('calc-steps-container').innerHTML = `
+          <div class="${cardCls(1)}">
+            <div class="text-xs font-black text-indigo-700 mb-1">${lang === 'zh' ? `步驟 1：計算開始時所加入 ${ex.excessName} 的摩爾數` : `Step 1: Initial ${ex.excessName} Added (mol)`}</div>
+            <div class="text-sm font-bold text-slate-900">n(${ex.excessName})<sub>total</sub> = ${state.excessConc.toFixed(2)} × (${state.excessVol.toFixed(1)} ÷ 1000) = <b class="text-indigo-700">${st.totalExcessMol.toFixed(4)} mol</b></div>
+          </div>
+          <div class="${cardCls(3)}">
+            <div class="text-xs font-black text-sky-700 mb-1">${lang === 'zh' ? `步驟 2：從返滴定計算過量 ${ex.excessName} 的摩爾數` : `Step 2: Excess ${ex.excessName} from Back Titration`}</div>
+            <div class="text-sm font-bold text-slate-900">
+              n(${ex.titrantName}) = ${ex.titrantConc.toFixed(3)} × (${st.titrantVolCm3.toFixed(2)} ÷ 1000) = <b>${st.titratedRemMol.toFixed(4)} mol</b><br/>
+              ${ex.dilutionFactor > 1 ? (lang === 'zh' ? `250.0 cm<sup>3</sup> 中過量 ${ex.excessName} = ${st.titratedRemMol.toFixed(4)} × 10 = ` : `In 250.0 cm<sup>3</sup>, Excess = ${st.titratedRemMol.toFixed(4)} × 10 = `) : (lang === 'zh' ? `1:1 反應，過量 ${ex.excessName} = ` : `By 1:1 ratio, Excess = `)}
+              <b class="text-sky-700">${st.remExcessMol.toFixed(4)} mol</b>
+            </div>
+          </div>
+          <div class="${cardCls(4)}">
+            <div class="text-xs font-black text-rose-700 mb-1">${lang === 'zh' ? `步驟 3：相減求與樣本反應的 ${ex.excessName}` : `Step 3: Subtract to Find Reacted ${ex.excessName}`}</div>
+            <div class="text-sm font-bold text-slate-900">${st.totalExcessMol.toFixed(4)} − ${st.remExcessMol.toFixed(4)} = <b class="text-rose-700">${st.reactedExcessMol.toFixed(4)} mol</b></div>
+          </div>
+          <div class="${cardCls(4)}">
+            <div class="text-xs font-black text-emerald-700 mb-1">${lang === 'zh' ? `步驟 4：計算樣本中 ${ex.formulaHtml} 的質量百分比` : `Step 4: Mass & % by Mass of ${ex.formulaHtml}`}</div>
+            <div class="text-sm font-bold text-slate-900">
+              n(${ex.formulaHtml}) = ${st.reactedExcessMol.toFixed(4)} ÷ ${ex.ratioSampleToExcess} = <b>${st.sampleMol.toFixed(4)} mol</b><br/>
+              ${lang === 'zh' ? '質量百分比' : '% by mass'} = (${st.pureMass.toFixed(2)} ÷ ${state.sampleMass.toFixed(2)}) × 100% = <b class="text-emerald-700 text-base">${state.purity.toFixed(1)}%</b>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderUI() {
+        const t = I18N[lang];
+        const st = computeStoich();
+        const ex = st.ex;
+
+        document.getElementById('hdr-school').textContent = t.school;
+        document.getElementById('hdr-credit').textContent = t.credit;
+        document.getElementById('hdr-title').textContent = t.title;
+        document.getElementById('lang-toggle-label').textContent = t.langBtn;
+        document.querySelector('.dev-lbl-mobile').textContent = t.devMobile;
+        document.querySelector('.dev-lbl-tablet').textContent = t.devTablet;
+        document.querySelector('.dev-lbl-desktop').textContent = t.devDesktop;
+
+        document.getElementById('ex-select-title').innerHTML = `<span>📖</span> ${t.exSelectTitle}`;
+        document.getElementById('ex-eq-badge').innerHTML = ex.eq1;
+        document.getElementById('btn-reset-textbook').textContent = t.resetTextbook;
+        document.getElementById('insufficient-warning').textContent = t.insufficientWarn;
+        document.getElementById('insufficient-warning').classList.toggle('hidden', !st.isInsufficient);
+
+        document.getElementById('lbl-mass').textContent = t.lblMass;
+        document.getElementById('val-mass').textContent = `${state.sampleMass.toFixed(2)} g`;
+        document.getElementById('desc-sample').innerHTML = lang === 'zh'
+          ? `目標純度 = ${state.purity.toFixed(1)}%（純 ${ex.formulaHtml} = ${st.pureMass.toFixed(2)} g）`
+          : `Target Purity = ${state.purity.toFixed(1)}% (Pure ${ex.formulaHtml} = ${st.pureMass.toFixed(2)} g)`;
+
+        document.getElementById('lbl-acid-conc').innerHTML = lang === 'zh'
+          ? `${ex.excessName} 濃度 (M)`
+          : `${ex.excessName} Conc. (M)`;
+        document.getElementById('val-acid-conc').textContent = `${state.excessConc.toFixed(2)} M`;
+        document.getElementById('desc-conc').innerHTML = lang === 'zh'
+          ? `總加入摩爾數 = <b>${st.totalExcessMol.toFixed(4)} mol</b>`
+          : `Total Added = <b>${st.totalExcessMol.toFixed(4)} mol</b>`;
+
+        document.getElementById('lbl-acid-vol').innerHTML = lang === 'zh'
+          ? `${ex.excessName} 體積 (cm³)`
+          : `${ex.excessName} Vol. (cm³)`;
+        document.getElementById('val-acid-vol').innerHTML = `${state.excessVol.toFixed(1)} cm<sup>3</sup>`;
+        document.getElementById('desc-titrant-req').innerHTML = lang === 'zh'
+          ? `➔ 返滴定所需 ${ex.titrantConc.toFixed(3)} M ${ex.titrantName} = <b>${st.titrantVolCm3.toFixed(2)} cm<sup>3</sup></b>`
+          : `➔ ${ex.titrantConc.toFixed(3)} M ${ex.titrantName} Titre = <b>${st.titrantVolCm3.toFixed(2)} cm<sup>3</sup></b>`;
+        document.getElementById('footer-text').textContent = t.footer;
+
+        const exBtns = document.getElementById('example-btns');
+        exBtns.innerHTML = '';
+        EXAMPLES.forEach((item, idx) => {
+          const active = idx === state.exIdx;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `p-3 rounded-xl border text-left transition cursor-pointer flex items-center gap-3 ${
+            active ? 'bg-indigo-50 border-indigo-500 ring-2 ring-indigo-200 text-indigo-950' : 'bg-slate-50 border-slate-200 hover:bg-slate-100 text-slate-700'
+          }`;
+          btn.innerHTML = `
+            <span class="text-2xl flex-shrink-0">${item.icon}</span>
+            <div class="min-w-0">
+              <div class="text-[11px] font-black text-indigo-600">${item.badge[lang]}</div>
+              <div class="font-extrabold text-xs sm:text-sm truncate">${item.name[lang]}</div>
+            </div>
+          `;
+          btn.addEventListener('click', () => {
+            state.exIdx = idx;
+            state.sampleMass = item.sampleMass;
+            state.purity = item.defaultPurity;
+            state.excessConc = item.excessConc;
+            state.excessVol = item.defaultExcessVol;
+            document.getElementById('slider-mass').value = state.sampleMass;
+            document.getElementById('slider-acid-conc').value = state.excessConc;
+            const slV = document.getElementById('slider-acid-vol');
+            slV.min = 25; slV.max = 90; slV.value = state.excessVol;
+            state.step = 0; state.animProgress = 1; state.autoPlay = false; state.ripples = [];
+            initParticles();
+            renderUI();
+          });
+          exBtns.appendChild(btn);
+        });
+
+        const pillsEl = document.getElementById('step-pills');
+        pillsEl.innerHTML = '';
+        t.stepLabels.forEach((lbl, idx) => {
+          const active = idx === state.step;
+          const done = idx < state.step;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer ${
+            active ? 'bg-indigo-600 text-white shadow-sm' : done ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'
+          }`;
+          btn.textContent = (done ? '✓ ' : '') + lbl;
+          btn.addEventListener('click', () => {
+            state.autoPlay = false;
+            state.step = idx;
+            state.animProgress = 0;
+            renderUI();
+          });
+          pillsEl.appendChild(btn);
+        });
+
+        document.getElementById('step-detail-card').innerHTML = getStepDescription();
+        document.getElementById('macro-status-bar').textContent = t.stepLabels[state.step];
+
+        const isAlkaliExcess = ex.id === 'ex19_12';
+        document.getElementById('micro-legend').innerHTML = `
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full ${isAlkaliExcess ? 'bg-sky-400' : 'bg-rose-500'}"></span>${isAlkaliExcess ? 'OH<sup>-</sup> (aq)' : 'H<sup>+</sup> (aq)'}</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-slate-300"></span>${ex.formulaHtml}</span>
+          ${ex.hasGas ? `<span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-purple-400"></span>${ex.hasGas} (g)</span>` : ''}
+        `;
+
+        renderCalculationPanel();
+      }
+
+      function applyDeviceMode(mode) {
+        deviceMode = mode;
+        document.body.classList.remove('device-mobile', 'device-tablet', 'device-desktop');
+        document.body.classList.add(`device-${mode}`);
+        document.querySelectorAll('.device-btn').forEach((btn) => {
+          const active = btn.dataset.device === mode;
+          btn.className = active
+            ? 'device-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm transition cursor-pointer flex items-center gap-1'
+            : 'device-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-white transition cursor-pointer flex items-center gap-1';
+        });
+      }
+      document.querySelectorAll('.device-btn').forEach(b => b.addEventListener('click', () => applyDeviceMode(b.dataset.device)));
+
+      document.getElementById('lang-toggle').addEventListener('click', () => { lang = lang === 'zh' ? 'en' : 'zh'; renderUI(); });
+      document.getElementById('slider-mass').addEventListener('input', (e) => { state.sampleMass = parseFloat(e.target.value); state.ripples = []; initParticles(); renderUI(); });
+      document.getElementById('slider-acid-conc').addEventListener('input', (e) => { state.excessConc = parseFloat(e.target.value); state.ripples = []; initParticles(); renderUI(); });
+      document.getElementById('slider-acid-vol').addEventListener('input', (e) => { state.excessVol = parseFloat(e.target.value); state.ripples = []; initParticles(); renderUI(); });
+      document.getElementById('btn-reset-textbook').addEventListener('click', () => {
+        const ex = EXAMPLES[state.exIdx];
+        state.sampleMass = ex.sampleMass;
+        state.purity = ex.defaultPurity;
+        state.excessConc = ex.excessConc;
+        state.excessVol = ex.defaultExcessVol;
+        document.getElementById('slider-mass').value = state.sampleMass;
+        document.getElementById('slider-acid-conc').value = state.excessConc;
+        document.getElementById('slider-acid-vol').value = state.excessVol;
+        state.ripples = [];
+        initParticles();
+        renderUI();
+      });
+      document.getElementById('btn-autoplay').addEventListener('click', () => {
+        if (state.step === 4) { state.step = 0; state.animProgress = 0; }
+        state.autoPlay = !state.autoPlay;
+        renderUI();
+      });
+      document.getElementById('btn-zoom').addEventListener('click', () => { state.zoom = !state.zoom; renderUI(); });
+      document.querySelectorAll('.spd-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.speed = parseFloat(btn.dataset.speed);
+          document.querySelectorAll('.spd-btn').forEach(b => b.className = 'spd-btn px-2 py-1 text-xs font-bold rounded-md text-slate-600 cursor-pointer');
+          btn.className = 'spd-btn px-2 py-1 text-xs font-bold rounded-md bg-white text-indigo-700 shadow-sm cursor-pointer';
+        });
+      });
+
+      let lastTime = performance.now();
+      function animate(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        if (state.animProgress < 1) {
+          state.animProgress = Math.min(1, state.animProgress + dt * 0.45 * state.speed);
+        } else if (state.autoPlay) {
+          if (state.step < 4) {
+            state.step += 1;
+            state.animProgress = 0;
+            renderUI();
+          } else {
+            state.autoPlay = false;
+            renderUI();
+          }
+        }
+
+        drawMacroCanvas(now / 1000);
+        drawMicroCanvas(dt);
+        requestAnimationFrame(animate);
+      }
+
+      applyDeviceMode(deviceMode);
+      initParticles();
+      renderUI();
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>
