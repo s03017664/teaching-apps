@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-11-29T00:25:54.420Z",
+  "updatedAt": "2026-12-01T02:23:32.053Z",
   "folders": [
     "中三",
     "中四",
@@ -12,10 +12,21 @@
   ],
   "items": [
     {
+      "fileName": "Chap12.8 限量反應物與過量反應物.html",
+      "originalFileName": "Chap12.8 限量反應物與過量反應物.html",
+      "displayName": "Chap12.8 限量反應物與過量反應物.html",
+      "folder": "中四",
+      "pinned": false,
+      "size": 139230,
+      "createdAt": "2026-12-01T02:23:31.275Z",
+      "updatedAt": "2026-12-01T02:23:31.275Z"
+    },
+    {
       "fileName": "Chap 10 平衡化學反應方程式.html",
       "originalFileName": "Chap 10 平衡化學反應方程式.html",
       "displayName": "Chap 10 平衡化學反應方程式.html",
       "folder": "中四",
+      "pinned": false,
       "size": 45384,
       "createdAt": "2026-11-25T08:10:40.895Z",
       "updatedAt": "2026-11-25T08:10:40.895Z"
@@ -25,6 +36,7 @@
       "originalFileName": "Chap 11 置換反應 & 離子方程式.html",
       "displayName": "Chap 11 置換反應 & 離子方程式.html",
       "folder": "中四",
+      "pinned": false,
       "size": 42763,
       "createdAt": "2026-11-25T08:10:27.875Z",
       "updatedAt": "2026-11-25T08:10:27.875Z"
@@ -34,6 +46,7 @@
       "originalFileName": "Chap 12 摩爾比.html",
       "displayName": "Chap 12 摩爾比.html",
       "folder": "中四",
+      "pinned": false,
       "size": 220509,
       "createdAt": "2026-11-25T08:10:30.284Z",
       "updatedAt": "2026-11-25T08:10:30.284Z"
@@ -43,6 +56,7 @@
       "originalFileName": "Chap 16 酸鹼中和滴定與指示劑選擇.html",
       "displayName": "Chap 16 酸鹼中和滴定與指示劑選擇.html",
       "folder": "中四",
+      "pinned": false,
       "size": 48992,
       "createdAt": "2026-11-25T08:10:32.633Z",
       "updatedAt": "2026-11-25T08:10:32.633Z"
@@ -52,6 +66,7 @@
       "originalFileName": "Chap 2 液態空氣分餾模擬平台.html",
       "displayName": "Chap 2 液態空氣分餾模擬平台.html",
       "folder": "中三",
+      "pinned": false,
       "size": 43081,
       "createdAt": "2026-11-25T08:10:40.895Z",
       "updatedAt": "2026-11-25T08:10:40.895Z"
@@ -61,6 +76,7 @@
       "originalFileName": "Chap 30 氧化還原全方位學習系統.html",
       "displayName": "Chap 30 氧化還原全方位學習系統.html",
       "folder": "中五",
+      "pinned": false,
       "size": 153204,
       "createdAt": "2026-11-25T08:10:35.242Z",
       "updatedAt": "2026-11-25T08:10:35.242Z"
@@ -70,6 +86,7 @@
       "originalFileName": "Chap 30 氧化還原全方位學習系統_刪.html",
       "displayName": "Chap 30 氧化還原全方位學習系統_刪.html",
       "folder": "中五",
+      "pinned": false,
       "size": 181317,
       "createdAt": "2026-11-25T08:10:40.895Z",
       "updatedAt": "2026-11-25T08:10:40.895Z"
@@ -79,6 +96,7 @@
       "originalFileName": "Chap 31 含惰性電極的化學電池互動實驗室.html",
       "displayName": "Chap 31 含惰性電極的化學電池互動實驗室.html",
       "folder": "中五",
+      "pinned": false,
       "size": 99445,
       "createdAt": "2026-11-25T08:10:37.838Z",
       "updatedAt": "2026-11-25T08:10:37.838Z"
@@ -88,6 +106,7 @@
       "originalFileName": "Chap 32 電解原理與化學電池比較互動平台.html",
       "displayName": "Chap 32 電解原理與化學電池比較互動平台.html",
       "folder": "中五",
+      "pinned": false,
       "size": 145458,
       "createdAt": "2026-11-25T08:10:40.027Z",
       "updatedAt": "2026-11-25T08:10:40.027Z"
@@ -97,6 +116,7 @@
       "originalFileName": "Chap 51 速率方程與對數圖解法互動教學.html",
       "displayName": "Chap 51 速率方程與對數圖解法互動教學.html",
       "folder": "中六",
+      "pinned": false,
       "size": 118939,
       "createdAt": "2026-11-25T08:10:40.895Z",
       "updatedAt": "2026-11-25T08:10:40.895Z"
@@ -106,6 +126,7 @@
       "originalFileName": "Chap 52 阿列紐斯方程.html",
       "displayName": "Chap 52 阿列紐斯方程.html",
       "folder": "中六",
+      "pinned": false,
       "size": 34951,
       "createdAt": "2026-11-25T08:10:40.895Z",
       "updatedAt": "2026-11-25T08:10:40.895Z"
@@ -115,6 +136,7 @@
       "originalFileName": "Chap 62 液液萃取微觀模擬.html",
       "displayName": "Chap 62 液液萃取微觀模擬.html",
       "folder": "中六",
+      "pinned": false,
       "size": 44800,
       "createdAt": "2026-11-25T08:10:40.895Z",
       "updatedAt": "2026-11-25T08:10:40.895Z"
@@ -124,6 +146,7 @@
       "originalFileName": "Chap 62_2 色層分析法微觀與宏觀模擬.html",
       "displayName": "Chap 62_2 色層分析法微觀與宏觀模擬.html",
       "folder": "中六",
+      "pinned": false,
       "size": 38845,
       "createdAt": "2026-11-25T08:10:40.895Z",
       "updatedAt": "2026-11-25T08:10:40.895Z"
@@ -133,6 +156,7 @@
       "originalFileName": "Chap 63.4 測定果汁中抗壞血酸的質量.html",
       "displayName": "Chap 63.4 測定果汁中抗壞血酸的質量.html",
       "folder": "中六",
+      "pinned": false,
       "size": 168495,
       "createdAt": "2026-11-25T08:10:40.895Z",
       "updatedAt": "2026-11-25T08:10:40.895Z"
@@ -142,6 +166,7 @@
       "originalFileName": "Chap 7 化學離子大師_新.html",
       "displayName": "Chap 7 化學離子大師_新.html",
       "folder": "中四",
+      "pinned": false,
       "size": 142775,
       "createdAt": "2026-11-25T08:10:40.895Z",
       "updatedAt": "2026-11-25T08:10:40.895Z"
@@ -151,6 +176,7 @@
       "originalFileName": "Chap 7 化學離子大師_舊.html",
       "displayName": "Chap 7 化學離子大師_舊.html",
       "folder": "中四",
+      "pinned": false,
       "size": 80540,
       "createdAt": "2026-11-25T08:10:40.895Z",
       "updatedAt": "2026-11-25T08:10:40.895Z"
@@ -160,6 +186,7 @@
       "originalFileName": "Chap 7_2 離子的遷移.html",
       "displayName": "Chap 7_2 離子的遷移.html",
       "folder": "中四",
+      "pinned": false,
       "size": 52036,
       "createdAt": "2026-11-25T08:10:40.895Z",
       "updatedAt": "2026-11-25T08:10:40.895Z"
@@ -169,6 +196,7 @@
       "originalFileName": "hkdse_chemistry_ch_64_instrumental_analytical_methods_v2.html",
       "displayName": "Chap 64 儀器分析方法",
       "folder": "中六",
+      "pinned": false,
       "size": 191169,
       "createdAt": "2026-11-28T04:16:51.796Z",
       "updatedAt": "2026-11-28T04:16:51.796Z"
@@ -178,6 +206,7 @@
       "originalFileName": "jfif_jpeg.html",
       "displayName": "JFIF 轉 JPEG",
       "folder": "工具",
+      "pinned": false,
       "size": 45588,
       "createdAt": "2026-11-27T17:16:40.748Z",
       "updatedAt": "2026-11-27T17:16:40.748Z"
@@ -187,6 +216,7 @@
       "originalFileName": "pat_pet_v1_4_0_shiba_care.html",
       "displayName": "Pat Pet 護理手帳",
       "folder": "工具",
+      "pinned": false,
       "size": 643209,
       "createdAt": "2026-11-27T17:18:23.410Z",
       "updatedAt": "2026-11-27T17:18:23.410Z"
@@ -196,6 +226,7 @@
       "originalFileName": "index.html",
       "displayName": "index.html",
       "folder": "中三",
+      "pinned": false,
       "size": 138211,
       "createdAt": "2026-11-25T08:10:40.895Z",
       "updatedAt": "2026-11-29T00:25:21.073Z"
@@ -205,6 +236,7 @@
       "originalFileName": "qrquick_v1_5_0_svg.html",
       "displayName": "QRQuick",
       "folder": "工具",
+      "pinned": false,
       "size": 132899,
       "createdAt": "2026-11-27T17:16:12.512Z",
       "updatedAt": "2026-11-27T17:16:12.512Z"
@@ -214,6 +246,7 @@
       "originalFileName": "v1_1_0.html",
       "displayName": "親子棋館.html",
       "folder": "互動遊戲",
+      "pinned": false,
       "size": 169155,
       "createdAt": "2026-11-27T17:14:31.311Z",
       "updatedAt": "2026-11-27T17:14:31.311Z"
@@ -223,6 +256,7 @@
       "originalFileName": "寶可夢親子對戰平台.html",
       "displayName": "寶可夢親子對戰平台.html",
       "folder": "互動遊戲",
+      "pinned": false,
       "size": 144965,
       "createdAt": "2026-11-25T08:10:40.895Z",
       "updatedAt": "2026-11-25T08:10:40.895Z"
