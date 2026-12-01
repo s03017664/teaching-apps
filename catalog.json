@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-01T02:23:32.053Z",
+  "updatedAt": "2026-12-01T02:23:43.424Z",
   "folders": [
     "中三",
     "中四",
@@ -11,16 +11,6 @@
     "未分類"
   ],
   "items": [
-    {
-      "fileName": "Chap12.8 限量反應物與過量反應物.html",
-      "originalFileName": "Chap12.8 限量反應物與過量反應物.html",
-      "displayName": "Chap12.8 限量反應物與過量反應物.html",
-      "folder": "中四",
-      "pinned": false,
-      "size": 139230,
-      "createdAt": "2026-12-01T02:23:31.275Z",
-      "updatedAt": "2026-12-01T02:23:31.275Z"
-    },
     {
       "fileName": "Chap 10 平衡化學反應方程式.html",
       "originalFileName": "Chap 10 平衡化學反應方程式.html",
@@ -192,6 +182,16 @@
       "updatedAt": "2026-11-25T08:10:40.895Z"
     },
     {
+      "fileName": "Chap12.8 限量反應物與過量反應物.html",
+      "originalFileName": "Chap12.8 限量反應物與過量反應物.html",
+      "displayName": "Chap12.8 限量反應物與過量反應物.html",
+      "folder": "中四",
+      "pinned": false,
+      "size": 139230,
+      "createdAt": "2026-12-01T02:23:31.275Z",
+      "updatedAt": "2026-12-01T02:23:31.275Z"
+    },
+    {
       "fileName": "hkdse_chemistry_ch_64_instrumental_analytical_methods_v2.html",
       "originalFileName": "hkdse_chemistry_ch_64_instrumental_analytical_methods_v2.html",
       "displayName": "Chap 64 儀器分析方法",
@@ -225,7 +225,7 @@
       "fileName": "publisher.html",
       "originalFileName": "index.html",
       "displayName": "index.html",
-      "folder": "中三",
+      "folder": "未分類",
       "pinned": false,
       "size": 138211,
       "createdAt": "2026-11-25T08:10:40.895Z",
