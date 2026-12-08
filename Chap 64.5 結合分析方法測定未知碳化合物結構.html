@@ -1,0 +1,2681 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>聖公會梁季彜中學｜化學科 64.5 結合分析方法測定未知碳化合物結構</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0f2544;
+      --gold: #d4a63e;
+      --accent: #0284c7;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    /* Custom scrollbar for clean classroom UI */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #e2e8f0; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+    /* Flowchart node transitions */
+    .flow-node {
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flow-node.active-node {
+      transform: scale(1.05);
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.45), 0 12px 24px -6px rgba(14, 165, 233, 0.35);
+      border-color: #0284c7 !important;
+      background-color: #e0f2fe !important;
+    }
+    .flow-node.completed-node {
+      border-color: #10b981 !important;
+      background-color: #ecfdf5 !important;
+    }
+    .flow-arrow {
+      transition: stroke 0.4s ease, stroke-width 0.4s ease;
+    }
+    .flow-arrow.active-arrow {
+      stroke: #0284c7;
+      stroke-width: 3.5;
+      filter: drop-shadow(0 0 4px rgba(2, 132, 199, 0.6));
+    }
+    .flow-svg-node {
+      cursor: pointer;
+      transition: filter 0.3s ease;
+    }
+    .flow-svg-node rect {
+      transition: all 0.35s ease;
+    }
+    .flow-svg-node.active-node rect {
+      fill: #e0f2fe !important;
+      stroke: #0284c7 !important;
+      stroke-width: 3.2 !important;
+      filter: drop-shadow(0 4px 10px rgba(2, 132, 199, 0.35));
+    }
+    .flow-svg-node.completed-node rect {
+      fill: #ecfdf5 !important;
+      stroke: #10b981 !important;
+      stroke-width: 2.6 !important;
+    }
+
+    /* Magnifying Glass Lens */
+    #magnifier-lens {
+      position: fixed;
+      pointer-events: none;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      border: 4px solid #0284c7;
+      box-shadow: 0 10px 30px rgba(15, 37, 68, 0.45), inset 0 0 14px rgba(255,255,255,0.6);
+      overflow: hidden;
+      z-index: 9999;
+      display: none;
+      background: #ffffff;
+    }
+    #magnifier-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .zoom-active .zoomable-canvas {
+      cursor: crosshair;
+    }
+
+    /* Interactive blank pills */
+    .blank-pill {
+      display: inline-block;
+      min-width: 72px;
+      padding: 2px 10px;
+      margin: 0 3px;
+      border-bottom: 2.5px dashed #0284c7;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+    .blank-pill:hover {
+      background: #bae6fd;
+      transform: translateY(-1px);
+    }
+    .blank-pill.filled {
+      border-bottom: 2.5px solid #059669;
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    /* Subtle pulse for active highlights */
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45); }
+      50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+    }
+    .pulse-ring {
+      animation: pulseGlow 2s infinite;
+    }
+
+    /* Silver mirror shimmer */
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .silver-mirror-bg {
+      background: linear-gradient(120deg, #cbd5e1 20%, #f8fafc 45%, #94a3b8 60%, #e2e8f0 80%);
+      background-size: 200% 100%;
+      animation: shimmer 2.8s infinite linear;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Magnifier Floating Lens -->
+  <div id="magnifier-lens">
+    <canvas id="magnifier-canvas" width="210" height="210"></canvas>
+  </div>
+
+  <!-- ==================== TOP HEADER & BRANDING ==================== -->
+  <header class="bg-[#0f2544] text-white shadow-lg sticky top-0 z-40 border-b-4 border-[#d4a63e]">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-1.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Left: SKHLKYSS Crest + School & Topic Title -->
+      <div class="flex items-center gap-3">
+        <!-- Exact Inline SVG Reproduction of SKHLKYSS Crest (lky logo.png) -->
+        <svg class="w-11 h-12 sm:w-12 sm:h-14 flex-shrink-0 drop-shadow-md" viewBox="0 0 140 160" xmlns="http://www.w3.org/2000/svg" aria-label="SKHLKYSS School Crest">
+          <defs>
+            <!-- Shield Clip Path for Radiating Rays -->
+            <clipPath id="skhlkyss-shield-clip">
+              <path d="M22 10 L98 10 L98 68 C98 96 60 112 60 112 C60 112 22 96 22 68 Z" />
+            </clipPath>
+            <!-- Curved Path for Ribbon Motto -->
+            <path id="motto-arc" d="M22 117 Q60 132 98 117" />
+          </defs>
+
+          <!-- Outer White Bordered Shield Base -->
+          <path d="M18 6 L102 6 L102 68 C102 100 60 117 60 117 C60 117 18 100 18 68 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+
+          <!-- Radiating Alternating Royal-Blue (#2659A8), Yellow (#FFD400), and White Rays -->
+          <g clip-path="url(#skhlkyss-shield-clip)">
+            <rect x="18" y="6" width="84" height="110" fill="#ffffff" />
+            <!-- Top-Left Quadrant Rays -->
+            <polygon points="60,46 15,6 34,6" fill="#FFD400" />
+            <polygon points="60,46 34,6 50,6" fill="#2659A8" />
+            <polygon points="60,46 15,18 15,34" fill="#FFD400" />
+            <polygon points="60,46 15,34 15,46" fill="#2659A8" />
+            <!-- Top-Right Quadrant Rays -->
+            <polygon points="60,46 105,6 86,6" fill="#FFD400" />
+            <polygon points="60,46 86,6 70,6" fill="#2659A8" />
+            <polygon points="60,46 105,18 105,34" fill="#FFD400" />
+            <polygon points="60,46 105,34 105,46" fill="#2659A8" />
+            <!-- Bottom-Left Quadrant Rays -->
+            <polygon points="60,46 15,52 15,74" fill="#2659A8" />
+            <polygon points="60,46 15,74 15,92" fill="#FFD400" />
+            <polygon points="60,46 22,112 46,112" fill="#2659A8" />
+            <polygon points="60,46 15,98 28,112" fill="#FFD400" />
+            <!-- Bottom-Right Quadrant Rays -->
+            <polygon points="60,46 105,52 105,74" fill="#2659A8" />
+            <polygon points="60,46 105,74 105,92" fill="#FFD400" />
+            <polygon points="60,46 98,112 74,112" fill="#2659A8" />
+            <polygon points="60,46 105,98 92,112" fill="#FFD400" />
+          </g>
+
+          <!-- Bold White Cross with Bright Yellow (#FFD400) Outline -->
+          <path d="M50 10 L70 10 L70 36 L98 36 L98 56 L70 56 L70 112 L50 112 L50 56 L22 56 L22 36 L50 36 Z"
+                fill="#ffffff" stroke="#FFD400" stroke-width="3" stroke-linejoin="miter" clip-path="url(#skhlkyss-shield-clip)" />
+
+          <!-- Bold Red (#D60000) Sans-Serif Letters Inside Cross -->
+          <g fill="#D60000" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="14.5" text-anchor="middle">
+            <!-- Top Vertical Arm -->
+            <text x="60" y="30">L</text>
+            <!-- Horizontal Bar -->
+            <text x="38" y="51">S</text>
+            <text x="60" y="51">K</text>
+            <text x="82" y="51">H</text>
+            <!-- Lower Vertical Arm (Stacked Vertically) -->
+            <text x="60" y="71">Y</text>
+            <text x="60" y="88">S</text>
+            <text x="60" y="105">S</text>
+          </g>
+
+          <!-- Curved Yellow Ribbon Scroll with Folded Ends -->
+          <!-- Left Ribbon Tail -->
+          <path d="M8 103 L24 109 L19 124 L4 117 Z" fill="#FFD400" stroke="#ffffff" stroke-width="1.2" />
+          <path d="M24 109 L21 118 L18 113 Z" fill="#d97706" />
+          <!-- Right Ribbon Tail -->
+          <path d="M112 103 L96 109 L101 124 L116 117 Z" fill="#FFD400" stroke="#ffffff" stroke-width="1.2" />
+          <path d="M96 109 L99 118 L102 113 Z" fill="#d97706" />
+          <!-- Main Curved Ribbon Body -->
+          <path d="M19 107 Q60 123 101 107 L98 126 Q60 142 22 126 Z" fill="#FFD400" stroke="#ffffff" stroke-width="1.5" />
+          <!-- Red Uppercase Motto Along the Curve -->
+          <text fill="#D60000" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="7.6" letter-spacing="0.25">
+            <textPath href="#motto-arc" startOffset="50%" text-anchor="middle">THE LORD IS MY LIGHT</textPath>
+          </text>
+        </svg>
+
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs sm:text-sm font-bold tracking-wide text-[#f6d878]" data-i18n="schoolDept">聖公會梁季彜中學｜化學科</span>
+            <span class="text-[11px] bg-white/15 text-sky-100 px-2 py-0.5 rounded-full font-medium" data-i18n="credit">由吳柏霖老師設計</span>
+          </div>
+          <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white leading-snug" data-i18n="mainTitle">
+            第64.5節 結合分析方法測定未知碳化合物結構
+          </h1>
+        </div>
+      </div>
+
+      <!-- Right: Global Classroom Tools -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- IR Table 64.2 Modal Button -->
+        <button id="btn-ir-table" class="flex items-center gap-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm px-3 py-2 rounded-xl shadow transition cursor-pointer">
+          <span>📋</span>
+          <span data-i18n="btnIrTable">紅外對照表 (表64.2)</span>
+        </button>
+
+        <!-- Zoom / Magnifier Mode Toggle -->
+        <button id="btn-zoom-mode" class="flex items-center gap-1.5 bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs sm:text-sm px-3 py-2 rounded-xl shadow border border-slate-500 transition cursor-pointer">
+          <span>🔍</span>
+          <span data-i18n="btnZoomOff">放大鏡模式：關</span>
+        </button>
+
+        <!-- Bilingual Toggle -->
+        <button id="btn-lang-toggle" class="flex items-center gap-1.5 bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow transition cursor-pointer">
+          <span>🌐</span>
+          <span id="lang-label">English</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== 4-PAGE NAVIGATION TABS ==================== -->
+    <nav class="bg-slate-900/90 border-t border-slate-700/80">
+      <div class="max-w-[1600px] mx-auto px-2 sm:px-5 flex overflow-x-auto gap-1.5 py-1.5">
+        <button class="nav-tab flex-shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer bg-sky-600 text-white shadow" data-tab="page1">
+          <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-xs">1</span>
+          <span data-i18n="tab1">溫習流程動畫</span>
+        </button>
+        <button class="nav-tab flex-shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer text-slate-300 hover:bg-slate-800 hover:text-white" data-tab="page2">
+          <span class="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center text-xs">2</span>
+          <span data-i18n="tab2">例題 64.10 質譜碎裂動畫</span>
+        </button>
+        <button class="nav-tab flex-shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer text-slate-300 hover:bg-slate-800 hover:text-white" data-tab="page3">
+          <span class="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center text-xs">3</span>
+          <span data-i18n="tab3">課堂練習 64.8 (1) 化合物 J</span>
+        </button>
+        <button class="nav-tab flex-shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer text-slate-300 hover:bg-slate-800 hover:text-white" data-tab="page4">
+          <span class="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center text-xs">4</span>
+          <span data-i18n="tab4">課堂練習 64.8 (2) 化合物 K 與化學試驗</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto p-2.5 sm:p-3.5">
+
+    <!-- ================================================================ -->
+    <!-- PAGE 1: INTERACTIVE REVISION FLOWCHART ANIMATION (p.151)         -->
+    <!-- ================================================================ -->
+    <section id="page1" class="tab-page lg:h-[calc(100vh-124px)] lg:min-h-[540px] lg:max-h-[820px] flex flex-col">
+      <!-- Dual-View Desktop Widescreen Workspace (No Scrolling Needed) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch flex-1 min-h-0">
+        <!-- Left (5 cols): Interactive Textbook Flowchart (Single-Screen Fit) -->
+        <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-3.5 flex flex-col justify-between min-h-0">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight" data-i18n="p1Title">
+                綜合分析策略流程溫習（課本第 151 頁）
+              </h2>
+              <span class="inline-block mt-1 text-[11px] font-extrabold uppercase tracking-wider text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md" data-i18n="p1FlowBadge">流程圖（可點擊步驟跳轉）</span>
+            </div>
+            <span id="p1-step-indicator" class="text-xs sm:text-sm font-extrabold text-sky-800 bg-sky-100 px-3 py-1 rounded-xl flex-shrink-0">步驟 1 / 5</span>
+          </div>
+
+          <!-- Flowchart SVG + Interactive Nodes Container (Unified Continuous SVG Overlay) -->
+          <div class="relative w-full my-auto py-2 select-none flex flex-col justify-center">
+            <!-- Single Unified Continuous SVG Connector Layer (Zero Breaks) -->
+            <svg class="absolute inset-0 w-full h-full pointer-events-none z-0" viewBox="0 0 400 360" preserveAspectRatio="none">
+              <!-- Top to 3 branches -->
+              <path id="fa-1" class="flow-arrow" d="M200 28 L200 48 L67 48 L67 132" fill="none" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+              <path id="fa-2" class="flow-arrow" d="M200 28 L200 132" fill="none" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+              <path id="fa-3" class="flow-arrow" d="M200 28 L200 48 L333 48 L333 132" fill="none" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- Empirical + Mr -> Molecular Formula -->
+              <path id="fa-4" class="flow-arrow" d="M67 162 L67 195 L133 195 L133 222" fill="none" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+              <path id="fa-5" class="flow-arrow" d="M200 162 L200 195 L133 195" fill="none" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- Molecular Formula + Functional Group -> Structural Formula (100% Continuous Single Path) -->
+              <path id="fa-7" class="flow-arrow" d="M133 256 L133 288 L165 288 L165 320" fill="none" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+              <path id="fa-6" class="flow-arrow" d="M333 162 L333 288 L165 288 L165 320" fill="none" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+              <path id="fa-8" class="flow-arrow" d="M165 288 L165 320" fill="none" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+
+            <!-- Row 1: Top Node -->
+            <div class="relative z-10 flex justify-center mb-5">
+              <div id="fn-top" onclick="setP1Step(0)" class="flow-node cursor-pointer px-5 py-2 rounded-xl bg-purple-100 border-2 border-purple-400 text-purple-950 font-extrabold text-sm sm:text-base shadow-sm text-center">
+                <span data-i18n="fnUnknown">未知碳化合物</span>
+              </div>
+            </div>
+
+            <!-- Row 2: 3 Method Labels -->
+            <div class="relative z-10 grid grid-cols-3 gap-2 text-center mb-2.5">
+              <button onclick="setP1Step(1)" class="p-1.5 rounded-lg bg-white/95 hover:bg-sky-50 border border-slate-200/80 transition cursor-pointer shadow-xs">
+                <div class="text-[11px] xl:text-xs font-bold text-slate-700 leading-tight" data-i18n="fnMethod1">定量分析 / 滴定<br/>找出質量組成</div>
+              </button>
+              <button onclick="setP1Step(2)" class="p-1.5 rounded-lg bg-white/95 hover:bg-sky-50 border border-slate-200/80 transition cursor-pointer shadow-xs">
+                <div class="text-[11px] xl:text-xs font-bold text-slate-700 leading-tight" data-i18n="fnMethod2">質譜法<br/>(分子離子峰 M⁺)</div>
+              </button>
+              <button onclick="setP1Step(3)" class="p-1.5 rounded-lg bg-white/95 hover:bg-sky-50 border border-slate-200/80 transition cursor-pointer shadow-xs">
+                <div class="text-[11px] xl:text-xs font-bold text-slate-700 leading-tight" data-i18n="fnMethod3">化學試驗 及<br/>紅外光譜法</div>
+              </button>
+            </div>
+
+            <!-- Row 3: 3 Intermediate Result Nodes -->
+            <div class="relative z-10 grid grid-cols-3 gap-2 text-center mb-7">
+              <div id="fn-emp" onclick="setP1Step(1)" class="flow-node cursor-pointer px-2 py-2 rounded-xl bg-amber-50 border-2 border-amber-300 font-extrabold text-xs xl:text-sm text-slate-900">
+                <span data-i18n="fnEmp">實驗式</span>
+              </div>
+              <div id="fn-mr" onclick="setP1Step(2)" class="flow-node cursor-pointer px-2 py-2 rounded-xl bg-amber-50 border-2 border-amber-300 font-extrabold text-xs xl:text-sm text-slate-900">
+                <span data-i18n="fnMr">相對分子質量</span>
+              </div>
+              <div id="fn-fg" onclick="setP1Step(3)" class="flow-node cursor-pointer px-2 py-2 rounded-xl bg-amber-50 border-2 border-amber-300 font-extrabold text-xs xl:text-sm text-slate-900">
+                <span data-i18n="fnFg">官能基<br/><span class="text-[10px] font-medium">(一個或多個)</span></span>
+              </div>
+            </div>
+
+            <!-- Row 4: Molecular Formula (Left 2 cols) -->
+            <div class="relative z-10 grid grid-cols-3 gap-2 items-center mb-7">
+              <div class="col-span-2 flex justify-center">
+                <div id="fn-mf" onclick="setP1Step(2)" class="flow-node cursor-pointer w-4/5 px-4 py-2 rounded-xl bg-amber-50 border-2 border-amber-300 font-extrabold text-sm xl:text-base text-slate-900 text-center">
+                  <span data-i18n="fnMf">分子式</span>
+                </div>
+              </div>
+              <div></div>
+            </div>
+
+            <!-- Row 5: Structural Formula + MS Fragmentation Confirmation -->
+            <div class="relative z-10 grid grid-cols-12 gap-2 items-center">
+              <div class="col-span-2"></div>
+              <div id="fn-sf" onclick="setP1Step(4)" class="col-span-5 flow-node cursor-pointer px-3 py-2.5 rounded-xl bg-amber-100 border-2 border-amber-400 font-black text-base xl:text-lg text-slate-900 text-center shadow">
+                <span data-i18n="fnSf">結構式</span>
+              </div>
+              <div class="col-span-5 flex items-center gap-1.5">
+                <span id="fa-9" class="text-xl font-black text-slate-300 transition">←</span>
+                <div id="fn-frag" onclick="setP1Step(4)" class="flow-node cursor-pointer flex-1 px-2.5 py-2 rounded-xl bg-slate-50 border-2 border-slate-300 text-[11px] xl:text-xs font-bold text-slate-800 leading-snug">
+                  <span data-i18n="fnFrag">質譜法所得的<br/>碎裂模式 (用作確定)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-slate-500 text-center pt-1 border-t border-slate-100" data-i18n="p1Subtitle">
+            按「下一步」逐步觀看傳統分析法與現代儀器分析法如何結合，推敲出未知碳化合物的完整結構。
+          </p>
+        </div>
+
+        <!-- Right (7 cols): Widescreen Animation Stage + Concise Explanation + Controls -->
+        <div class="lg:col-span-7 bg-slate-950 rounded-2xl shadow-md border border-slate-800 p-3 flex flex-col gap-2.5 min-h-0">
+          <!-- Stage Header + Step Controls Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800">
+            <span class="text-xs sm:text-sm font-bold text-sky-300 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span data-i18n="p1CanvasHeader">宏觀儀器與微觀粒子同步動畫視窗</span>
+              <span id="p1-canvas-tag" class="text-[11px] font-bold bg-slate-800 text-amber-300 px-2 py-0.5 rounded-md">步驟 1</span>
+            </span>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="p1-prev" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition cursor-pointer border border-slate-700" data-i18n="btnPrev">◀ 上一步</button>
+              <button id="p1-play" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow transition cursor-pointer" data-i18n="btnPlay">▶ 播放動畫</button>
+              <button id="p1-next" class="px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs shadow transition cursor-pointer" data-i18n="btnNext">下一步 ▶</button>
+              <button id="p1-reset" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs border border-slate-700 transition cursor-pointer" data-i18n="btnReset">↺ 重設</button>
+              <div class="flex items-center gap-1 bg-slate-800 px-2 py-1 rounded-lg border border-slate-700">
+                <span class="text-[11px] font-bold text-slate-300" data-i18n="speedLabel">速度:</span>
+                <select id="p1-speed" class="bg-transparent text-xs font-bold text-amber-400 focus:outline-none cursor-pointer">
+                  <option value="0.5">0.5x</option>
+                  <option value="1" selected>1x</option>
+                  <option value="2">2x</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Generous Widescreen Animation Canvas (Guaranteed Non-Zero Height) -->
+          <div class="relative w-full h-[380px] xl:h-[430px] flex-1 rounded-xl overflow-hidden bg-slate-900 border border-slate-800">
+            <canvas id="p1-canvas" class="zoomable-canvas w-full h-full block"></canvas>
+          </div>
+
+          <!-- Concise Step Explanation Box -->
+          <div id="p1-explain-box" class="p-3 rounded-xl bg-slate-900 text-white border-l-4 border-sky-400 flex-shrink-0">
+            <div id="p1-explain-title" class="font-extrabold text-sm sm:text-base text-sky-300 mb-0.5"></div>
+            <p id="p1-explain-text" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- PAGE 2: WORKED EXAMPLE 64.10 MASS SPEC FRAGMENTATION (p.154)     -->
+    <!-- ================================================================ -->
+    <section id="page2" class="tab-page hidden space-y-4">
+      <!-- Top Control & Mode Switcher -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-lg bg-rose-100 text-rose-800 font-extrabold text-xs" data-i18n="ex6410Badge">例題 64.10（課本第 154 頁）</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900" data-i18n="p2Title">質譜儀內分子碎裂與檢測去向動畫</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5" data-i18n="p2Subtitle">
+            官能基異構體對比（M<sub>r</sub> = 60）：X 甲酸甲酯 (HCOOCH<sub>3</sub>) vs Y 乙酸 (CH<sub>3</sub>COOH)
+          </p>
+        </div>
+
+        <!-- Mode Selector -->
+        <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
+          <button class="p2-mode-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer bg-sky-600 text-white shadow" data-mode="X" data-i18n="modeX">只看化合物 X</button>
+          <button class="p2-mode-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer text-slate-700 hover:bg-white" data-mode="Y" data-i18n="modeY">只看化合物 Y</button>
+          <button class="p2-mode-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer text-slate-700 hover:bg-white" data-mode="BOTH" data-i18n="modeBoth">X 與 Y 並列對比</button>
+        </div>
+      </div>
+
+      <!-- Huge Dedicated Classroom Projection Canvas -->
+      <div class="bg-slate-950 rounded-2xl shadow-xl border-2 border-slate-800 p-3 sm:p-4">
+        <!-- Step Controls Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-800">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button onclick="setP2Step(1)" class="p2-step-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-sky-600 text-white" data-step="1" data-i18n="p2s1">1. 氣化與電離</button>
+            <button onclick="setP2Step(2)" class="p2-step-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700" data-step="2" data-i18n="p2s2">2. 標示斷鍵位</button>
+            <button onclick="setP2Step(3)" class="p2-step-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700" data-step="3" data-i18n="p2s3">3. 碎裂成離子與自由基</button>
+            <button onclick="setP2Step(4)" class="p2-step-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700" data-step="4" data-i18n="p2s4">4. 分流：入檢測器 vs 消失</button>
+            <button onclick="setP2Step(5)" class="p2-step-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700" data-step="5" data-i18n="p2s5">5. 質譜對比結論</button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="p2-play" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow cursor-pointer" data-i18n="btnPlay">▶ 播放動畫</button>
+            <button id="p2-next" class="px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs sm:text-sm shadow cursor-pointer" data-i18n="btnNext">下一步 ▶</button>
+            <button id="p2-reset" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm border border-slate-600 cursor-pointer" data-i18n="btnReset">↺ 重設</button>
+            <div class="flex items-center gap-1 bg-slate-800 px-2 py-1 rounded-lg border border-slate-700">
+              <span class="text-xs text-slate-300 font-bold" data-i18n="speedLabel">速度:</span>
+              <select id="p2-speed" class="bg-transparent text-xs font-bold text-amber-400 focus:outline-none cursor-pointer">
+                <option value="0.25">0.25x</option>
+                <option value="0.5">0.5x</option>
+                <option value="1" selected>1x</option>
+                <option value="2">2x</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Fragmentation Canvas -->
+        <div class="relative w-full h-[460px] sm:h-[540px] rounded-xl overflow-hidden bg-[#070f1d]">
+          <canvas id="p2-canvas" class="zoomable-canvas w-full h-full block"></canvas>
+        </div>
+
+        <!-- Live Caption Bar -->
+        <div class="mt-3 p-3.5 rounded-xl bg-slate-900 border border-slate-700 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+          <div>
+            <div id="p2-caption-title" class="text-sm sm:text-base font-extrabold text-amber-400"></div>
+            <div id="p2-caption-desc" class="text-xs sm:text-sm text-slate-200 mt-0.5"></div>
+          </div>
+          <div class="flex items-center gap-3 text-xs font-bold flex-shrink-0">
+            <span class="flex items-center gap-1.5 text-cyan-300"><span class="w-3 h-3 rounded-full bg-cyan-400 inline-block"></span><span data-i18n="legendPos">帶正電荷離子 (進入檢測器)</span></span>
+            <span class="flex items-center gap-1.5 text-slate-400"><span class="w-3 h-3 rounded-full bg-slate-500 inline-block"></span><span data-i18n="legendRad">中性自由基 (被真空泵抽走消失)</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Collapsible Strip for Example 64.10 (a) & (b) -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <button id="p2-toggle-ab" class="w-full px-4 py-3 flex items-center justify-between bg-slate-50 hover:bg-slate-100 transition cursor-pointer">
+          <span class="font-extrabold text-sm sm:text-base text-slate-800" data-i18n="p2abHeader">📌 同時溫習例題 64.10 (a) 化學試驗 及 (b) 紅外光譜法辨別 X 與 Y</span>
+          <span id="p2-ab-arrow" class="text-slate-500 font-bold">▼</span>
+        </button>
+        <div id="p2-ab-content" class="hidden p-4 grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-slate-200">
+          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+            <h4 class="font-extrabold text-emerald-900 text-sm mb-1" data-i18n="p2aTitle">(a) 化學試驗：加入碳酸氫鈉溶液 NaHCO<sub>3</sub>(aq)</h4>
+            <p class="text-xs sm:text-sm text-emerald-800 leading-relaxed" data-i18n="p2aDesc">
+              把 NaHCO<sub>3</sub>(aq) 分別加入 X 和 Y。<br/>
+              • <strong>化合物 Y（乙酸）</strong>：含羧基 (–COOH)，與 NaHCO<sub>3</sub>(aq) 反應並<strong>釋出無色氣泡 (CO<sub>2</sub>)</strong>。<br/>
+              • <strong>化合物 X（甲酸甲酯）</strong>：屬於酯，<strong>沒有可觀察變化</strong>。
+            </p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200">
+            <h4 class="font-extrabold text-sky-900 text-sm mb-1" data-i18n="p2bTitle">(b) 紅外光譜法 (IR)</h4>
+            <p class="text-xs sm:text-sm text-sky-800 leading-relaxed" data-i18n="p2bDesc">
+              • <strong>化合物 Y（乙酸）</strong>：在約 <strong>2500–3300 cm<sup>−1</sup></strong> 出現對應羧酸的 <strong>O–H 鍵強而寬的吸收峰</strong>。<br/>
+              • <strong>化合物 X（甲酸甲酯）</strong>：紅外光譜中則<strong>沒有</strong>這個寬吸收峰。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- PAGE 3: CLASS PRACTICE 64.8 Q1 — COMPOUND J (p.154-155)          -->
+    <!-- ================================================================ -->
+    <section id="page3" class="tab-page hidden space-y-4">
+      <!-- Problem Header -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-lg bg-indigo-100 text-indigo-800 font-extrabold text-xs" data-i18n="cp648q1Badge">課堂練習 64.8 第 1 題（第 154–155 頁）</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900" data-i18n="p3Title">化合物 J 的結構推敲引導頁</h2>
+          </div>
+          <p class="text-sm font-semibold text-slate-700 mt-1" data-i18n="p3Problem">
+            化合物 J 的質量組成：<strong>C：72.0%</strong>、<strong>H：12.0%</strong>、<strong>O：16.0%</strong>（相對原子質量：H = 1.0，C = 12.0，O = 16.0）
+          </p>
+        </div>
+        <button onclick="resetPageReveals('page3')" class="px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs sm:text-sm transition cursor-pointer" data-i18n="btnHideAll">
+          🙈 全部隱藏答案（重設課堂）
+        </button>
+      </div>
+
+      <!-- Persistent Exam Answering Template Card -->
+      <div class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-3.5 sm:p-4 shadow-sm">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="font-extrabold text-amber-950 text-sm sm:text-base flex items-center gap-2">
+            <span>✍️</span>
+            <span data-i18n="tplHeader">常駐作答參考格式（點擊空格可預覽示範）</span>
+          </h3>
+          <span class="text-xs font-bold text-amber-700 bg-amber-200/70 px-2.5 py-0.5 rounded-full" data-i18n="tplTip">DSE 必背答題句式</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-800">
+          <div class="bg-white p-3 rounded-xl border border-amber-200 leading-relaxed">
+            <div class="font-extrabold text-sky-800 mb-1" data-i18n="tplIrTitle">1. 紅外光譜 (IR) 作答格式：</div>
+            <span data-i18n="tplIr1">在約</span>
+            <span class="blank-pill" onclick="toggleBlank(this, '1720', '____')">____</span>
+            <span data-i18n="tplIr2">cm<sup>−1</sup> 出現的強吸收峰顯示化合物含有</span>
+            <span class="blank-pill" onclick="toggleBlank(this, 'C=O', '____')">____</span>
+            <span data-i18n="tplIr3">鍵，因此它含</span>
+            <span class="blank-pill" onclick="toggleBlank(this, '羰基', '____')">____</span>
+            <span data-i18n="tplIr4">（官能基）。</span>
+          </div>
+          <div class="bg-white p-3 rounded-xl border border-amber-200 leading-relaxed">
+            <div class="font-extrabold text-indigo-800 mb-1" data-i18n="tplMsTitle">2. 質譜 (MS) 作答格式：</div>
+            <span data-i18n="tplMs1">在 m/z =</span>
+            <span class="blank-pill" onclick="toggleBlank(this, '100 / 71 / 57', '____')">____</span>
+            <span data-i18n="tplMs2">的峰源自（分子離子 / 碎裂離子）</span>
+            <span class="blank-pill" onclick="toggleBlank(this, '對應離子式⁺', '____⁺')">____⁺</span>。
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Spectra Row (IR + MS of J) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- IR Spectrum of J -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h3 class="font-extrabold text-slate-900 text-sm sm:text-base" data-i18n="jIrTitle">化合物 J 的紅外光譜 (IR Spectrum)</h3>
+            <div class="flex flex-wrap gap-1.5">
+              <button id="btn-j-ir-1720" onclick="toggleJIrHighlight('co')" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold text-xs transition cursor-pointer" data-i18n="btnCircle1720">⭕ 圈出特徵吸收峰 (~1720 cm⁻¹)</button>
+              <button id="btn-j-ir-oh" onclick="toggleJIrHighlight('oh')" class="px-2.5 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold text-xs transition cursor-pointer" data-i18n="btnCheckOH">🔍 檢查 3230–3670 cm⁻¹ 區域</button>
+            </div>
+          </div>
+          <div class="relative w-full h-[270px] bg-slate-50 rounded-xl border border-slate-200 overflow-hidden">
+            <canvas id="canvas-j-ir" class="zoomable-canvas w-full h-full block"></canvas>
+          </div>
+          <div id="j-ir-prompt" class="mt-2 min-h-[42px] p-2.5 rounded-xl bg-slate-100 text-xs sm:text-sm font-semibold text-slate-700" data-i18n="jIrPromptDefault">
+            👆 點擊上方按鈕圈出光譜區域，引導學生查閱「紅外對照表 (表64.2)」。
+          </div>
+        </div>
+
+        <!-- Mass Spectrum of J -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h3 class="font-extrabold text-slate-900 text-sm sm:text-base" data-i18n="jMsTitle">化合物 J 的質譜 (Mass Spectrum)</h3>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="toggleJMsHighlight(100)" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold text-xs transition cursor-pointer" data-i18n="btnCircle100">⭕ 圈出 m/z = 100</button>
+              <button onclick="toggleJMsHighlight(71)" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs transition cursor-pointer" data-i18n="btnCircle71">⭕ 圈出 m/z = 71</button>
+              <button onclick="toggleJMsHighlight(57)" class="px-2.5 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-bold text-xs transition cursor-pointer" data-i18n="btnCircle57">⭕ 圈出 m/z = 57</button>
+            </div>
+          </div>
+          <div class="relative w-full h-[270px] bg-slate-50 rounded-xl border border-slate-200 overflow-hidden">
+            <canvas id="canvas-j-ms" class="zoomable-canvas w-full h-full block"></canvas>
+          </div>
+          <div id="j-ms-prompt" class="mt-2 min-h-[42px] p-2.5 rounded-xl bg-slate-100 text-xs sm:text-sm font-semibold text-slate-700" data-i18n="jMsPromptDefault">
+            👆 點擊上方按鈕圈出關鍵質譜峰，引導學生思考分子離子與碎裂離子。
+          </div>
+        </div>
+      </div>
+
+      <!-- Step-by-Step Guided Sub-Questions (a) to (e) -->
+      <div class="space-y-3">
+        <!-- Part (a) -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-extrabold text-slate-900 text-sm sm:text-base" data-i18n="jqA">(a) 測定 J 的實驗式。</h4>
+            <div class="flex gap-2">
+              <button onclick="toggleEl('j-hint-a')" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs cursor-pointer" data-i18n="btnHint">💡 顯示逐步提示</button>
+              <button onclick="toggleEl('j-ans-a')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer" data-i18n="btnAns">✅ 顯示參考答案</button>
+            </div>
+          </div>
+          <div id="j-hint-a" class="reveal-box hidden mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950" data-i18n="jHintA">
+            💡 <strong>提示：</strong>假設有 100 g 的 J，分別把 C (72.0 g)、H (12.0 g)、O (16.0 g) 的質量除以各自的相對原子質量 (12.0, 1.0, 16.0)，再求最簡單整數摩爾比。
+          </div>
+          <div id="j-ans-a" class="reveal-box hidden mt-3 p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 text-xs sm:text-sm text-emerald-950">
+            <div class="overflow-x-auto">
+              <table class="w-full max-w-md text-center border-collapse bg-white rounded-lg overflow-hidden shadow-sm">
+                <thead class="bg-emerald-700 text-white">
+                  <tr><th class="p-2 border" data-i18n="tblItem">項目</th><th class="p-2 border">C</th><th class="p-2 border">H</th><th class="p-2 border">O</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="p-2 border font-bold" data-i18n="tblMass">質量 / g</td><td class="p-2 border">72.0</td><td class="p-2 border">12.0</td><td class="p-2 border">16.0</td></tr>
+                  <tr><td class="p-2 border font-bold" data-i18n="tblMol">原子的摩爾數 / mol</td><td class="p-2 border">72.0 / 12.0 = 6</td><td class="p-2 border">12.0 / 1.0 = 12</td><td class="p-2 border">16.0 / 16.0 = 1</td></tr>
+                  <tr class="bg-emerald-100 font-extrabold"><td class="p-2 border" data-i18n="tblRatio">最簡單整數摩爾比</td><td class="p-2 border">6</td><td class="p-2 border">12</td><td class="p-2 border">1</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-2 font-extrabold" data-i18n="jAnsA">∴ J 的實驗式是 C<sub>6</sub>H<sub>12</sub>O。</p>
+          </div>
+        </div>
+
+        <!-- Part (b) -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-extrabold text-slate-900 text-sm sm:text-base" data-i18n="jqB">(b) 根據 J 的質譜，找出 J 的相對分子質量。根據你的答案，推定 J 的分子式。</h4>
+            <div class="flex gap-2">
+              <button onclick="toggleEl('j-hint-b')" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs cursor-pointer" data-i18n="btnHint">💡 顯示逐步提示</button>
+              <button onclick="toggleEl('j-ans-b')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer" data-i18n="btnAns">✅ 顯示參考答案</button>
+            </div>
+          </div>
+          <div id="j-hint-b" class="reveal-box hidden mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950" data-i18n="jHintB">
+            💡 <strong>提示：</strong>留意質譜最右方的分子離子峰（m/z 值最高），它直接給出相對分子質量。再設分子式為 (C<sub>6</sub>H<sub>12</sub>O)<sub>n</sub> 計算整數 n。
+          </div>
+          <div id="j-ans-b" class="reveal-box hidden mt-3 p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 text-xs sm:text-sm text-emerald-950 leading-relaxed" data-i18n="jAnsB">
+            J 的相對分子質量是 <strong>100</strong>（來自最右方 m/z = 100 的分子離子峰）。<br/>
+            設 J 的分子式是 (C<sub>6</sub>H<sub>12</sub>O)<sub>n</sub>，式中 n 是一個整數。<br/>
+            n × (12.0 × 6 + 1.0 × 12 + 16.0) = 100 → n × 100 = 100 → <strong>n = 1</strong><br/>
+            ∴ J 的分子式是 <strong>C<sub>6</sub>H<sub>12</sub>O</strong>。
+          </div>
+        </div>
+
+        <!-- Part (c) -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-extrabold text-slate-900 text-sm sm:text-base" data-i18n="jqC">(c) 根據 J 的紅外光譜，提出 J 含有的一種官能基。</h4>
+            <div class="flex gap-2">
+              <button onclick="toggleEl('j-hint-c')" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs cursor-pointer" data-i18n="btnHint">💡 顯示逐步提示</button>
+              <button onclick="toggleEl('j-ans-c')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer" data-i18n="btnAns">✅ 顯示參考答案</button>
+            </div>
+          </div>
+          <div id="j-hint-c" class="reveal-box hidden mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950" data-i18n="jHintC">
+            💡 <strong>提示：</strong>查閱表 64.2，看看約 1720 cm<sup>−1</sup> 處的尖銳強吸收峰對應甚麼化學鍵？同時檢查 3230–3670 cm<sup>−1</sup> 有沒有 O–H 寬峰？請套用上方「常駐作答參考格式」作答！
+          </div>
+          <div id="j-ans-c" class="reveal-box hidden mt-3 p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 text-xs sm:text-sm text-emerald-950 font-semibold" data-i18n="jAnsC">
+            在約 <strong>1720 cm<sup>−1</sup></strong> 出現的強吸收峰顯示 J 含有 <strong>C=O 鍵</strong>，因此它含<strong>羰基 (–C(=O)–)</strong>。
+          </div>
+        </div>
+
+        <!-- Part (d) -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-extrabold text-slate-900 text-sm sm:text-base" data-i18n="jqD">(d) 提出在 J 的質譜中，分別在 m/z = 100、71 和 57 的峰所對應的化學物種。</h4>
+            <div class="flex gap-2">
+              <button onclick="toggleEl('j-hint-d')" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs cursor-pointer" data-i18n="btnHint">💡 顯示逐步提示</button>
+              <button onclick="toggleEl('j-ans-d')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer" data-i18n="btnAns">✅ 顯示參考答案</button>
+            </div>
+          </div>
+          <div id="j-hint-d" class="reveal-box hidden mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950 leading-relaxed" data-i18n="jHintD">
+            💡 <strong>提示（善用減法！）：</strong><br/>
+            • m/z = 100 是分子離子，別忘記寫上正電荷 <strong>⁺</strong>！<br/>
+            • 100 − 71 = <strong>29</strong>（甩走了一個乙基 ·CH<sub>2</sub>CH<sub>3</sub>，質量 29）→ 剩下的碎裂離子是甚麼？<br/>
+            • 100 − 57 = <strong>43</strong>（甩走了一個丙基 ·CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>，質量 43）→ 剩下的碎裂離子又是甚麼？
+          </div>
+          <div id="j-ans-d" class="reveal-box hidden mt-3 p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 text-xs sm:text-sm text-emerald-950 leading-relaxed" data-i18n="jAnsD">
+            • 在 m/z = 100 的峰源自分子離子 <strong>C<sub>6</sub>H<sub>12</sub>O<sup>+</sup></strong>。<br/>
+            • 在 m/z = 71 的峰源自碎裂離子 <strong>CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CO<sup>+</sup></strong>（質量 = 43 + 28 = 71）。<br/>
+            • 在 m/z = 57 的峰源自碎裂離子 <strong>CH<sub>3</sub>CH<sub>2</sub>CO<sup>+</sup></strong>（質量 = 29 + 28 = 57）。
+          </div>
+        </div>
+
+        <!-- Part (e) -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-extrabold text-slate-900 text-sm sm:text-base" data-i18n="jqE">(e) 繪出 J 的一個可能結構。</h4>
+            <div class="flex gap-2">
+              <button onclick="toggleEl('j-hint-e')" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs cursor-pointer" data-i18n="btnHint">💡 顯示逐步提示</button>
+              <button onclick="toggleEl('j-ans-e')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer" data-i18n="btnAns">✅ 顯示參考答案</button>
+            </div>
+          </div>
+          <div id="j-hint-e" class="reveal-box hidden mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950" data-i18n="jHintE">
+            💡 <strong>提示：</strong>把 (d) 部得到的兩塊碎片 CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>–CO– 與 –CO–CH<sub>2</sub>CH<sub>3</sub> 共用同一個 C=O 拼合起來，檢查看看碳、氫、氧原子總數是否正好是 C<sub>6</sub>H<sub>12</sub>O！
+          </div>
+          <div id="j-ans-e" class="reveal-box hidden mt-3 p-4 rounded-xl bg-emerald-50 border border-emerald-300 flex flex-col sm:flex-row items-center gap-4">
+            <svg class="w-full max-w-[340px] h-28 bg-white rounded-xl border border-emerald-200 p-2" viewBox="0 0 340 100">
+              <text x="16" y="72" font-size="18" font-weight="800" fill="#0f172a">CH₃</text>
+              <line x1="56" y1="66" x2="78" y2="66" stroke="#0f172a" stroke-width="2.5"/>
+              <text x="82" y="72" font-size="18" font-weight="800" fill="#0f172a">CH₂</text>
+              <line x1="120" y1="66" x2="142" y2="66" stroke="#0f172a" stroke-width="2.5"/>
+              <text x="146" y="72" font-size="18" font-weight="800" fill="#0f172a">CH₂</text>
+              <line x1="184" y1="66" x2="204" y2="66" stroke="#0f172a" stroke-width="2.5"/>
+              <text x="208" y="72" font-size="20" font-weight="900" fill="#dc2626">C</text>
+              <!-- Double bond to O -->
+              <line x1="212" y1="52" x2="212" y2="30" stroke="#dc2626" stroke-width="2.5"/>
+              <line x1="218" y1="52" x2="218" y2="30" stroke="#dc2626" stroke-width="2.5"/>
+              <text x="207" y="25" font-size="20" font-weight="900" fill="#dc2626">O</text>
+              <line x1="226" y1="66" x2="246" y2="66" stroke="#0f172a" stroke-width="2.5"/>
+              <text x="250" y="72" font-size="18" font-weight="800" fill="#0f172a">CH₂</text>
+              <line x1="288" y1="66" x2="302" y2="66" stroke="#0f172a" stroke-width="2.5"/>
+              <text x="304" y="72" font-size="18" font-weight="800" fill="#0f172a">CH₃</text>
+            </svg>
+            <div class="text-xs sm:text-sm text-emerald-950 font-bold" data-i18n="jAnsE">
+              己-3-酮 (Hexan-3-one)<br/>
+              <span class="font-normal text-emerald-800">CH<sub>3</sub>–CH<sub>2</sub>–CH<sub>2</sub>–C(=O)–CH<sub>2</sub>–CH<sub>3</sub></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- PAGE 4: CLASS PRACTICE 64.8 Q2 — COMPOUND K & CHEMICAL TESTS     -->
+    <!-- ================================================================ -->
+    <section id="page4" class="tab-page hidden space-y-4">
+      <!-- Problem Header -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-lg bg-purple-100 text-purple-800 font-extrabold text-xs" data-i18n="cp648q2Badge">課堂練習 64.8 第 2 題（第 155 頁）</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900" data-i18n="p4Title">化合物 K 的結構推敲與傳統化學試驗解碼</h2>
+          </div>
+          <p class="text-sm font-semibold text-slate-700 mt-1" data-i18n="p4Problem">
+            K 是<strong>芳香族化合物</strong>（含苯環），分子式是 <strong>C<sub>9</sub>H<sub>10</sub>O</strong>。<br/>
+            • <strong>試驗 (1)：</strong>在輕微加熱下，K 使酸化重鉻酸鉀溶液由橙色變為綠色。<br/>
+            • <strong>試驗 (2)：</strong>K 與托倫斯試劑反應，在試管內壁生成銀鏡。
+          </p>
+        </div>
+        <button onclick="resetPageReveals('page4')" class="px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs sm:text-sm transition cursor-pointer" data-i18n="btnHideAll">
+          🙈 全部隱藏答案（重設課堂）
+        </button>
+      </div>
+
+      <!-- Interactive Traditional Chemical Tests Positive/Negative Decoder -->
+      <div class="bg-white rounded-2xl shadow-sm border-2 border-sky-200 p-4">
+        <!-- Key Concept Banner -->
+        <div class="mb-3 p-3 rounded-xl bg-rose-50 border-l-4 border-rose-500 text-rose-900 text-xs sm:text-sm font-extrabold flex items-center gap-2">
+          <span>⚠️</span>
+          <span data-i18n="chemTestBanner">注意：這些傳統化學試驗是用來辨識有機化合物的【官能基】，而不是無機物的陽離子或陰離子！</span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="font-extrabold text-slate-900 text-sm sm:text-base" data-i18n="decoderTitle">🧪 傳統化學試驗「陽性 vs 陰性」結果解碼器（點擊切換試劑）</h3>
+        </div>
+
+        <!-- 4 Reagent Selector Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 mb-3">
+          <button onclick="selectChemTest('dichromate')" class="chem-test-card p-3 rounded-xl border-2 border-sky-500 bg-sky-50 text-left transition cursor-pointer" data-test="dichromate">
+            <div class="font-extrabold text-xs sm:text-sm text-slate-900" data-i18n="ct1Name">1. 酸化重鉻酸鉀溶液</div>
+            <div class="text-[11px] text-slate-600 mt-0.5">K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>(aq) / H<sup>+</sup>(aq) + Δ</div>
+          </button>
+          <button onclick="selectChemTest('tollens')" class="chem-test-card p-3 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-slate-100 text-left transition cursor-pointer" data-test="tollens">
+            <div class="font-extrabold text-xs sm:text-sm text-slate-900" data-i18n="ct2Name">2. 托倫斯試劑</div>
+            <div class="text-[11px] text-slate-600 mt-0.5">Tollens' reagent [Ag(NH<sub>3</sub>)<sub>2</sub>]<sup>+</sup></div>
+          </button>
+          <button onclick="selectChemTest('dnph')" class="chem-test-card p-3 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-slate-100 text-left transition cursor-pointer" data-test="dnph">
+            <div class="font-extrabold text-xs sm:text-sm text-slate-900" data-i18n="ct3Name">3. 2,4-二硝基苯肼</div>
+            <div class="text-[11px] text-slate-600 mt-0.5">2,4-DNPH</div>
+          </button>
+          <button onclick="selectChemTest('nahco3')" class="chem-test-card p-3 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-slate-100 text-left transition cursor-pointer" data-test="nahco3">
+            <div class="font-extrabold text-xs sm:text-sm text-slate-900" data-i18n="ct4Name">4. 碳酸氫鈉溶液</div>
+            <div class="text-[11px] text-slate-600 mt-0.5">NaHCO<sub>3</sub>(aq)</div>
+          </button>
+        </div>
+
+        <!-- Decoder Detail Panel with Animated Mini Test Tubes -->
+        <div id="chem-test-detail" class="grid grid-cols-1 md:grid-cols-2 gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Persistent Exam Answering Template Card for Page 4 -->
+      <div class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-3.5 shadow-sm">
+        <div class="font-extrabold text-amber-950 text-sm mb-2 flex items-center gap-2">
+          <span>✍️</span>
+          <span data-i18n="tpl4Header">常駐作答參考格式（化學試驗 + IR + MS）</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs sm:text-sm text-slate-800">
+          <div class="bg-white p-2.5 rounded-xl border border-amber-200">
+            <span class="font-bold text-purple-800" data-i18n="tpl4Chem">化學試驗：</span>
+            <span data-i18n="tpl4ChemText">與托倫斯試劑生成銀鏡，確定含</span>
+            <span class="blank-pill" onclick="toggleBlank(this, '醛基 (–CHO)', '____')">____</span>。
+          </div>
+          <div class="bg-white p-2.5 rounded-xl border border-amber-200">
+            <span class="font-bold text-sky-800" data-i18n="tpl4Ir">IR 光譜：</span>
+            <span data-i18n="tpl4IrText">在約</span>
+            <span class="blank-pill" onclick="toggleBlank(this, '1720', '____')">____</span>
+            <span data-i18n="tpl4IrText2">cm<sup>−1</sup> 強吸收峰對應</span>
+            <span class="blank-pill" onclick="toggleBlank(this, 'C=O', '____')">____</span><span data-i18n="tpl4IrText3">鍵。</span>
+          </div>
+          <div class="bg-white p-2.5 rounded-xl border border-amber-200">
+            <span class="font-bold text-indigo-800" data-i18n="tpl4Ms">質譜：</span>
+            <span data-i18n="tpl4MsText">在 m/z =</span>
+            <span class="blank-pill" onclick="toggleBlank(this, '134 / 105', '____')">____</span>
+            <span data-i18n="tpl4MsText2">的峰源自</span>
+            <span class="blank-pill" onclick="toggleBlank(this, '離子式⁺', '____⁺')">____⁺</span>。
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Spectra Row (IR + MS of K) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- IR Spectrum of K -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h3 class="font-extrabold text-slate-900 text-sm sm:text-base" data-i18n="kIrTitle">化合物 K 的紅外光譜 (IR Spectrum)</h3>
+            <button onclick="toggleKIrHighlight()" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold text-xs transition cursor-pointer" data-i18n="btnCircleK1720">⭕ 圈出 ~1720 cm⁻¹ 強吸收峰</button>
+          </div>
+          <div class="relative w-full h-[270px] bg-slate-50 rounded-xl border border-slate-200 overflow-hidden">
+            <canvas id="canvas-k-ir" class="zoomable-canvas w-full h-full block"></canvas>
+          </div>
+          <div id="k-ir-prompt" class="mt-2 min-h-[42px] p-2.5 rounded-xl bg-slate-100 text-xs sm:text-sm font-semibold text-slate-700" data-i18n="kIrPromptDefault">
+            👆 點擊上方按鈕圈出特徵吸收峰，並配合化學試驗結果作推論。
+          </div>
+        </div>
+
+        <!-- Mass Spectrum of K -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h3 class="font-extrabold text-slate-900 text-sm sm:text-base" data-i18n="kMsTitle">化合物 K 的質譜 (Mass Spectrum)</h3>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="toggleKMsHighlight(134)" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold text-xs transition cursor-pointer" data-i18n="btnCircle134">⭕ 圈出 m/z = 134</button>
+              <button onclick="toggleKMsHighlight(105)" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs transition cursor-pointer" data-i18n="btnCircle105">⭕ 圈出 m/z = 105 (提示：134 − 105 = 29！)</button>
+            </div>
+          </div>
+          <div class="relative w-full h-[270px] bg-slate-50 rounded-xl border border-slate-200 overflow-hidden">
+            <canvas id="canvas-k-ms" class="zoomable-canvas w-full h-full block"></canvas>
+          </div>
+          <div id="k-ms-prompt" class="mt-2 min-h-[42px] p-2.5 rounded-xl bg-slate-100 text-xs sm:text-sm font-semibold text-slate-700" data-i18n="kMsPromptDefault">
+            👆 點擊上方按鈕圈出 m/z = 134 及 105，引導學生計算失去的基團質量。
+          </div>
+        </div>
+      </div>
+
+      <!-- Guided Sub-Questions (a)(i), (a)(ii), (b), (c), (d) -->
+      <div class="space-y-3">
+        <!-- Part (a)(i) -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-extrabold text-slate-900 text-sm sm:text-base" data-i18n="kqAi">(a)(i) 參照試驗 (1) 的結果，提出 K 可能含有甚麼官能基。</h4>
+            <div class="flex gap-2">
+              <button onclick="toggleEl('k-hint-ai')" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs cursor-pointer" data-i18n="btnHint">💡 顯示逐步提示</button>
+              <button onclick="toggleEl('k-ans-ai')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer" data-i18n="btnAns">✅ 顯示參考答案</button>
+            </div>
+          </div>
+          <div id="k-hint-ai" class="reveal-box hidden mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950" data-i18n="kHintAi">
+            💡 <strong>提示：</strong>酸化重鉻酸鉀溶液是氧化劑，由橙色變綠色代表 K 可被氧化。哪幾類含氧有機官能基可被輕微加熱氧化？
+          </div>
+          <div id="k-ans-ai" class="reveal-box hidden mt-3 p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 text-xs sm:text-sm text-emerald-950 font-bold" data-i18n="kAnsAi">
+            羥基 (–OH)（一級醇或二級醇）、醛基 (–CHO)
+          </div>
+        </div>
+
+        <!-- Part (a)(ii) -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-extrabold text-slate-900 text-sm sm:text-base" data-i18n="kqAii">(a)(ii) 參照試驗 (2) 的結果，提出 K 含有的官能基。</h4>
+            <div class="flex gap-2">
+              <button onclick="toggleEl('k-hint-aii')" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs cursor-pointer" data-i18n="btnHint">💡 顯示逐步提示</button>
+              <button onclick="toggleEl('k-ans-aii')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer" data-i18n="btnAns">✅ 顯示參考答案</button>
+            </div>
+          </div>
+          <div id="k-hint-aii" class="reveal-box hidden mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950" data-i18n="kHintAii">
+            💡 <strong>提示：</strong>托倫斯試劑生成銀鏡反應（銀鏡試驗）是哪一種官能基的專屬特徵測試？
+          </div>
+          <div id="k-ans-aii" class="reveal-box hidden mt-3 p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 text-xs sm:text-sm text-emerald-950 font-bold" data-i18n="kAnsAii">
+            醛基 (–CHO)
+          </div>
+        </div>
+
+        <!-- Part (b) -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-extrabold text-slate-900 text-sm sm:text-base" data-i18n="kqB">(b) 根據 K 的紅外光譜，提出 K 含有的一個官能基。</h4>
+            <div class="flex gap-2">
+              <button onclick="toggleEl('k-hint-b')" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs cursor-pointer" data-i18n="btnHint">💡 顯示逐步提示</button>
+              <button onclick="toggleEl('k-ans-b')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer" data-i18n="btnAns">✅ 顯示參考答案</button>
+            </div>
+          </div>
+          <div id="k-hint-b" class="reveal-box hidden mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950" data-i18n="kHintB">
+            💡 <strong>提示：</strong>觀察約 1720 cm<sup>−1</sup> 處的強吸收峰，並對照表 64.2。結合 (a) 部銀鏡試驗的結果，可進一步確認所屬官能基！
+          </div>
+          <div id="k-ans-b" class="reveal-box hidden mt-3 p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 text-xs sm:text-sm text-emerald-950 font-semibold" data-i18n="kAnsB">
+            在約 <strong>1720 cm<sup>−1</sup></strong> 出現的強吸收峰顯示 K 含有 <strong>C=O 鍵</strong>，結合試驗結果確定它含<strong>醛基 (–CHO)</strong>。
+          </div>
+        </div>
+
+        <!-- Part (c) -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-extrabold text-slate-900 text-sm sm:text-base" data-i18n="kqC">(c) 提出在 K 的質譜中，分別在 m/z = 134 和 m/z = 105 的峰所對應的化學物種。</h4>
+            <div class="flex gap-2">
+              <button onclick="toggleEl('k-hint-c')" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs cursor-pointer" data-i18n="btnHint">💡 顯示逐步提示</button>
+              <button onclick="toggleEl('k-ans-c')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer" data-i18n="btnAns">✅ 顯示參考答案</button>
+            </div>
+          </div>
+          <div id="k-hint-c" class="reveal-box hidden mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950 leading-relaxed" data-i18n="kHintC">
+            💡 <strong>提示：</strong>K 是芳香族化合物 (含苯環 C<sub>6</sub>H<sub>5</sub>–，質量 77) 且含醛基 (–CHO，質量 29)。<br/>
+            算一算：<strong>134 − 105 = 29</strong>！即係分子離子失去了一個 ·CHO 基團，餘下哪一嚿正離子？
+          </div>
+          <div id="k-ans-c" class="reveal-box hidden mt-3 p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 text-xs sm:text-sm text-emerald-950 leading-relaxed" data-i18n="kAnsC">
+            • 在 m/z = 134 的峰源自分子離子 <strong>C<sub>9</sub>H<sub>10</sub>O<sup>+</sup></strong>。<br/>
+            • 在 m/z = 105 的峰源自碎裂離子 <strong>C<sub>6</sub>H<sub>5</sub>CH<sub>2</sub>CH<sub>2</sub><sup>+</sup></strong>（由分子離子失去 ·CHO，質量 29 而成）。
+          </div>
+        </div>
+
+        <!-- Part (d) -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-extrabold text-slate-900 text-sm sm:text-base" data-i18n="kqD">(d) 繪出 K 的一個可能結構。</h4>
+            <div class="flex gap-2">
+              <button onclick="toggleEl('k-hint-d')" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs cursor-pointer" data-i18n="btnHint">💡 顯示逐步提示</button>
+              <button onclick="toggleEl('k-ans-d')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer" data-i18n="btnAns">✅ 顯示參考答案</button>
+            </div>
+          </div>
+          <div id="k-hint-d" class="reveal-box hidden mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950" data-i18n="kHintD">
+            💡 <strong>提示：</strong>把苯環 (C<sub>6</sub>H<sub>5</sub>–)、兩個亞甲基 (–CH<sub>2</sub>–CH<sub>2</sub>–) 及醛基 (–CHO) 連接起來！
+          </div>
+          <div id="k-ans-d" class="reveal-box hidden mt-3 p-4 rounded-xl bg-emerald-50 border border-emerald-300 flex flex-col sm:flex-row items-center gap-4">
+            <!-- Crisp Benzene Ring + CH2-CH2-CHO SVG -->
+            <svg class="w-full max-w-[360px] h-32 bg-white rounded-xl border border-emerald-200 p-2" viewBox="0 0 360 110">
+              <!-- Benzene Ring -->
+              <polygon points="55,22 86,40 86,74 55,92 24,74 24,40" fill="none" stroke="#0f172a" stroke-width="2.8" />
+              <circle cx="55" cy="57" r="18" fill="none" stroke="#0f172a" stroke-width="2.2" />
+              <!-- Bond to CH2 -->
+              <line x1="86" y1="57" x2="112" y2="57" stroke="#0f172a" stroke-width="2.5" />
+              <text x="116" y="63" font-size="18" font-weight="800" fill="#0f172a">CH₂</text>
+              <line x1="154" y1="57" x2="176" y2="57" stroke="#0f172a" stroke-width="2.5" />
+              <text x="180" y="63" font-size="18" font-weight="800" fill="#0f172a">CH₂</text>
+              <line x1="218" y1="57" x2="240" y2="57" stroke="#0f172a" stroke-width="2.5" />
+              <!-- Aldehyde Group -->
+              <text x="244" y="63" font-size="20" font-weight="900" fill="#dc2626">C</text>
+              <line x1="248" y1="44" x2="248" y2="23" stroke="#dc2626" stroke-width="2.5" />
+              <line x1="254" y1="44" x2="254" y2="23" stroke="#dc2626" stroke-width="2.5" />
+              <text x="243" y="19" font-size="20" font-weight="900" fill="#dc2626">O</text>
+              <line x1="262" y1="57" x2="286" y2="57" stroke="#dc2626" stroke-width="2.5" />
+              <text x="291" y="63" font-size="20" font-weight="900" fill="#dc2626">H</text>
+            </svg>
+            <div class="text-xs sm:text-sm text-emerald-950 font-bold" data-i18n="kAnsD">
+              3-苯基丙醛 (3-phenylpropanal)<br/>
+              <span class="font-normal text-emerald-800">C<sub>6</sub>H<sub>5</sub>–CH<sub>2</sub>–CH<sub>2</sub>–CHO</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== IR CORRELATION TABLE 64.2 MODAL ==================== -->
+  <div id="ir-modal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden border-2 border-amber-400">
+      <div class="bg-[#0f2544] text-white px-5 py-3.5 flex items-center justify-between">
+        <h3 class="font-extrabold text-base sm:text-lg text-[#f6d878]" data-i18n="modalIrTitle">表 64.2 一些化學鍵的特徵紅外輻射波數域（紅外對照表）</h3>
+        <button id="close-ir-modal" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold cursor-pointer">✕</button>
+      </div>
+      <div class="p-4 overflow-x-auto max-h-[75vh]">
+        <table class="w-full text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="bg-sky-100 text-sky-950">
+              <th class="p-2.5 border border-sky-200 text-left font-extrabold" data-i18n="irColBond">鍵合</th>
+              <th class="p-2.5 border border-sky-200 text-left font-extrabold" data-i18n="irColClass">化合物類別</th>
+              <th class="p-2.5 border border-sky-200 text-center font-extrabold" data-i18n="irColRange">波數域 / cm<sup>−1</sup></th>
+            </tr>
+          </thead>
+          <tbody id="ir-table-body" class="divide-y divide-slate-200">
+            <!-- Populated dynamically for bilingual support -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    /* =====================================================================
+     * 1. BILINGUAL DICTIONARY (繁體中文 / Hong Kong British English)
+     * ===================================================================== */
+    let currentLang = 'zh';
+
+    const I18N = {
+      zh: {
+        schoolDept: '聖公會梁季彜中學｜化學科',
+        credit: '由吳柏霖老師設計',
+        mainTitle: '第64.5節 結合分析方法測定未知碳化合物結構',
+        btnIrTable: '紅外對照表 (表64.2)',
+        btnZoomOff: '放大鏡模式：關',
+        btnZoomOn: '放大鏡模式：開',
+        tab1: '溫習流程動畫',
+        tab2: '例題 64.10 質譜碎裂動畫',
+        tab3: '課堂練習 64.8 (1) 化合物 J',
+        tab4: '課堂練習 64.8 (2) 化合物 K 與化學試驗',
+        p1Title: '綜合分析策略流程溫習（課本第 151 頁）',
+        p1Subtitle: '按「下一步」逐步觀看傳統分析法與現代儀器分析法如何結合，推敲出未知碳化合物的完整結構。',
+        btnPrev: '◀ 上一步',
+        btnPlay: '▶ 播放動畫',
+        btnPause: '⏸ 暫停',
+        btnNext: '下一步 ▶',
+        btnReset: '↺ 重設',
+        speedLabel: '速度:',
+        p1FlowBadge: '流程圖（可點擊步驟跳轉）',
+        fnUnknown: '未知碳化合物',
+        fnMethod1: '定量分析 / 滴定<br/>找出質量組成',
+        fnMethod2: '質譜法<br/>(分子離子峰 M⁺)',
+        fnMethod3: '化學試驗 及<br/>紅外光譜法',
+        fnEmp: '實驗式',
+        fnMr: '相對分子質量',
+        fnFg: '官能基<br/><span class="text-[10px] font-medium">(一個或多個)</span>',
+        fnMf: '分子式',
+        fnSf: '結構式',
+        fnFrag: '質譜法所得的<br/>碎裂模式 (用作確定)',
+        p1CanvasHeader: '宏觀儀器與微觀粒子同步動畫視窗',
+        ex6410Badge: '例題 64.10（課本第 154 頁）',
+        p2Title: '質譜儀內分子碎裂與檢測去向動畫',
+        p2Subtitle: '官能基異構體對比（M<sub>r</sub> = 60）：X 甲酸甲酯 (HCOOCH<sub>3</sub>) vs Y 乙酸 (CH<sub>3</sub>COOH)',
+        modeX: '只看化合物 X',
+        modeY: '只看化合物 Y',
+        modeBoth: 'X 與 Y 並列對比',
+        p2s1: '1. 氣化與電離',
+        p2s2: '2. 標示斷鍵位',
+        p2s3: '3. 碎裂成離子與自由基',
+        p2s4: '4. 分流：入檢測器 vs 消失',
+        p2s5: '5. 質譜對比結論',
+        legendPos: '帶正電荷離子 (受磁場偏轉 90° 進入檢測器)',
+        legendRad: '中性自由基 (不帶電 → 直線飛行不轉彎，被抽走消失)',
+        p2abHeader: '📌 同時溫習例題 64.10 (a) 化學試驗 及 (b) 紅外光譜法辨別 X 與 Y',
+        p2aTitle: '(a) 化學試驗：加入碳酸氫鈉溶液 NaHCO<sub>3</sub>(aq)',
+        p2aDesc: '把 NaHCO<sub>3</sub>(aq) 分別加入 X 和 Y。<br/>• <strong>化合物 Y（乙酸）</strong>：含羧基 (–COOH)，與 NaHCO<sub>3</sub>(aq) 反應並<strong>釋出無色氣泡 (CO<sub>2</sub>)</strong>。<br/>• <strong>化合物 X（甲酸甲酯）</strong>：屬於酯，<strong>沒有可觀察變化</strong>。',
+        p2bTitle: '(b) 紅外光譜法 (IR)',
+        p2bDesc: '• <strong>化合物 Y（乙酸）</strong>：在約 <strong>2500–3300 cm<sup>−1</sup></strong> 出現對應羧酸的 <strong>O–H 鍵強而寬的吸收峰</strong>。<br/>• <strong>化合物 X（甲酸甲酯）</strong>：紅外光譜中則<strong>沒有</strong>這個寬吸收峰。',
+        cp648q1Badge: '課堂練習 64.8 第 1 題（第 154–155 頁）',
+        p3Title: '化合物 J 的結構推敲引導頁',
+        p3Problem: '化合物 J 的質量組成：<strong>C：72.0%</strong>、<strong>H：12.0%</strong>、<strong>O：16.0%</strong>（相對原子質量：H = 1.0，C = 12.0，O = 16.0）',
+        btnHideAll: '🙈 全部隱藏答案（重設課堂）',
+        tplHeader: '常駐作答參考格式（點擊空格可預覽示範）',
+        tplTip: 'DSE 必背答題句式',
+        tplIrTitle: '1. 紅外光譜 (IR) 作答格式：',
+        tplIr1: '在約',
+        tplIr2: 'cm<sup>−1</sup> 出現的強吸收峰顯示化合物含有',
+        tplIr3: '鍵，因此它含',
+        tplIr4: '（官能基）。',
+        tplMsTitle: '2. 質譜 (MS) 作答格式：',
+        tplMs1: '在 m/z =',
+        tplMs2: '的峰源自（分子離子 / 碎裂離子）',
+        jIrTitle: '化合物 J 的紅外光譜 (IR Spectrum)',
+        btnCircle1720: '⭕ 圈出特徵吸收峰 (~1720 cm⁻¹)',
+        btnCheckOH: '🔍 檢查 3230–3670 cm⁻¹ 區域',
+        jIrPromptDefault: '👆 點擊上方按鈕圈出光譜區域，引導學生查閱「紅外對照表 (表64.2)」。',
+        jMsTitle: '化合物 J 的質譜 (Mass Spectrum)',
+        btnCircle100: '⭕ 圈出 m/z = 100',
+        btnCircle71: '⭕ 圈出 m/z = 71',
+        btnCircle57: '⭕ 圈出 m/z = 57',
+        jMsPromptDefault: '👆 點擊上方按鈕圈出關鍵質譜峰，引導學生思考分子離子與碎裂離子。',
+        btnHint: '💡 顯示逐步提示',
+        btnAns: '✅ 顯示參考答案',
+        jqA: '(a) 測定 J 的實驗式。',
+        jHintA: '💡 <strong>提示：</strong>假設有 100 g 的 J，分別把 C (72.0 g)、H (12.0 g)、O (16.0 g) 的質量除以各自的相對原子質量 (12.0, 1.0, 16.0)，再求最簡單整數摩爾比。',
+        tblItem: '項目', tblMass: '質量 / g', tblMol: '原子的摩爾數 / mol', tblRatio: '最簡單整數摩爾比',
+        jAnsA: '∴ J 的實驗式是 C<sub>6</sub>H<sub>12</sub>O。',
+        jqB: '(b) 根據 J 的質譜，找出 J 的相對分子質量。根據你的答案，推定 J 的分子式。',
+        jHintB: '💡 <strong>提示：</strong>留意質譜最右方的分子離子峰（m/z 值最高），它直接給出相對分子質量。再設分子式為 (C<sub>6</sub>H<sub>12</sub>O)<sub>n</sub> 計算整數 n。',
+        jAnsB: 'J 的相對分子質量是 <strong>100</strong>（來自最右方 m/z = 100 的分子離子峰）。<br/>設 J 的分子式是 (C<sub>6</sub>H<sub>12</sub>O)<sub>n</sub>，式中 n 是一個整數。<br/>n × (12.0 × 6 + 1.0 × 12 + 16.0) = 100 → n × 100 = 100 → <strong>n = 1</strong><br/>∴ J 的分子式是 <strong>C<sub>6</sub>H<sub>12</sub>O</strong>。',
+        jqC: '(c) 根據 J 的紅外光譜，提出 J 含有的一種官能基。',
+        jHintC: '💡 <strong>提示：</strong>查閱表 64.2，看看約 1720 cm<sup>−1</sup> 處的尖銳強吸收峰對應甚麼化學鍵？同時檢查 3230–3670 cm<sup>−1</sup> 有沒有 O–H 寬峰？請套用上方「常駐作答參考格式」作答！',
+        jAnsC: '在約 <strong>1720 cm<sup>−1</sup></strong> 出現的強吸收峰顯示 J 含有 <strong>C=O 鍵</strong>，因此它含<strong>羰基 (–C(=O)–)</strong>。',
+        jqD: '(d) 提出在 J 的質譜中，分別在 m/z = 100、71 和 57 的峰所對應的化學物種。',
+        jHintD: '💡 <strong>提示（善用減法！）：</strong><br/>• m/z = 100 是分子離子，別忘記寫上正電荷 <strong>⁺</strong>！<br/>• 100 − 71 = <strong>29</strong>（甩走了一個乙基 ·CH<sub>2</sub>CH<sub>3</sub>，質量 29）→ 剩下的碎裂離子是甚麼？<br/>• 100 − 57 = <strong>43</strong>（甩走了一個丙基 ·CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>，質量 43）→ 剩下的碎裂離子又是甚麼？',
+        jAnsD: '• 在 m/z = 100 的峰源自分子離子 <strong>C<sub>6</sub>H<sub>12</sub>O<sup>+</sup></strong>。<br/>• 在 m/z = 71 的峰源自碎裂離子 <strong>CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CO<sup>+</sup></strong>（質量 = 43 + 28 = 71）。<br/>• 在 m/z = 57 的峰源自碎裂離子 <strong>CH<sub>3</sub>CH<sub>2</sub>CO<sup>+</sup></strong>（質量 = 29 + 28 = 57）。',
+        jqE: '(e) 繪出 J 的一個可能結構。',
+        jHintE: '💡 <strong>提示：</strong>把 (d) 部得到的兩塊碎片 CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>–CO– 與 –CO–CH<sub>2</sub>CH<sub>3</sub> 共用同一個 C=O 拼合起來，檢查看看碳、氫、氧原子總數是否正好是 C<sub>6</sub>H<sub>12</sub>O！',
+        jAnsE: '己-3-酮 (Hexan-3-one)<br/><span class="font-normal text-emerald-800">CH<sub>3</sub>–CH<sub>2</sub>–CH<sub>2</sub>–C(=O)–CH<sub>2</sub>–CH<sub>3</sub></span>',
+        cp648q2Badge: '課堂練習 64.8 第 2 題（第 155 頁）',
+        p4Title: '化合物 K 的結構推敲與傳統化學試驗解碼',
+        p4Problem: 'K 是<strong>芳香族化合物</strong>（含苯環），分子式是 <strong>C<sub>9</sub>H<sub>10</sub>O</strong>。<br/>• <strong>試驗 (1)：</strong>在輕微加熱下，K 使酸化重鉻酸鉀溶液由橙色變為綠色。<br/>• <strong>試驗 (2)：</strong>K 與托倫斯試劑反應，在試管內壁生成銀鏡。',
+        chemTestBanner: '注意：這些傳統化學試驗是用來辨識有機化合物的【官能基】，而不是無機物的陽離子或陰離子！',
+        decoderTitle: '🧪 傳統化學試驗「陽性 vs 陰性」結果解碼器（點擊切換試劑）',
+        ct1Name: '1. 酸化重鉻酸鉀溶液',
+        ct2Name: '2. 托倫斯試劑',
+        ct3Name: '3. 2,4-二硝基苯肼',
+        ct4Name: '4. 碳酸氫鈉溶液',
+        tpl4Header: '常駐作答參考格式（化學試驗 + IR + MS）',
+        tpl4Chem: '化學試驗：', tpl4ChemText: '與托倫斯試劑生成銀鏡，確定含',
+        tpl4Ir: 'IR 光譜：', tpl4IrText: '在約', tpl4IrText2: 'cm<sup>−1</sup> 強吸收峰對應', tpl4IrText3: '鍵。',
+        tpl4Ms: '質譜：', tpl4MsText: '在 m/z =', tpl4MsText2: '的峰源自',
+        kIrTitle: '化合物 K 的紅外光譜 (IR Spectrum)',
+        btnCircleK1720: '⭕ 圈出 ~1720 cm⁻¹ 強吸收峰',
+        kIrPromptDefault: '👆 點擊上方按鈕圈出特徵吸收峰，並配合化學試驗結果作推論。',
+        kMsTitle: '化合物 K 的質譜 (Mass Spectrum)',
+        btnCircle134: '⭕ 圈出 m/z = 134',
+        btnCircle105: '⭕ 圈出 m/z = 105 (提示：134 − 105 = 29！)',
+        kMsPromptDefault: '👆 點擊上方按鈕圈出 m/z = 134 及 105，引導學生計算失去的基團質量。',
+        kqAi: '(a)(i) 參照試驗 (1) 的結果，提出 K 可能含有甚麼官能基。',
+        kHintAi: '💡 <strong>提示：</strong>酸化重鉻酸鉀溶液是氧化劑，由橙色變綠色代表 K 可被氧化。哪幾類含氧有機官能基可被輕微加熱氧化？',
+        kAnsAi: '羥基 (–OH)（一級醇或二級醇）、醛基 (–CHO)',
+        kqAii: '(a)(ii) 參照試驗 (2) 的結果，提出 K 含有的官能基。',
+        kHintAii: '💡 <strong>提示：</strong>托倫斯試劑生成銀鏡反應（銀鏡試驗）是哪一種官能基的專屬特徵測試？',
+        kAnsAii: '醛基 (–CHO)',
+        kqB: '(b) 根據 K 的紅外光譜，提出 K 含有的一個官能基。',
+        kHintB: '💡 <strong>提示：</strong>觀察約 1720 cm<sup>−1</sup> 處的強吸收峰，並對照表 64.2。結合 (a) 部銀鏡試驗的結果，可進一步確認所屬官能基！',
+        kAnsB: '在約 <strong>1720 cm<sup>−1</sup></strong> 出現的強吸收峰顯示 K 含有 <strong>C=O 鍵</strong>，結合試驗結果確定它含<strong>醛基 (–CHO)</strong>。',
+        kqC: '(c) 提出在 K 的質譜中，分別在 m/z = 134 和 m/z = 105 的峰所對應的化學物種。',
+        kHintC: '💡 <strong>提示：</strong>K 是芳香族化合物 (含苯環 C<sub>6</sub>H<sub>5</sub>–，質量 77) 且含醛基 (–CHO，質量 29)。<br/>算一算：<strong>134 − 105 = 29</strong>！即係分子離子失去了一個 ·CHO 基團，餘下哪一嚿正離子？',
+        kAnsC: '• 在 m/z = 134 的峰源自分子離子 <strong>C<sub>9</sub>H<sub>10</sub>O<sup>+</sup></strong>。<br/>• 在 m/z = 105 的峰源自碎裂離子 <strong>C<sub>6</sub>H<sub>5</sub>CH<sub>2</sub>CH<sub>2</sub><sup>+</sup></strong>（由分子離子失去 ·CHO，質量 29 而成）。',
+        kqD: '(d) 繪出 K 的一個可能結構。',
+        kHintD: '💡 <strong>提示：</strong>把苯環 (C<sub>6</sub>H<sub>5</sub>–)、兩個亞甲基 (–CH<sub>2</sub>–CH<sub>2</sub>–) 及醛基 (–CHO) 連接起來！',
+        kAnsD: '3-苯基丙醛 (3-phenylpropanal)<br/><span class="font-normal text-emerald-800">C<sub>6</sub>H<sub>5</sub>–CH<sub>2</sub>–CH<sub>2</sub>–CHO</span>',
+        modalIrTitle: '表 64.2 一些化學鍵的特徵紅外輻射波數域（紅外對照表）',
+        irColBond: '鍵合', irColClass: '化合物類別', irColRange: '波數域 / cm<sup>−1</sup>'
+      },
+      en: {
+        schoolDept: 'S.K.H. Leung Kwai Yee Secondary School | Chemistry',
+        credit: 'Designed by Mr. Ng Pak Lam',
+        mainTitle: 'Section 64.5 Combining Analytical Methods to Determine Structure',
+        btnIrTable: 'IR Correlation Table (64.2)',
+        btnZoomOff: 'Magnifier: OFF',
+        btnZoomOn: 'Magnifier: ON',
+        tab1: 'Revision Flowchart',
+        tab2: 'Example 64.10 Fragmentation',
+        tab3: 'Class Practice 64.8 (1) Compound J',
+        tab4: 'Class Practice 64.8 (2) Compound K & Tests',
+        p1Title: 'Integrated Analytical Strategy Flowchart (Textbook p.151)',
+        p1Subtitle: 'Click "Next" step-by-step to see how traditional and modern instrumental methods combine to deduce the full molecular structure.',
+        btnPrev: '◀ Prev',
+        btnPlay: '▶ Play',
+        btnPause: '⏸ Pause',
+        btnNext: 'Next ▶',
+        btnReset: '↺ Reset',
+        speedLabel: 'Speed:',
+        p1FlowBadge: 'Flowchart (Click any node to jump)',
+        fnUnknown: 'Unknown Carbon Compound',
+        fnMethod1: 'Quantitative Analysis /<br/>Titration (Mass %)',
+        fnMethod2: 'Mass Spectrometry<br/>(Molecular Ion Peak M⁺)',
+        fnMethod3: 'Chemical Tests &<br/>IR Spectroscopy',
+        fnEmp: 'Empirical Formula',
+        fnMr: 'Relative Molecular Mass',
+        fnFg: 'Functional Group(s)',
+        fnMf: 'Molecular Formula',
+        fnSf: 'Structural Formula',
+        fnFrag: 'Fragmentation Pattern<br/>from MS (Confirmation)',
+        p1CanvasHeader: 'Synchronised Macroscopic & Microscopic Animation',
+        ex6410Badge: 'Worked Example 64.10 (p.154)',
+        p2Title: 'Mass Spectrometer Fragmentation & Ion Detection Animation',
+        p2Subtitle: 'Functional Group Isomers (M<sub>r</sub> = 60): X Methyl methanoate (HCOOCH<sub>3</sub>) vs Y Ethanoic acid (CH<sub>3</sub>COOH)',
+        modeX: 'Compound X Only',
+        modeY: 'Compound Y Only',
+        modeBoth: 'X vs Y Side-by-Side',
+        p2s1: '1. Vaporisation & Ionisation',
+        p2s2: '2. Bond Cleavage Site',
+        p2s3: '3. Fragmentation (Ion + Radical)',
+        p2s4: '4. Detector vs Vacuum Pump',
+        p2s5: '5. Mass Spectra Comparison',
+        legendPos: 'Positive Ion (Deflected 90° → Hits Detector)',
+        legendRad: 'Neutral Radical (Uncharged → Travels Straight, Pumped Away)',
+        p2abHeader: '📌 Quick Review: Example 64.10 (a) Chemical Test & (b) IR Spectroscopy for X vs Y',
+        p2aTitle: '(a) Chemical Test: Add Sodium Hydrogencarbonate Solution NaHCO<sub>3</sub>(aq)',
+        p2aDesc: 'Add NaHCO<sub>3</sub>(aq) separately to X and Y.<br/>• <strong>Compound Y (Ethanoic acid)</strong>: Contains carboxyl group (–COOH); <strong>colourless gas bubbles (CO<sub>2</sub>) evolve</strong>.<br/>• <strong>Compound X (Methyl methanoate)</strong>: An ester; <strong>no observable change</strong>.',
+        p2bTitle: '(b) Infrared (IR) Spectroscopy',
+        p2bDesc: '• <strong>Compound Y (Ethanoic acid)</strong>: Shows a <strong>strong, broad O–H absorption peak at 2500–3300 cm<sup>−1</sup></strong>.<br/>• <strong>Compound X (Methyl methanoate)</strong>: <strong>No</strong> such broad absorption peak in this region.',
+        cp648q1Badge: 'Class Practice 64.8 Q1 (p.154–155)',
+        p3Title: 'Guided Discovery: Compound J',
+        p3Problem: 'Mass composition of J: <strong>C: 72.0%</strong>, <strong>H: 12.0%</strong>, <strong>O: 16.0%</strong> (Relative atomic masses: H = 1.0, C = 12.0, O = 16.0)',
+        btnHideAll: '🙈 Hide All Answers (Reset Class)',
+        tplHeader: 'Persistent Exam Answering Templates (Click blanks to preview)',
+        tplTip: 'HKDSE Standard Phrasing',
+        tplIrTitle: '1. IR Spectrum Template:',
+        tplIr1: 'The strong absorption peak at about',
+        tplIr2: 'cm<sup>−1</sup> indicates the presence of a',
+        tplIr3: 'bond, so it contains a',
+        tplIr4: '(functional group).',
+        tplMsTitle: '2. Mass Spectrum Template:',
+        tplMs1: 'The peak at m/z =',
+        tplMs2: 'is due to the (molecular / fragment) ion',
+        jIrTitle: 'IR Spectrum of Compound J',
+        btnCircle1720: '⭕ Circle Peak (~1720 cm⁻¹)',
+        btnCheckOH: '🔍 Check 3230–3670 cm⁻¹',
+        jIrPromptDefault: '👆 Click the buttons above to circle regions and guide students to check Table 64.2.',
+        jMsTitle: 'Mass Spectrum of Compound J',
+        btnCircle100: '⭕ Circle m/z = 100',
+        btnCircle71: '⭕ Circle m/z = 71',
+        btnCircle57: '⭕ Circle m/z = 57',
+        jMsPromptDefault: '👆 Click the buttons above to highlight key peaks and guide fragmentation deduction.',
+        btnHint: '💡 Show Hint',
+        btnAns: '✅ Reveal Answer',
+        jqA: '(a) Determine the empirical formula of J.',
+        jHintA: '💡 <strong>Hint:</strong> Assume 100 g of J. Divide masses of C (72.0 g), H (12.0 g), O (16.0 g) by their Ar (12.0, 1.0, 16.0) to find the simplest whole-number mole ratio.',
+        tblItem: 'Item', tblMass: 'Mass / g', tblMol: 'No. of moles / mol', tblRatio: 'Simplest mole ratio',
+        jAnsA: '∴ The empirical formula of J is C<sub>6</sub>H<sub>12</sub>O.',
+        jqB: '(b) From the mass spectrum, find the relative molecular mass of J and deduce its molecular formula.',
+        jHintB: '💡 <strong>Hint:</strong> Look at the rightmost peak (molecular ion peak) for M<sub>r</sub>. Let the molecular formula be (C<sub>6</sub>H<sub>12</sub>O)<sub>n</sub> and solve for integer n.',
+        jAnsB: 'The relative molecular mass of J is <strong>100</strong> (from the molecular ion peak at m/z = 100).<br/>Let the molecular formula of J be (C<sub>6</sub>H<sub>12</sub>O)<sub>n</sub>.<br/>n × (12.0 × 6 + 1.0 × 12 + 16.0) = 100 → <strong>n = 1</strong><br/>∴ The molecular formula of J is <strong>C<sub>6</sub>H<sub>12</sub>O</strong>.',
+        jqC: '(c) Based on the IR spectrum, suggest a functional group present in J.',
+        jHintC: '💡 <strong>Hint:</strong> Check Table 64.2 for the sharp strong peak near 1720 cm<sup>−1</sup>. Is there any broad O–H peak at 3230–3670 cm<sup>−1</sup>? Use the template above!',
+        jAnsC: 'The strong absorption peak at about <strong>1720 cm<sup>−1</sup></strong> shows J contains a <strong>C=O bond</strong>, so it contains a <strong>carbonyl group (–C(=O)–)</strong>.',
+        jqD: '(d) Suggest the chemical species corresponding to the peaks at m/z = 100, 71 and 57.',
+        jHintD: '💡 <strong>Hint (Use subtraction!):</strong><br/>• m/z = 100 is the molecular ion (do not forget the <strong>⁺</strong> charge!).<br/>• 100 − 71 = <strong>29</strong> (loss of ·CH<sub>2</sub>CH<sub>3</sub>) → what ion remains?<br/>• 100 − 57 = <strong>43</strong> (loss of ·CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>) → what ion remains?',
+        jAnsD: '• Peak at m/z = 100 is due to molecular ion <strong>C<sub>6</sub>H<sub>12</sub>O<sup>+</sup></strong>.<br/>• Peak at m/z = 71 is due to fragment ion <strong>CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CO<sup>+</sup></strong>.<br/>• Peak at m/z = 57 is due to fragment ion <strong>CH<sub>3</sub>CH<sub>2</sub>CO<sup>+</sup></strong>.',
+        jqE: '(e) Draw a possible structure of J.',
+        jHintE: '💡 <strong>Hint:</strong> Combine the two acylium fragments CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>–CO– and –CO–CH<sub>2</sub>CH<sub>3</sub> sharing the same C=O group!',
+        jAnsE: 'Hexan-3-one<br/><span class="font-normal text-emerald-800">CH<sub>3</sub>–CH<sub>2</sub>–CH<sub>2</sub>–C(=O)–CH<sub>2</sub>–CH<sub>3</sub></span>',
+        cp648q2Badge: 'Class Practice 64.8 Q2 (p.155)',
+        p4Title: 'Guided Discovery: Compound K & Traditional Chemical Tests',
+        p4Problem: 'K is an <strong>aromatic compound</strong> with molecular formula <strong>C<sub>9</sub>H<sub>10</sub>O</strong>.<br/>• <strong>Test (1):</strong> On gentle heating, K turns acidified potassium dichromate solution from orange to green.<br/>• <strong>Test (2):</strong> K reacts with Tollens\' reagent to form a silver mirror on the inner wall of the test tube.',
+        chemTestBanner: 'Note: These traditional chemical tests identify organic FUNCTIONAL GROUPS, NOT inorganic cations or anions!',
+        decoderTitle: '🧪 Traditional Chemical Tests Positive vs Negative Decoder',
+        ct1Name: '1. Acidified K₂Cr₂O₇(aq)',
+        ct2Name: '2. Tollens\' Reagent',
+        ct3Name: '3. 2,4-DNPH',
+        ct4Name: '4. NaHCO₃(aq)',
+        tpl4Header: 'Persistent Exam Answering Templates (Tests + IR + MS)',
+        tpl4Chem: 'Chemical Test: ', tpl4ChemText: 'Silver mirror with Tollens\' reagent confirms ',
+        tpl4Ir: 'IR Spectrum: ', tpl4IrText: 'Strong peak at ~', tpl4IrText2: 'cm<sup>−1</sup> corresponds to ', tpl4IrText3: 'bond.',
+        tpl4Ms: 'Mass Spectrum: ', tpl4MsText: 'Peak at m/z =', tpl4MsText2: 'is due to ',
+        kIrTitle: 'IR Spectrum of Compound K',
+        btnCircleK1720: '⭕ Circle Strong Peak (~1720 cm⁻¹)',
+        kIrPromptDefault: '👆 Click the button above to circle the characteristic peak and combine with chemical test results.',
+        kMsTitle: 'Mass Spectrum of Compound K',
+        btnCircle134: '⭕ Circle m/z = 134',
+        btnCircle105: '⭕ Circle m/z = 105 (Hint: 134 − 105 = 29!)',
+        kMsPromptDefault: '👆 Click the buttons above to circle m/z = 134 and 105 and calculate the mass lost.',
+        kqAi: '(a)(i) From Test (1), suggest the possible functional groups present in K.',
+        kHintAi: '💡 <strong>Hint:</strong> Acidified K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>(aq) is an oxidising agent (orange → green means K is oxidised). Which oxygen-containing functional groups can be oxidised?',
+        kAnsAi: 'Hydroxyl group (–OH) (primary or secondary alcohol), Aldehyde group (–CHO)',
+        kqAii: '(a)(ii) From Test (2), suggest the functional group present in K.',
+        kHintAii: '💡 <strong>Hint:</strong> Forming a silver mirror with Tollens\' reagent is a specific test for which functional group?',
+        kAnsAii: 'Aldehyde group (–CHO)',
+        kqB: '(b) From the IR spectrum, suggest a functional group present in K.',
+        kHintB: '💡 <strong>Hint:</strong> Observe the strong sharp peak near 1720 cm<sup>−1</sup> (Table 64.2) and combine with Test (2).',
+        kAnsB: 'The strong absorption peak at about <strong>1720 cm<sup>−1</sup></strong> shows K contains a <strong>C=O bond</strong>; combined with Test (2), it contains an <strong>aldehyde group (–CHO)</strong>.',
+        kqC: '(c) Suggest the chemical species corresponding to the peaks at m/z = 134 and m/z = 105.',
+        kHintC: '💡 <strong>Hint:</strong> K is aromatic (phenyl ring C<sub>6</sub>H<sub>5</sub>–, mass 77) and has an aldehyde group (–CHO, mass 29). Note that <strong>134 − 105 = 29</strong>!',
+        kAnsC: '• Peak at m/z = 134 is due to molecular ion <strong>C<sub>9</sub>H<sub>10</sub>O<sup>+</sup></strong>.<br/>• Peak at m/z = 105 is due to fragment ion <strong>C<sub>6</sub>H<sub>5</sub>CH<sub>2</sub>CH<sub>2</sub><sup>+</sup></strong> (loss of ·CHO, mass 29).',
+        kqD: '(d) Draw a possible structure of K.',
+        kHintD: '💡 <strong>Hint:</strong> Connect the benzene ring (C<sub>6</sub>H<sub>5</sub>–), two methylene groups (–CH<sub>2</sub>–CH<sub>2</sub>–), and the aldehyde group (–CHO).',
+        kAnsD: '3-phenylpropanal<br/><span class="font-normal text-emerald-800">C<sub>6</sub>H<sub>5</sub>–CH<sub>2</sub>–CH<sub>2</sub>–CHO</span>',
+        modalIrTitle: 'Table 64.2 Characteristic IR Absorption Wavenumber Ranges',
+        irColBond: 'Bond', irColClass: 'Class of Compound', irColRange: 'Wavenumber Range / cm<sup>−1</sup>'
+      }
+    };
+
+    const IR_TABLE_DATA = [
+      { bond: 'C=C', zh: '烯烴', en: 'Alkenes', range: '1610 – 1680' },
+      { bond: 'C=O', zh: '醛、酮、羧酸及它的衍生物', en: 'Aldehydes, ketones, carboxylic acids & derivatives', range: '1680 – 1800' },
+      { bond: 'C≡C', zh: '炔烴', en: 'Alkynes', range: '2070 – 2250' },
+      { bond: 'C≡N', zh: '腈', en: 'Nitriles', range: '2200 – 2280' },
+      { bond: 'O–H', zh: '帶「氫鍵」的酸', en: 'Acids (H-bonded)', range: '2500 – 3300' },
+      { bond: 'C–H', zh: '烷烴、烯烴及芳烴', en: 'Alkanes, alkenes & arenes', range: '2840 – 3095' },
+      { bond: 'O–H', zh: '帶「氫鍵」的醇及酚', en: 'Alcohols & phenols (H-bonded)', range: '3230 – 3670' },
+      { bond: 'N–H', zh: '胺', en: 'Amines', range: '3350 – 3500' }
+    ];
+
+    function renderIrTable() {
+      const tbody = document.getElementById('ir-table-body');
+      tbody.innerHTML = IR_TABLE_DATA.map(row => `
+        <tr class="hover:bg-amber-50">
+          <td class="p-2.5 border border-slate-200 font-extrabold text-sky-900">${row.bond}</td>
+          <td class="p-2.5 border border-slate-200 font-medium text-slate-800">${currentLang === 'zh' ? row.zh : row.en}</td>
+          <td class="p-2.5 border border-slate-200 text-center font-mono font-bold text-rose-700">${row.range}</td>
+        </tr>
+      `).join('');
+    }
+
+    function applyLanguage() {
+      const dict = I18N[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      document.getElementById('lang-label').textContent = currentLang === 'zh' ? 'English' : '繁體中文';
+      const zoomBtnSpan = document.querySelector('#btn-zoom-mode span:last-child');
+      zoomBtnSpan.textContent = zoomMode ? dict.btnZoomOn : dict.btnZoomOff;
+      renderIrTable();
+      updateP1UI();
+      updateP2UI();
+      selectChemTest(currentChemTest);
+      drawAllStaticSpectra();
+    }
+
+    document.getElementById('btn-lang-toggle').addEventListener('click', () => {
+      currentLang = currentLang === 'zh' ? 'en' : 'zh';
+      applyLanguage();
+    });
+
+    /* =====================================================================
+     * 2. GLOBAL CONTROLS: IR MODAL, ZOOM MAGNIFIER, TAB NAVIGATION
+     * ===================================================================== */
+    const irModal = document.getElementById('ir-modal');
+    document.getElementById('btn-ir-table').addEventListener('click', () => irModal.classList.remove('hidden'));
+    document.getElementById('close-ir-modal').addEventListener('click', () => irModal.classList.add('hidden'));
+    irModal.addEventListener('click', (e) => { if (e.target === irModal) irModal.classList.add('hidden'); });
+
+    // Magnifier Mode
+    let zoomMode = false;
+    const lens = document.getElementById('magnifier-lens');
+    const lensCanvas = document.getElementById('magnifier-canvas');
+    const lensCtx = lensCanvas.getContext('2d');
+
+    document.getElementById('btn-zoom-mode').addEventListener('click', () => {
+      zoomMode = !zoomMode;
+      const btn = document.getElementById('btn-zoom-mode');
+      document.body.classList.toggle('zoom-active', zoomMode);
+      if (zoomMode) {
+        btn.classList.replace('bg-slate-700', 'bg-rose-600');
+        btn.classList.replace('hover:bg-slate-600', 'hover:bg-rose-500');
+      } else {
+        btn.classList.replace('bg-rose-600', 'bg-slate-700');
+        btn.classList.replace('hover:bg-rose-500', 'hover:bg-slate-600');
+        lens.style.display = 'none';
+      }
+      applyLanguage();
+    });
+
+    function handleMagnifierMove(clientX, clientY, targetCanvas) {
+      if (!zoomMode || !targetCanvas) {
+        lens.style.display = 'none';
+        return;
+      }
+      const rect = targetCanvas.getBoundingClientRect();
+      if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) {
+        lens.style.display = 'none';
+        return;
+      }
+      const zoomFactor = 2.2;
+      const lensSize = 210;
+      lens.style.display = 'block';
+      let left = clientX - lensSize / 2;
+      let top = clientY - lensSize / 2 - 20;
+      if (top < 10) top = clientY + 20;
+      lens.style.left = left + 'px';
+      lens.style.top = top + 'px';
+
+      const scaleX = targetCanvas.width / rect.width;
+      const scaleY = targetCanvas.height / rect.height;
+      const srcX = (clientX - rect.left) * scaleX;
+      const srcY = (clientY - rect.top) * scaleY;
+      const srcW = (lensSize / zoomFactor) * scaleX;
+      const srcH = (lensSize / zoomFactor) * scaleY;
+
+      lensCtx.clearRect(0, 0, lensSize, lensSize);
+      lensCtx.fillStyle = '#0f172a';
+      lensCtx.fillRect(0, 0, lensSize, lensSize);
+      lensCtx.drawImage(targetCanvas, srcX - srcW / 2, srcY - srcH / 2, srcW, srcH, 0, 0, lensSize, lensSize);
+      // Crosshair
+      lensCtx.strokeStyle = 'rgba(2, 132, 199, 0.5)';
+      lensCtx.lineWidth = 1;
+      lensCtx.beginPath();
+      lensCtx.moveTo(lensSize / 2, 0); lensCtx.lineTo(lensSize / 2, lensSize);
+      lensCtx.moveTo(0, lensSize / 2); lensCtx.lineTo(lensSize, lensSize / 2);
+      lensCtx.stroke();
+    }
+
+    document.addEventListener('mousemove', (e) => {
+      if (!zoomMode) return;
+      const target = e.target.closest('.zoomable-canvas');
+      handleMagnifierMove(e.clientX, e.clientY, target);
+    });
+    document.addEventListener('touchmove', (e) => {
+      if (!zoomMode || !e.touches.length) return;
+      const touch = e.touches[0];
+      const el = document.elementFromPoint(touch.clientX, touch.clientY);
+      const target = el ? el.closest('.zoomable-canvas') : null;
+      handleMagnifierMove(touch.clientX, touch.clientY, target);
+    }, { passive: true });
+    document.addEventListener('touchend', () => { lens.style.display = 'none'; });
+
+    // Tab Navigation
+    let activeTab = 'page1';
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.getAttribute('data-tab');
+        document.querySelectorAll('.nav-tab').forEach(b => {
+          const isAct = b.getAttribute('data-tab') === activeTab;
+          b.className = isAct
+            ? 'nav-tab flex-shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer bg-sky-600 text-white shadow'
+            : 'nav-tab flex-shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer text-slate-300 hover:bg-slate-800 hover:text-white';
+        });
+        document.querySelectorAll('.tab-page').forEach(p => {
+          p.classList.toggle('hidden', p.id !== activeTab);
+        });
+        resizeAllCanvases();
+        drawAllStaticSpectra();
+      });
+    });
+
+    // Helper for collapsible reveals & interactive blanks
+    function toggleEl(id) {
+      document.getElementById(id).classList.toggle('hidden');
+    }
+    function resetPageReveals(pageId) {
+      document.querySelectorAll(`#${pageId} .reveal-box`).forEach(el => el.classList.add('hidden'));
+    }
+    function toggleBlank(el, fillText, emptyText) {
+      if (el.classList.contains('filled')) {
+        el.classList.remove('filled');
+        el.textContent = emptyText;
+      } else {
+        el.classList.add('filled');
+        el.textContent = fillText;
+      }
+    }
+
+    // Example 64.10 (a) & (b) toggle
+    document.getElementById('p2-toggle-ab').addEventListener('click', () => {
+      const content = document.getElementById('p2-ab-content');
+      const arrow = document.getElementById('p2-ab-arrow');
+      content.classList.toggle('hidden');
+      arrow.textContent = content.classList.contains('hidden') ? '▼' : '▲';
+    });
+
+    /* =====================================================================
+     * 3. PAGE 1: INTERACTIVE FLOWCHART + MACRO/MICRO ANIMATION
+     * ===================================================================== */
+    let p1Step = 0; // 0..4 (5 steps)
+    let p1Playing = true;
+    let p1Speed = 1;
+    let p1Time = 0;
+
+    const P1_INFO = {
+      zh: {
+        0: { title: '總覽：破解未知碳化合物結構的三條路徑', text: '面對未知碳化合物，化學家結合「定量分析」、「質譜法」及「化學試驗與紅外光譜法」三條路徑，由宏觀數據推敲微觀分子結構。' },
+        1: { title: '步驟 1：定量分析 / 滴定分析 → 實驗式', text: '透過傳統定量分析（如滴定或燃燒分析）找出 C、H、O 的質量百分率，再換算成最簡單整數摩爾比，求得「實驗式」。' },
+        2: { title: '步驟 2：質譜法（分子離子峰 M⁺）→ 相對分子質量 → 分子式', text: '觀察質譜最右方的「分子離子峰 (M⁺)」讀出相對分子質量 (Mr)，與實驗式合併即可計算出「分子式」。' },
+        3: { title: '步驟 3：化學試驗與紅外光譜法 → 官能基', text: '化學試驗展示特徵反應現象；紅外輻射令特定共價鍵（如 C=O、O–H）振動吸收，在紅外光譜產生特徵吸收峰，辨識「官能基」。' },
+        4: { title: '步驟 4：質譜碎裂模式 → 拼合並確定完整結構式！', text: '高能電子將分子離子撞擊碎裂成正離子與中性自由基，比對質譜碎裂峰並將碎片如拼圖般組合，最終確定「結構式」。' }
+      },
+      en: {
+        0: { title: 'Overview: Three Pathways to Deduce Unknown Structure', text: 'Chemists combine Quantitative Analysis, Mass Spectrometry, and Chemical Tests & IR Spectroscopy to deduce the complete molecular structure.' },
+        1: { title: 'Step 1: Quantitative Analysis / Titration → Empirical Formula', text: 'Use titration or combustion analysis to determine C%, H%, O% mass composition and convert to the simplest mole ratio → Empirical Formula.' },
+        2: { title: 'Step 2: Mass Spectrometry (M⁺ Peak) → Mr → Molecular Formula', text: 'Circle the rightmost Molecular Ion Peak (M⁺) on the mass spectrum to read Relative Molecular Mass (Mr), then combine with Empirical Formula → Molecular Formula.' },
+        3: { title: 'Step 3: Chemical Tests & IR Spectroscopy → Functional Groups', text: 'Chemical tests reveal characteristic reactions while IR radiation vibrates covalent bonds (C=O, O–H) to produce characteristic absorption peaks.' },
+        4: { title: 'Step 4: MS Fragmentation Pattern → Confirmed Structural Formula!', text: 'High-energy electrons cleave bonds into fragment ions and neutral radicals. Matching fragment peaks snaps the molecular puzzle into the confirmed Structural Formula.' }
+      }
+    };
+
+    function setP1Step(step) {
+      p1Step = Math.max(0, Math.min(4, step));
+      p1Time = 0;
+      updateP1UI();
+    }
+
+    function updateP1UI() {
+      const info = P1_INFO[currentLang][p1Step];
+      const isZh = currentLang === 'zh';
+      document.getElementById('p1-step-indicator').textContent = isZh ? `步驟 ${p1Step + 1} / 5` : `Step ${p1Step + 1} / 5`;
+      document.getElementById('p1-canvas-tag').textContent = isZh ? `步驟 ${p1Step + 1}` : `Step ${p1Step + 1}`;
+      document.getElementById('p1-explain-title').textContent = info.title;
+      document.getElementById('p1-explain-text').textContent = info.text;
+
+      // Reset all flowchart nodes & arrows cleanly
+      ['fn-top', 'fn-emp', 'fn-mr', 'fn-fg', 'fn-mf', 'fn-frag', 'fn-sf'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('active-node', 'completed-node');
+      });
+      ['fa-1', 'fa-2', 'fa-3', 'fa-4', 'fa-5', 'fa-6', 'fa-7', 'fa-8'].forEach(id => {
+        const path = document.getElementById(id);
+        if (path) path.classList.remove('active-arrow');
+      });
+      const fa9 = document.getElementById('fa-9');
+      if (fa9) {
+        fa9.classList.remove('text-sky-600');
+        fa9.classList.add('text-slate-300');
+      }
+
+      const activateArrow = (id) => {
+        const path = document.getElementById(id);
+        if (path) path.classList.add('active-arrow');
+      };
+
+      if (p1Step === 0) {
+        document.getElementById('fn-top').classList.add('active-node');
+        activateArrow('fa-1'); activateArrow('fa-2'); activateArrow('fa-3');
+      } else {
+        document.getElementById('fn-top').classList.add('completed-node');
+      }
+      if (p1Step >= 1) {
+        activateArrow('fa-1');
+        document.getElementById('fn-emp').classList.add(p1Step === 1 ? 'active-node' : 'completed-node');
+      }
+      if (p1Step >= 2) {
+        activateArrow('fa-2'); activateArrow('fa-4'); activateArrow('fa-5');
+        document.getElementById('fn-mr').classList.add(p1Step === 2 ? 'active-node' : 'completed-node');
+        document.getElementById('fn-mf').classList.add(p1Step === 2 ? 'active-node' : 'completed-node');
+      }
+      if (p1Step >= 3) {
+        activateArrow('fa-3');
+        document.getElementById('fn-fg').classList.add(p1Step === 3 ? 'active-node' : 'completed-node');
+      }
+      if (p1Step === 4) {
+        activateArrow('fa-6'); activateArrow('fa-7'); activateArrow('fa-8');
+        document.getElementById('fn-frag').classList.add('active-node');
+        document.getElementById('fn-sf').classList.add('active-node');
+        if (fa9) { fa9.classList.remove('text-slate-300'); fa9.classList.add('text-sky-600'); }
+      }
+      updatePlayButtons();
+    }
+
+    document.getElementById('p1-prev').addEventListener('click', () => { p1Playing = false; setP1Step(p1Step > 0 ? p1Step - 1 : 4); });
+    document.getElementById('p1-next').addEventListener('click', () => { p1Playing = false; setP1Step(p1Step < 4 ? p1Step + 1 : 0); });
+    document.getElementById('p1-reset').addEventListener('click', () => { p1Playing = false; setP1Step(0); });
+    document.getElementById('p1-play').addEventListener('click', () => {
+      p1Playing = !p1Playing;
+      updatePlayButtons();
+    });
+    document.getElementById('p1-speed').addEventListener('change', (e) => { p1Speed = parseFloat(e.target.value); });
+
+    function updatePlayButtons() {
+      const dict = I18N[currentLang];
+      const b1 = document.getElementById('p1-play');
+      const b2 = document.getElementById('p2-play');
+      if (b1) b1.textContent = p1Playing ? dict.btnPause : dict.btnPlay;
+      if (b2) b2.textContent = p2Playing ? dict.btnPause : dict.btnPlay;
+    }
+
+    const p1Canvas = document.getElementById('p1-canvas');
+    const p1Ctx = p1Canvas.getContext('2d');
+
+    function drawP1Canvas(dt) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = p1Canvas._cssW || p1Canvas.parentElement.clientWidth || 720;
+      const h = p1Canvas._cssH || p1Canvas.parentElement.clientHeight || 400;
+      if (p1Canvas.width !== Math.floor(w * dpr) || p1Canvas.height !== Math.floor(h * dpr)) {
+        p1Canvas._cssW = w;
+        p1Canvas._cssH = h;
+        p1Canvas.width = Math.floor(w * dpr);
+        p1Canvas.height = Math.floor(h * dpr);
+      }
+      p1Ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      p1Time += dt * p1Speed;
+      if (p1Playing && p1Time > 6.0) {
+        p1Time = 0;
+        p1Step = p1Step < 4 ? p1Step + 1 : 0;
+        updateP1UI();
+      }
+
+      p1Ctx.clearRect(0, 0, w, h);
+      // Subtle grid background
+      p1Ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
+      p1Ctx.lineWidth = 1;
+      for (let x = 0; x < w; x += 30) { p1Ctx.beginPath(); p1Ctx.moveTo(x, 0); p1Ctx.lineTo(x, h); p1Ctx.stroke(); }
+      for (let y = 0; y < h; y += 30) { p1Ctx.beginPath(); p1Ctx.moveTo(0, y); p1Ctx.lineTo(w, y); p1Ctx.stroke(); }
+
+      const isZh = currentLang === 'zh';
+
+      if (p1Step === 0) {
+        // STEP 0: Glowing Unknown Sample Flask + Floating Molecular Puzzle Particles + 3 Converging Beams
+        const cx = w * 0.5, cy = h * 0.44;
+        p1Ctx.fillStyle = '#38bdf8';
+        p1Ctx.font = 'bold 16px Inter, Noto Sans TC';
+        p1Ctx.textAlign = 'center';
+        p1Ctx.fillText(isZh ? '未知碳化合物：三條分析路徑同步展開' : 'Unknown Carbon Compound: 3 Analytical Pathways', cx, 30);
+
+        // 3 Animated Beams from Flask to 3 Bottom Method Cards
+        const targets = [
+          { x: w * 0.18, y: h * 0.84, color: '#38bdf8', label: isZh ? '1. 定量分析' : '1. Quantitative' },
+          { x: w * 0.50, y: h * 0.84, color: '#f43f5e', label: isZh ? '2. 質譜法 (MS)' : '2. Mass Spec (MS)' },
+          { x: w * 0.82, y: h * 0.84, color: '#fbbf24', label: isZh ? '3. 化學試驗 & IR' : '3. Tests & IR' }
+        ];
+        targets.forEach((t, idx) => {
+          p1Ctx.strokeStyle = t.color;
+          p1Ctx.lineWidth = 2.5;
+          p1Ctx.setLineDash([8, 6]);
+          p1Ctx.lineDashOffset = -p1Time * 45;
+          p1Ctx.beginPath();
+          p1Ctx.moveTo(cx, cy + 45);
+          p1Ctx.lineTo(t.x, t.y - 24);
+          p1Ctx.stroke();
+          p1Ctx.setLineDash([]);
+
+          // Target pill
+          p1Ctx.fillStyle = 'rgba(30, 41, 59, 0.95)';
+          p1Ctx.strokeStyle = t.color;
+          p1Ctx.lineWidth = 2;
+          p1Ctx.beginPath();
+          p1Ctx.roundRect(t.x - 76, t.y - 22, 152, 40, 12);
+          p1Ctx.fill(); p1Ctx.stroke();
+          p1Ctx.fillStyle = '#f8fafc';
+          p1Ctx.font = 'bold 12.5px Inter, Noto Sans TC';
+          p1Ctx.fillText(t.label, t.x, t.y + 3);
+        });
+
+        // Glowing Aura behind Unknown Flask
+        const glowR = 68 + Math.sin(p1Time * 3.5) * 8;
+        const grad = p1Ctx.createRadialGradient(cx, cy, 10, cx, cy, glowR);
+        grad.addColorStop(0, 'rgba(168, 85, 247, 0.45)');
+        grad.addColorStop(1, 'rgba(168, 85, 247, 0)');
+        p1Ctx.fillStyle = grad;
+        p1Ctx.beginPath(); p1Ctx.arc(cx, cy, glowR, 0, Math.PI * 2); p1Ctx.fill();
+
+        // Conical Flask Silhouette
+        p1Ctx.strokeStyle = '#e2e8f0'; p1Ctx.lineWidth = 3;
+        p1Ctx.beginPath();
+        p1Ctx.moveTo(cx - 16, cy - 48); p1Ctx.lineTo(cx - 16, cy - 22);
+        p1Ctx.lineTo(cx - 52, cy + 42); p1Ctx.lineTo(cx + 52, cy + 42);
+        p1Ctx.lineTo(cx + 16, cy - 22); p1Ctx.lineTo(cx + 16, cy - 48);
+        p1Ctx.closePath();
+        p1Ctx.stroke();
+
+        // Swirling Liquid
+        p1Ctx.fillStyle = 'rgba(192, 132, 252, 0.5)';
+        p1Ctx.beginPath();
+        p1Ctx.moveTo(cx - 38, cy + 12 + Math.sin(p1Time * 4) * 3);
+        p1Ctx.lineTo(cx - 49, cy + 40); p1Ctx.lineTo(cx + 49, cy + 40);
+        p1Ctx.lineTo(cx + 38, cy + 12 - Math.sin(p1Time * 4) * 3);
+        p1Ctx.closePath();
+        p1Ctx.fill();
+
+        p1Ctx.fillStyle = '#ffffff'; p1Ctx.font = 'bold 28px Inter';
+        p1Ctx.fillText('?', cx, cy + 28);
+
+        // Orbiting Floating Molecular Puzzle Particles (C, H, O, C=O)
+        const parts = [
+          { txt: 'C', col: '#94a3b8', r: 95, spd: 0.9, off: 0 },
+          { txt: 'H', col: '#38bdf8', r: 108, spd: -1.1, off: 1.5 },
+          { txt: 'O', col: '#f43f5e', r: 90, spd: 1.2, off: 3.1 },
+          { txt: 'C=O', col: '#fbbf24', r: 118, spd: -0.7, off: 4.5 }
+        ];
+        parts.forEach(p => {
+          const ang = p1Time * p.spd + p.off;
+          const px = cx + Math.cos(ang) * p.r * 1.45;
+          const py = cy + Math.sin(ang) * p.r * 0.52;
+          p1Ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+          p1Ctx.strokeStyle = p.col; p1Ctx.lineWidth = 2;
+          p1Ctx.beginPath(); p1Ctx.arc(px, py, 16, 0, Math.PI * 2); p1Ctx.fill(); p1Ctx.stroke();
+          p1Ctx.fillStyle = '#ffffff'; p1Ctx.font = 'bold 11px Inter';
+          p1Ctx.fillText(p.txt, px, py + 4);
+        });
+
+      } else if (p1Step === 1) {
+        // STEP 1: Titration Burette + Swirling Colour Transition + Elemental Composition Bars -> Empirical Formula
+        const bx = w * 0.24;
+        p1Ctx.fillStyle = '#38bdf8';
+        p1Ctx.font = 'bold 14px Inter, Noto Sans TC';
+        p1Ctx.textAlign = 'center';
+        p1Ctx.fillText(isZh ? '宏觀：滴定 / 定量分析' : 'Macroscopic: Titration', bx, 28);
+
+        // Burette
+        const bTop = h * 0.13, bH = h * 0.34;
+        p1Ctx.strokeStyle = '#cbd5e1'; p1Ctx.lineWidth = 2.5;
+        p1Ctx.strokeRect(bx - 12, bTop, 24, bH);
+        const liqLevel = bTop + 10 + (Math.sin(p1Time * 1.1) * 0.5 + 0.5) * (bH * 0.4);
+        p1Ctx.fillStyle = 'rgba(56, 189, 248, 0.55)';
+        p1Ctx.fillRect(bx - 10, liqLevel, 20, (bTop + bH) - liqLevel);
+        p1Ctx.fillStyle = '#f59e0b';
+        p1Ctx.fillRect(bx - 18, bTop + bH + 2, 36, 8);
+
+        // Falling drop
+        const flaskTop = h * 0.65, flaskBot = h * 0.90;
+        const dropSpan = Math.max(30, flaskTop - (bTop + bH + 14) + 18);
+        const dropY = (bTop + bH + 14) + ((p1Time * 120) % dropSpan);
+        p1Ctx.fillStyle = '#38bdf8';
+        p1Ctx.beginPath(); p1Ctx.arc(bx, dropY, 4.5, 0, Math.PI * 2); p1Ctx.fill();
+
+        // Conical Flask with Endpoint Colour Transition
+        p1Ctx.strokeStyle = '#e2e8f0'; p1Ctx.lineWidth = 3;
+        p1Ctx.beginPath();
+        p1Ctx.moveTo(bx - 16, flaskTop); p1Ctx.lineTo(bx - 54, flaskBot);
+        p1Ctx.lineTo(bx + 54, flaskBot); p1Ctx.lineTo(bx + 16, flaskTop);
+        p1Ctx.closePath(); p1Ctx.stroke();
+
+        const colourMix = Math.sin(p1Time * 1.4) * 0.5 + 0.5;
+        const liqY = flaskTop + (flaskBot - flaskTop) * 0.5;
+        p1Ctx.fillStyle = `rgba(${Math.round(56 + colourMix * 188)}, ${Math.round(189 - colourMix * 75)}, ${Math.round(248 - colourMix * 66)}, 0.55)`;
+        p1Ctx.beginPath();
+        p1Ctx.moveTo(bx - 35, liqY + Math.sin(p1Time * 5) * 2);
+        p1Ctx.lineTo(bx - 51, flaskBot - 2); p1Ctx.lineTo(bx + 51, flaskBot - 2);
+        p1Ctx.lineTo(bx + 35, liqY - Math.sin(p1Time * 5) * 2);
+        p1Ctx.closePath(); p1Ctx.fill();
+
+        // Right side: Animated Elemental Composition Bars -> Mole Ratio -> Empirical Formula
+        const rx = w * 0.52, rw = w * 0.42;
+        p1Ctx.fillStyle = '#fbbf24';
+        p1Ctx.font = 'bold 14px Inter, Noto Sans TC';
+        p1Ctx.textAlign = 'center';
+        p1Ctx.fillText(isZh ? '質量組成 (%) → 摩爾比 → 實驗式' : 'Mass % → Mole Ratio → Empirical Formula', rx + rw / 2, 28);
+
+        const bars = [
+          { el: 'C', pct: 62.1, mol: '÷ 12.0 → 3', color: '#94a3b8', y: h * 0.22 },
+          { el: 'H', pct: 10.3, mol: '÷ 1.0  → 6', color: '#38bdf8', y: h * 0.40 },
+          { el: 'O', pct: 27.6, mol: '÷ 16.0 → 1', color: '#f43f5e', y: h * 0.58 }
+        ];
+        const barProg = Math.min(1, p1Time / 1.4);
+        bars.forEach(b => {
+          p1Ctx.fillStyle = '#e2e8f0'; p1Ctx.font = 'bold 13px Inter'; p1Ctx.textAlign = 'left';
+          p1Ctx.fillText(`${b.el}: ${b.pct}%`, rx, b.y - 6);
+          p1Ctx.fillStyle = '#1e293b';
+          p1Ctx.fillRect(rx, b.y, rw, 20);
+          p1Ctx.fillStyle = b.color;
+          p1Ctx.fillRect(rx, b.y, (b.pct / 70) * rw * barProg, 20);
+          if (barProg > 0.85) {
+            p1Ctx.fillStyle = '#fde68a'; p1Ctx.font = 'bold 12px Inter'; p1Ctx.textAlign = 'right';
+            p1Ctx.fillText(b.mol, rx + rw, b.y - 6);
+          }
+        });
+
+        // Empirical Formula Result Box
+        p1Ctx.fillStyle = 'rgba(16, 185, 129, 0.2)';
+        p1Ctx.strokeStyle = '#10b981'; p1Ctx.lineWidth = 2.5;
+        p1Ctx.beginPath(); p1Ctx.roundRect(rx, h * 0.76, rw, 46, 12); p1Ctx.fill(); p1Ctx.stroke();
+        p1Ctx.fillStyle = '#6ee7b7'; p1Ctx.font = 'bold 16px Inter, Noto Sans TC'; p1Ctx.textAlign = 'center';
+        p1Ctx.fillText(isZh ? '實驗式：C₃H₆O' : 'Empirical Formula: C₃H₆O', rx + rw / 2, h * 0.76 + 29);
+
+      } else if (p1Step === 2) {
+        // STEP 2: Animated Mass Spectrum + Pulsing Red Circle on M+ Peak + Merging to Molecular Formula
+        p1Ctx.fillStyle = '#38bdf8';
+        p1Ctx.font = 'bold 15px Inter, Noto Sans TC';
+        p1Ctx.textAlign = 'center';
+        p1Ctx.fillText(isZh ? '質譜：圈出最右方「分子離子峰 (M⁺)」→ 推算分子式' : 'Mass Spectrum: Circle Rightmost M⁺ Peak → Molecular Formula', w / 2, 28);
+
+        const padL = 55, padR = 45, padT = 58, padB = 105;
+        const gw = w - padL - padR, gh = h - padT - padB;
+        p1Ctx.strokeStyle = '#94a3b8'; p1Ctx.lineWidth = 2;
+        p1Ctx.beginPath(); p1Ctx.moveTo(padL, padT); p1Ctx.lineTo(padL, padT + gh); p1Ctx.lineTo(padL + gw, padT + gh); p1Ctx.stroke();
+        p1Ctx.fillStyle = '#cbd5e1'; p1Ctx.font = '12px Inter';
+        p1Ctx.fillText('m/z', padL + gw / 2, padT + gh + 24);
+
+        const peaks = [
+          { mz: 15, h: 0.28, delay: 0.0 },
+          { mz: 29, h: 0.42, delay: 0.25 },
+          { mz: 43, h: 1.0,  delay: 0.5 },
+          { mz: 58, h: 0.68, delay: 0.8, isM: true }
+        ];
+        peaks.forEach(p => {
+          const grow = Math.max(0, Math.min(1, (p1Time - p.delay) / 0.7));
+          const px = padL + (p.mz / 68) * gw;
+          const ph = p.h * (gh - 20) * grow;
+          p1Ctx.strokeStyle = p.isM ? '#f43f5e' : '#38bdf8';
+          p1Ctx.lineWidth = p.isM ? 4.5 : 3;
+          p1Ctx.beginPath(); p1Ctx.moveTo(px, padT + gh); p1Ctx.lineTo(px, padT + gh - ph); p1Ctx.stroke();
+          if (grow > 0.2) {
+            p1Ctx.fillStyle = p.isM ? '#fda4af' : '#e2e8f0';
+            p1Ctx.font = 'bold 13px Inter';
+            p1Ctx.fillText(p.mz, px, padT + gh - ph - 8);
+          }
+          if (p.isM && grow >= 0.95) {
+            const pulse = 22 + Math.sin(p1Time * 5) * 4;
+            p1Ctx.strokeStyle = '#ef4444'; p1Ctx.lineWidth = 3;
+            p1Ctx.beginPath(); p1Ctx.arc(px, padT + gh - ph - 4, pulse, 0, Math.PI * 2); p1Ctx.stroke();
+            p1Ctx.fillStyle = '#fecaca'; p1Ctx.font = 'bold 13px Inter, Noto Sans TC';
+            p1Ctx.fillText(isZh ? '分子離子峰 M⁺ (Mr = 58)' : 'Molecular Ion M⁺ (Mr = 58)', px - 22, padT + gh - ph - 34);
+          }
+        });
+
+        // Bottom Merge Bar
+        p1Ctx.fillStyle = 'rgba(2, 132, 199, 0.22)';
+        p1Ctx.strokeStyle = '#0ea5e9'; p1Ctx.lineWidth = 2;
+        p1Ctx.beginPath(); p1Ctx.roundRect(w / 2 - 220, h - 64, 440, 46, 12); p1Ctx.fill(); p1Ctx.stroke();
+        p1Ctx.fillStyle = '#e0f2fe'; p1Ctx.font = 'bold 14.5px Inter, Noto Sans TC';
+        p1Ctx.fillText(isZh ? '實驗式 (C₃H₆O) + 相對分子質量 (58) → 分子式：C₃H₆O' : 'Empirical (C₃H₆O) + Mr (58) → Molecular Formula: C₃H₆O', w / 2, h - 36);
+
+      } else if (p1Step === 3) {
+        // STEP 3: Split View — Left: Reacting Test Tube; Right: IR Waves Vibrating C=O & O–H + Tracing IR Spectrum
+        p1Ctx.fillStyle = '#38bdf8';
+        p1Ctx.font = 'bold 14.5px Inter, Noto Sans TC';
+        p1Ctx.textAlign = 'center';
+        p1Ctx.fillText(isZh ? '化學試驗（左）與 紅外光譜法（右）→ 辨識官能基' : 'Chemical Tests (Left) & IR Spectroscopy (Right) → Functional Groups', w / 2, 26);
+
+        // Left: Reacting Test Tube with Rising Bubbles / Orange Precipitate
+        const tx = w * 0.16, ty = h * 0.22;
+        p1Ctx.strokeStyle = '#cbd5e1'; p1Ctx.lineWidth = 3;
+        p1Ctx.beginPath();
+        p1Ctx.moveTo(tx - 24, ty); p1Ctx.lineTo(tx - 24, ty + 150);
+        p1Ctx.arc(tx, ty + 150, 24, Math.PI, 0, true);
+        p1Ctx.lineTo(tx + 24, ty);
+        p1Ctx.stroke();
+        p1Ctx.fillStyle = 'rgba(245, 158, 11, 0.55)';
+        p1Ctx.beginPath();
+        p1Ctx.moveTo(tx - 22, ty + 75); p1Ctx.lineTo(tx - 22, ty + 150);
+        p1Ctx.arc(tx, ty + 150, 22, Math.PI, 0, true);
+        p1Ctx.lineTo(tx + 22, ty + 75);
+        p1Ctx.closePath(); p1Ctx.fill();
+
+        // Rising bubbles
+        for (let i = 0; i < 6; i++) {
+          const by = ty + 155 - ((p1Time * 55 + i * 22) % 85);
+          const bxOff = Math.sin(p1Time * 4 + i) * 10;
+          p1Ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+          p1Ctx.beginPath(); p1Ctx.arc(tx + bxOff, by, 3.5, 0, Math.PI * 2); p1Ctx.fill();
+        }
+        p1Ctx.fillStyle = '#fde68a'; p1Ctx.font = 'bold 12px Inter, Noto Sans TC';
+        p1Ctx.fillText(isZh ? '2,4-DNPH 橙色沉澱' : '2,4-DNPH Orange ppt', tx, ty + 198);
+
+        // Divider
+        p1Ctx.strokeStyle = '#334155'; p1Ctx.lineWidth = 1.5;
+        p1Ctx.beginPath(); p1Ctx.moveTo(w * 0.32, 46); p1Ctx.lineTo(w * 0.32, h - 20); p1Ctx.stroke();
+
+        // Right Top: IR Wave hitting vibrating C=O bond
+        const irStartX = w * 0.36, cy = h * 0.28;
+        p1Ctx.strokeStyle = '#f43f5e'; p1Ctx.lineWidth = 2.5;
+        p1Ctx.beginPath();
+        for (let x = irStartX; x < w * 0.62; x += 4) {
+          const y = cy + Math.sin(x * 0.16 - p1Time * 9) * 12;
+          if (x === irStartX) p1Ctx.moveTo(x, y); else p1Ctx.lineTo(x, y);
+        }
+        p1Ctx.stroke();
+        p1Ctx.fillStyle = '#fda4af'; p1Ctx.font = 'bold 11px Inter';
+        p1Ctx.fillText('IR', w * 0.48, cy - 20);
+
+        const stretch = Math.sin(p1Time * 11) * 9;
+        const mx = w * 0.78;
+        p1Ctx.strokeStyle = '#fbbf24'; p1Ctx.lineWidth = 4;
+        p1Ctx.beginPath();
+        p1Ctx.moveTo(mx - 24 - stretch, cy - 4); p1Ctx.lineTo(mx + 24 + stretch, cy - 4);
+        p1Ctx.moveTo(mx - 24 - stretch, cy + 4); p1Ctx.lineTo(mx + 24 + stretch, cy + 4);
+        p1Ctx.stroke();
+        p1Ctx.fillStyle = '#475569'; p1Ctx.beginPath(); p1Ctx.arc(mx - 28 - stretch, cy, 18, 0, Math.PI * 2); p1Ctx.fill();
+        p1Ctx.fillStyle = '#fff'; p1Ctx.font = 'bold 14px Inter'; p1Ctx.fillText('C', mx - 28 - stretch, cy + 5);
+        p1Ctx.fillStyle = '#ef4444'; p1Ctx.beginPath(); p1Ctx.arc(mx + 28 + stretch, cy, 18, 0, Math.PI * 2); p1Ctx.fill();
+        p1Ctx.fillStyle = '#fff'; p1Ctx.fillText('O', mx + 28 + stretch, cy + 5);
+
+        // Right Bottom: Tracing IR Transmittance Spectrum
+        const sL = w * 0.37, sR = w - 24, sT = h * 0.48, sB = h - 32;
+        const sgw = sR - sL;
+        p1Ctx.strokeStyle = '#94a3b8'; p1Ctx.lineWidth = 2;
+        p1Ctx.beginPath(); p1Ctx.moveTo(sL, sT); p1Ctx.lineTo(sL, sB); p1Ctx.lineTo(sR, sB); p1Ctx.stroke();
+
+        const traceEnd = Math.min(100, Math.floor((p1Time * 55) % 130));
+        p1Ctx.strokeStyle = '#38bdf8'; p1Ctx.lineWidth = 2.5;
+        p1Ctx.beginPath();
+        for (let i = 0; i <= Math.min(100, Math.max(20, traceEnd)); i++) {
+          const x = sL + (i / 100) * sgw;
+          const wn = 4000 - (i / 100) * 3500;
+          let trans = 0.9;
+          if (Math.abs(wn - 2950) < 120) trans -= 0.42 * Math.exp(-Math.pow((wn - 2950) / 55, 2));
+          if (Math.abs(wn - 1715) < 110) trans -= 0.82 * Math.exp(-Math.pow((wn - 1715) / 36, 2));
+          const y = sB - trans * (sB - sT);
+          if (i === 0) p1Ctx.moveTo(x, y); else p1Ctx.lineTo(x, y);
+        }
+        p1Ctx.stroke();
+
+        const coX = sL + ((4000 - 1715) / 3500) * sgw;
+        p1Ctx.strokeStyle = '#ef4444'; p1Ctx.lineWidth = 2.5;
+        p1Ctx.beginPath(); p1Ctx.arc(coX, sB - 20, 18 + Math.sin(p1Time * 5) * 3, 0, Math.PI * 2); p1Ctx.stroke();
+        p1Ctx.fillStyle = '#fecaca'; p1Ctx.font = 'bold 12px Inter, Noto Sans TC';
+        p1Ctx.fillText(isZh ? '~1715 cm⁻¹ (C=O 鍵)' : '~1715 cm⁻¹ (C=O)', coX, sT + 18);
+
+      } else {
+        // STEP 4: Electron Impact Cleavage + Puzzle Snapping -> Confirmed Structural Formula
+        p1Ctx.fillStyle = '#34d399';
+        p1Ctx.font = 'bold 15px Inter, Noto Sans TC';
+        p1Ctx.textAlign = 'center';
+        p1Ctx.fillText(isZh ? '質譜碎裂模式：電子撞擊碎裂 → 拼合確認最終結構式！' : 'MS Fragmentation: Electron Impact → Snap into Structural Formula!', w / 2, 28);
+
+        const snap = Math.min(1, p1Time / 2.2);
+        const ease = 1 - Math.pow(1 - snap, 3);
+        const gap = (1 - ease) * 85;
+        const cy = h * 0.44;
+
+        // Animated electron beam before snap finishes
+        if (snap < 0.45) {
+          const ex = w * 0.5;
+          const ey = 45 + (snap / 0.45) * (cy - 55);
+          p1Ctx.fillStyle = '#facc15';
+          p1Ctx.beginPath(); p1Ctx.arc(ex, ey, 5, 0, Math.PI * 2); p1Ctx.fill();
+          p1Ctx.font = 'bold 12px Inter'; p1Ctx.fillText('e⁻', ex + 15, ey + 4);
+        }
+
+        // Left piece: CH3-C(=O)+ (m/z 43)
+        p1Ctx.fillStyle = 'rgba(14, 165, 233, 0.25)';
+        p1Ctx.strokeStyle = '#38bdf8'; p1Ctx.lineWidth = 3;
+        p1Ctx.beginPath(); p1Ctx.roundRect(w / 2 - 175 - gap, cy - 42, 170, 84, 14); p1Ctx.fill(); p1Ctx.stroke();
+        p1Ctx.fillStyle = '#e0f2fe'; p1Ctx.font = 'bold 20px Inter';
+        p1Ctx.fillText('CH₃–C(=O)⁺', w / 2 - 90 - gap, cy - 4);
+        p1Ctx.fillStyle = '#7dd3fc'; p1Ctx.font = 'bold 13px Inter';
+        p1Ctx.fillText('m/z = 43', w / 2 - 90 - gap, cy + 24);
+
+        // Right piece: -CH3 (mass 15)
+        p1Ctx.fillStyle = 'rgba(245, 158, 11, 0.25)';
+        p1Ctx.strokeStyle = '#fbbf24'; p1Ctx.lineWidth = 3;
+        p1Ctx.beginPath(); p1Ctx.roundRect(w / 2 + 5 + gap, cy - 42, 145, 84, 14); p1Ctx.fill(); p1Ctx.stroke();
+        p1Ctx.fillStyle = '#fef3c7'; p1Ctx.font = 'bold 20px Inter';
+        p1Ctx.fillText('–CH₃', w / 2 + 77 + gap, cy - 4);
+        p1Ctx.fillStyle = '#fcd34d'; p1Ctx.font = 'bold 13px Inter';
+        p1Ctx.fillText('m/z = 15', w / 2 + 77 + gap, cy + 24);
+
+        // Final Confirmed Structure Banner
+        if (snap > 0.85) {
+          p1Ctx.fillStyle = 'rgba(16, 185, 129, 0.2)';
+          p1Ctx.strokeStyle = '#10b981'; p1Ctx.lineWidth = 2.5;
+          p1Ctx.beginPath(); p1Ctx.roundRect(w / 2 - 220, h - 98, 440, 74, 14); p1Ctx.fill(); p1Ctx.stroke();
+          p1Ctx.fillStyle = '#6ee7b7'; p1Ctx.font = 'bold 16px Inter, Noto Sans TC';
+          p1Ctx.fillText(isZh ? '✅ 確定結構式：丙酮 (CH₃–CO–CH₃)' : '✅ Confirmed Structure: Propanone (CH₃–CO–CH₃)', w / 2, h - 66);
+          p1Ctx.fillStyle = '#cbd5e1'; p1Ctx.font = 'bold 12px Inter';
+          p1Ctx.fillText('C₃H₆O (Mr = 58)  |  IR 1715 cm⁻¹ (C=O)  |  MS m/z = 43 & 15', w / 2, h - 40);
+        }
+      }
+    }
+
+    /* =====================================================================
+     * 4. PAGE 2: WORKED EXAMPLE 64.10 MASS SPEC FRAGMENTATION ANIMATION
+     * ===================================================================== */
+    let p2Mode = 'X'; // 'X', 'Y', 'BOTH'
+    let p2Step = 1;   // 1..5
+    let p2Playing = false;
+    let p2Speed = 1;
+    let p2Time = 0;
+
+    const P2_CAPTIONS = {
+      zh: {
+        1: { t: '步驟 1：氣化與高能電子撞擊電離', d: '氣態樣本分子進入電離室，受高速電子 (e⁻) 撞擊，撞出一個電子生成分子離子 M⁺ (m/z = 60)。' },
+        2: { t: '步驟 2：標示 C–O 鍵斷裂位置', d: '高能撞擊令分子離子不穩定，於 C–O 單鍵位置發生斷裂：X 在 H–C(=O) | O–CH₃ 斷開；Y 在 CH₃–C(=O) | O–H 斷開。' },
+        3: { t: '步驟 3：碎裂成「正離子」與「中性自由基」', d: '分子分裂為兩嚿：X 產生 HCO⁺ (m/z = 29) + ·OCH₃；Y 產生 CH₃CO⁺ (m/z = 43) + ·OH。' },
+        4: { t: '步驟 4：90° 磁場偏轉分流 — 離子轉彎入檢測器 vs 自由基直線消失', d: '帶正電荷的碎裂離子進入磁場後偏轉 90° 向下進入檢測器；中性自由基不帶電，不受磁場影響，直線飛行不轉彎並被真空泵抽走消失（無訊號）！' },
+        5: { t: '步驟 5：質譜對比結論（分辨 X 與 Y）', d: 'X 的質譜在 m/z = 29 有顯著峰（對應 HCO⁺），Y 沒有；Y 的質譜在 m/z = 43 有顯著峰（對應 CH₃CO⁺），X 沒有！' }
+      },
+      en: {
+        1: { t: 'Step 1: Vaporisation & Electron Impact Ionisation', d: 'Gaseous molecules enter the ionisation chamber and are bombarded by high-speed electrons (e⁻), forming molecular ion M⁺ (m/z = 60).' },
+        2: { t: 'Step 2: C–O Bond Cleavage Site', d: 'The molecular ion cleaves at the C–O bond: X breaks at H–C(=O) | O–CH₃; Y breaks at CH₃–C(=O) | O–H.' },
+        3: { t: 'Step 3: Fragmentation into Positive Ion & Neutral Radical', d: 'The molecule splits into two pieces: X forms HCO⁺ (m/z = 29) + ·OCH₃; Y forms CH₃CO⁺ (m/z = 43) + ·OH.' },
+        4: { t: 'Step 4: 90° Magnetic Deflection — Ion Bends 90° vs Radical Travels Straight', d: 'The positively charged ion curves smoothly 90° downward in the magnetic field into the Detector; the uncharged neutral radical travels straight (no 90° bend) and is pumped away with no signal!' },
+        5: { t: 'Step 5: Mass Spectra Comparison (Distinguishing X & Y)', d: 'X shows a prominent peak at m/z = 29 (HCO⁺) absent in Y; Y shows a prominent peak at m/z = 43 (CH₃CO⁺) absent in X!' }
+      }
+    };
+
+    function setP2Step(step) {
+      p2Step = Math.max(1, Math.min(5, step));
+      p2Time = 0;
+      updateP2UI();
+    }
+
+    function updateP2UI() {
+      const cap = P2_CAPTIONS[currentLang][p2Step];
+      document.getElementById('p2-caption-title').textContent = cap.t;
+      document.getElementById('p2-caption-desc').textContent = cap.d;
+      document.querySelectorAll('.p2-step-pill').forEach(btn => {
+        const s = parseInt(btn.getAttribute('data-step'), 10);
+        btn.className = s === p2Step
+          ? 'p2-step-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-sky-600 text-white shadow'
+          : 'p2-step-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700';
+      });
+    }
+
+    document.querySelectorAll('.p2-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        p2Mode = btn.getAttribute('data-mode');
+        p2Time = 0;
+        document.querySelectorAll('.p2-mode-btn').forEach(b => {
+          const isAct = b.getAttribute('data-mode') === p2Mode;
+          b.className = isAct
+            ? 'p2-mode-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer bg-sky-600 text-white shadow'
+            : 'p2-mode-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer text-slate-700 hover:bg-white';
+        });
+      });
+    });
+
+    document.getElementById('p2-play').addEventListener('click', () => { p2Playing = !p2Playing; updatePlayButtons(); });
+    document.getElementById('p2-next').addEventListener('click', () => { p2Playing = false; updatePlayButtons(); setP2Step(p2Step < 5 ? p2Step + 1 : 1); });
+    document.getElementById('p2-reset').addEventListener('click', () => { p2Playing = false; updatePlayButtons(); setP2Step(1); });
+    document.getElementById('p2-speed').addEventListener('change', (e) => { p2Speed = parseFloat(e.target.value); });
+
+    const p2Canvas = document.getElementById('p2-canvas');
+    const p2Ctx = p2Canvas.getContext('2d');
+
+    function drawSingleMassSpecView(ctx, x0, y0, vw, vh, compound) {
+      ctx.save();
+      ctx.translate(x0, y0);
+      const isX = compound === 'X';
+      const isZh = currentLang === 'zh';
+      const ionColor = isX ? '#22d3ee' : '#34d399';
+      const ionLabel = isX ? 'HCO⁺' : 'CH₃CO⁺';
+      const ionMz = isX ? 'm/z = 29' : 'm/z = 43';
+      const radLabel = isX ? '·OCH₃' : '·OH';
+      const title = isX
+        ? (isZh ? '化合物 X：甲酸甲酯 (HCOOCH₃)' : 'Compound X: Methyl methanoate (HCOOCH₃)')
+        : (isZh ? '化合物 Y：乙酸 (CH₃COOH)' : 'Compound Y: Ethanoic acid (CH₃COOH)');
+
+      // Panel Header
+      ctx.fillStyle = isX ? '#38bdf8' : '#34d399';
+      ctx.font = 'bold 15px Inter, Noto Sans TC';
+      ctx.textAlign = 'left';
+      ctx.fillText(title, 16, 26);
+
+      if (p2Step === 5) {
+        // Step 5: Clean Mass Spectrum Result View
+        const padL = 55, padR = 35, padT = 55, padB = 55;
+        const gw = vw - padL - padR, gh = vh - padT - padB;
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + gh); ctx.lineTo(padL + gw, padT + gh); ctx.stroke();
+
+        ctx.fillStyle = '#cbd5e1'; ctx.font = '12px Inter'; ctx.textAlign = 'center';
+        ctx.fillText('m/z', padL + gw / 2, padT + gh + 32);
+
+        const peaks = isX
+          ? [{ mz: 29, h: 0.95, key: true }, { mz: 31, h: 0.72 }, { mz: 60, h: 0.35 }]
+          : [{ mz: 43, h: 1.0, key: true }, { mz: 45, h: 0.82 }, { mz: 60, h: 0.45 }];
+
+        peaks.forEach(p => {
+          const px = padL + (p.mz / 70) * gw;
+          const ph = p.h * (gh - 25);
+          ctx.strokeStyle = p.key ? ionColor : '#64748b';
+          ctx.lineWidth = p.key ? 5 : 3;
+          ctx.beginPath(); ctx.moveTo(px, padT + gh); ctx.lineTo(px, padT + gh - ph); ctx.stroke();
+          ctx.fillStyle = p.key ? ionColor : '#cbd5e1';
+          ctx.font = 'bold 13px Inter';
+          ctx.fillText(p.mz, px, padT + gh - ph - 8);
+          if (p.key) {
+            ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.arc(px, padT + gh - ph - 4, 22 + Math.sin(p2Time * 5) * 3, 0, Math.PI * 2); ctx.stroke();
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 14px Inter, Noto Sans TC';
+            ctx.fillText(`${ionLabel} (${ionMz})`, px + 40, padT + 25);
+          }
+        });
+        ctx.restore();
+        return;
+      }
+
+      // ===== AUTHENTIC L-SHAPED / 90-DEGREE MAGNETIC SECTOR MASS SPECTROMETER =====
+      const tubeY = Math.max(108, vh * 0.27);
+      const tubeHalfH = 26;
+      const ionX = vw * 0.17;
+      const accX = vw * 0.39;
+      const bendCenterX = vw * 0.60;
+      const bendR = Math.min(vw * 0.16, vh * 0.28, 105);
+      const bendCenterY = tubeY + bendR;
+      const detX = bendCenterX + bendR;
+      const detY = bendCenterY + 26;
+      const pumpX = Math.min(vw - 30, bendCenterX + bendR + 48);
+
+      // Draw L-Shaped Vacuum Tube Interior
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(16, tubeY - tubeHalfH);
+      ctx.lineTo(bendCenterX, tubeY - tubeHalfH);
+      ctx.arc(bendCenterX, bendCenterY, bendR + tubeHalfH, -Math.PI / 2, 0, false);
+      ctx.lineTo(detX + tubeHalfH, detY);
+      ctx.lineTo(detX - tubeHalfH, detY);
+      ctx.lineTo(detX - tubeHalfH, bendCenterY);
+      ctx.arc(bendCenterX, bendCenterY, bendR - tubeHalfH, 0, -Math.PI / 2, true);
+      ctx.lineTo(16, tubeY + tubeHalfH);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Curved 90° Magnetic Sector Poles (Magnet)
+      ctx.save();
+      ctx.strokeStyle = 'rgba(99, 102, 241, 0.65)';
+      ctx.lineWidth = 14;
+      ctx.beginPath();
+      ctx.arc(bendCenterX, bendCenterY, bendR + tubeHalfH + 9, -Math.PI / 2 + 0.05, -0.05, false);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(bendCenterX, bendCenterY, bendR - tubeHalfH - 9, -Math.PI / 2 + 0.05, -0.05, false);
+      ctx.stroke();
+      ctx.restore();
+
+      // Straight Vacuum Pump Exhaust Port (Right of top curve for uncharged radicals)
+      ctx.fillStyle = '#1e293b';
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(pumpX - 28, tubeY - 20, 56, 40, 8);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = 'bold 10px Inter, Noto Sans TC';
+      ctx.textAlign = 'center';
+      ctx.fillText(isZh ? '真空泵' : 'Vacuum', pumpX, tubeY - 2);
+      ctx.fillText(isZh ? '(抽走)' : 'Pump', pumpX, tubeY + 12);
+
+      // Accelerating Grids (-)
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3;
+      [accX - 10, accX + 10].forEach(gx => {
+        ctx.beginPath(); ctx.moveTo(gx, tubeY - tubeHalfH + 2); ctx.lineTo(gx, tubeY - 9); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(gx, tubeY + 9); ctx.lineTo(gx, tubeY + tubeHalfH - 2); ctx.stroke();
+      });
+
+      // Zone Labels
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = 'bold 11px Inter, Noto Sans TC';
+      ctx.textAlign = 'center';
+      ctx.fillText(isZh ? '電離室' : 'Ionisation', ionX, tubeY - tubeHalfH - 12);
+      ctx.fillText(isZh ? '加速電場 (-)' : 'Accelerator (-)', accX, tubeY - tubeHalfH - 12);
+      ctx.fillStyle = '#a5b4fc';
+      ctx.fillText(isZh ? '90° 偏轉磁場' : '90° Magnetic Sector', bendCenterX + bendR * 0.65, tubeY - tubeHalfH - 24);
+
+      // Detector Plate at Bottom Right
+      const hitDetector = (p2Step === 4 && p2Time > 2.2);
+      ctx.fillStyle = hitDetector ? '#22c55e' : '#334155';
+      ctx.strokeStyle = hitDetector ? '#86efac' : '#94a3b8';
+      ctx.lineWidth = 3;
+      ctx.fillRect(detX - tubeHalfH + 4, detY - 6, (tubeHalfH - 4) * 2, 12);
+      ctx.strokeRect(detX - tubeHalfH + 4, detY - 6, (tubeHalfH - 4) * 2, 12);
+      ctx.fillStyle = hitDetector ? '#86efac' : '#cbd5e1';
+      ctx.font = 'bold 11px Inter, Noto Sans TC';
+      ctx.fillText(isZh ? '檢測器 (Detector)' : 'Detector', detX, detY + 22);
+
+      // ---- Animate Molecules by Step ----
+      if (p2Step === 1) {
+        const eProg = Math.min(1, p2Time / 1.2);
+        const eY = (tubeY + tubeHalfH + 20) - eProg * (tubeHalfH + 20);
+        ctx.fillStyle = '#facc15';
+        ctx.beginPath(); ctx.arc(ionX, eY, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.font = 'bold 11px Inter'; ctx.fillText('e⁻', ionX + 14, eY + 4);
+
+        ctx.fillStyle = eProg >= 1 ? 'rgba(56, 189, 248, 0.25)' : 'rgba(148, 163, 184, 0.2)';
+        ctx.strokeStyle = eProg >= 1 ? '#38bdf8' : '#cbd5e1';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.roundRect(ionX - 64, tubeY - 19, 128, 38, 10); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13.5px Inter';
+        ctx.fillText(isX ? 'H–C(=O)–O–CH₃' : 'CH₃–C(=O)–O–H', ionX, tubeY + 5);
+        if (eProg >= 1) {
+          ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 12px Inter';
+          ctx.fillText('M⁺ (m/z = 60)', ionX, tubeY + tubeHalfH + 18);
+        }
+      } else if (p2Step === 2) {
+        const flash = Math.sin(p2Time * 12) * 0.5 + 0.5;
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.95)';
+        ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.roundRect(ionX - 74, tubeY - 22, 148, 44, 12); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = ionColor; ctx.font = 'bold 14px Inter';
+        ctx.fillText(isX ? 'H–C(=O)' : 'CH₃–C(=O)', ionX - 36, tubeY + 5);
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillText(isX ? 'O–CH₃' : 'O–H', ionX + 42, tubeY + 5);
+
+        ctx.strokeStyle = `rgba(244, 63, 94, ${0.4 + flash * 0.6})`;
+        ctx.lineWidth = 3; ctx.setLineDash([4, 3]);
+        ctx.beginPath(); ctx.moveTo(ionX + 8, tubeY - 20); ctx.lineTo(ionX + 8, tubeY + 20); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#fda4af'; ctx.font = 'bold 15px Inter';
+        ctx.fillText('✂', ionX + 8, tubeY + tubeHalfH + 18);
+      } else if (p2Step === 3) {
+        const sep = Math.min(1, p2Time / 1.1) * 24;
+        // Positive Ion
+        ctx.fillStyle = 'rgba(34, 211, 238, 0.22)';
+        ctx.strokeStyle = ionColor; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.roundRect(ionX - 46, tubeY - 16 - sep * 0.5, 92, 32, 10); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13px Inter';
+        ctx.fillText(`${ionLabel} (${isX ? '29' : '43'})`, ionX, tubeY + 5 - sep * 0.5);
+
+        // Neutral Radical
+        ctx.fillStyle = 'rgba(100, 116, 139, 0.35)';
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(ionX + 22, tubeY - 14 + sep * 0.9, 98, 28, 10); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fde68a'; ctx.font = 'bold 12px Inter, Noto Sans TC';
+        ctx.fillText(`${radLabel} (${isZh ? '不帶電' : '0'})`, ionX + 71, tubeY + 4 + sep * 0.9);
+      } else if (p2Step === 4) {
+        // === CONTRASTING TRAJECTORIES: 90° BEND (ION) vs STRAIGHT LINE (RADICAL) ===
+        // 1. Dashed Guide Path for Positive Ion (Horizontal -> 90° Arc -> Down to Detector)
+        ctx.strokeStyle = ionColor; ctx.lineWidth = 2.5; ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        ctx.moveTo(ionX, tubeY);
+        ctx.lineTo(bendCenterX, tubeY);
+        ctx.arc(bendCenterX, bendCenterY, bendR, -Math.PI / 2, 0, false);
+        ctx.lineTo(detX, detY - 6);
+        ctx.stroke();
+
+        // 2. Dashed Guide Path for Neutral Radical (Straight Horizontal Line — NO 90° BEND!)
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2; ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(ionX, tubeY);
+        ctx.lineTo(pumpX - 18, tubeY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Animate Positive Ion along the 90° curve
+        const prog = Math.min(1, p2Time / 2.4);
+        let px, py;
+        if (prog < 0.42) {
+          const t = prog / 0.42;
+          px = ionX + t * (bendCenterX - ionX);
+          py = tubeY;
+        } else if (prog < 0.85) {
+          const t = (prog - 0.42) / 0.43;
+          const angle = -Math.PI / 2 + t * (Math.PI / 2);
+          px = bendCenterX + Math.cos(angle) * bendR;
+          py = bendCenterY + Math.sin(angle) * bendR;
+        } else {
+          const t = (prog - 0.85) / 0.15;
+          px = detX;
+          py = bendCenterY + t * (detY - 12 - bendCenterY);
+        }
+
+        // Draw Positive Ion Particle
+        ctx.fillStyle = ionColor;
+        ctx.beginPath(); ctx.arc(px, py, 14, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 10.5px Inter';
+        ctx.fillText(isX ? '29' : '43', px, py + 4);
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 12px Inter';
+        ctx.fillText(ionLabel, px, py - 19);
+
+        // Animate Neutral Radical traveling STRAIGHT horizontally into Vacuum Pump & fading out
+        const rProg = Math.min(1, p2Time / 1.9);
+        const rx = ionX + rProg * (pumpX - 16 - ionX);
+        const ry = tubeY;
+        const alpha = rProg > 0.72 ? Math.max(0.08, 1 - (rProg - 0.72) / 0.28) : 1;
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = '#64748b';
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(rx, ry, 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fef3c7'; ctx.font = 'bold 10px Inter';
+        ctx.fillText(radLabel, rx, ry + 3.5);
+        ctx.restore();
+
+        // Clear Contrasting Trajectory Labels on Canvas
+        ctx.textAlign = 'left';
+        ctx.fillStyle = ionColor; ctx.font = 'bold 11.5px Inter, Noto Sans TC';
+        ctx.fillText(isZh ? `✔ ${ionLabel} 帶正電：受磁場偏轉 90° → 進入檢測器` : `✔ ${ionLabel} (+): Deflected 90° → Detector`, 20, bendCenterY + 12);
+        ctx.fillStyle = '#fbbf24';
+        ctx.fillText(isZh ? `✖ ${radLabel} 不帶電：直線飛行不轉彎 → 抽走消失` : `✖ ${radLabel} (0): Straight line (no bend) → Pumped away`, 20, bendCenterY + 32);
+      }
+
+      // Bottom-Left Mini Live Mass Spectrum Bar
+      const msTop = Math.max(detY + 32, vh - 110);
+      const msH = vh - msTop - 16;
+      if (msH > 50) {
+        const msW = Math.min(vw - 60, vw * 0.72);
+        ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(36, msTop); ctx.lineTo(36, msTop + msH); ctx.lineTo(36 + msW, msTop + msH); ctx.stroke();
+        ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 11px Inter, Noto Sans TC'; ctx.textAlign = 'left';
+        ctx.fillText(isZh ? '實時質譜訊號：' : 'Live MS Signal:', 42, msTop + 12);
+
+        if (hitDetector) {
+          const px = 36 + ((isX ? 29 : 43) / 65) * msW;
+          ctx.strokeStyle = ionColor; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.moveTo(px, msTop + msH); ctx.lineTo(px, msTop + 16); ctx.stroke();
+          ctx.fillStyle = ionColor; ctx.font = 'bold 12px Inter'; ctx.textAlign = 'center';
+          ctx.fillText(`${ionMz} (${ionLabel})`, px, msTop + 12);
+        }
+      }
+
+      ctx.restore();
+    }
+
+    function drawP2Canvas(dt) {
+      const w = p2Canvas._cssW || p2Canvas.width;
+      const h = p2Canvas._cssH || p2Canvas.height;
+      if (w === 0 || h === 0) return;
+      p2Time += dt * p2Speed;
+      if (p2Playing && p2Time > 4.2) {
+        p2Time = 0;
+        p2Step = p2Step < 5 ? p2Step + 1 : 1;
+        updateP2UI();
+      }
+      p2Ctx.clearRect(0, 0, w, h);
+
+      if (p2Mode === 'X') {
+        drawSingleMassSpecView(p2Ctx, 0, 0, w, h, 'X');
+      } else if (p2Mode === 'Y') {
+        drawSingleMassSpecView(p2Ctx, 0, 0, w, h, 'Y');
+      } else {
+        drawSingleMassSpecView(p2Ctx, 0, 0, w / 2 - 4, h, 'X');
+        p2Ctx.strokeStyle = '#334155'; p2Ctx.lineWidth = 2;
+        p2Ctx.beginPath(); p2Ctx.moveTo(w / 2, 10); p2Ctx.lineTo(w / 2, h - 10); p2Ctx.stroke();
+        drawSingleMassSpecView(p2Ctx, w / 2 + 4, 0, w / 2 - 4, h, 'Y');
+      }
+    }
+
+    /* =====================================================================
+     * 5. PAGE 3 & PAGE 4: ACCURATE INTERACTIVE IR & MASS SPECTRA
+     * ===================================================================== */
+    let jIrHighlight = null; // 'co' | 'oh' | null
+    let jMsHighlight = null; // 100 | 71 | 57 | null
+    let kIrHighlight = false;
+    let kMsHighlight = null; // 134 | 105 | null
+
+    function toggleJIrHighlight(type) {
+      jIrHighlight = (jIrHighlight === type) ? null : type;
+      const el = document.getElementById('j-ir-prompt');
+      if (jIrHighlight === 'co') {
+        el.innerHTML = currentLang === 'zh'
+          ? '⭕ <strong>引導問題：</strong>留意紅圈處（約 <strong>1720 cm<sup>−1</sup></strong>）有一個非常尖銳的強吸收峰！查閱「紅外對照表 (表64.2)」，這對應哪一種共價鍵？'
+          : '⭕ <strong>Guiding Question:</strong> Notice the very sharp, strong absorption peak at ~<strong>1720 cm<sup>−1</sup></strong>! Check Table 64.2 — which covalent bond does this correspond to?';
+      } else if (jIrHighlight === 'oh') {
+        el.innerHTML = currentLang === 'zh'
+          ? '🔍 <strong>引導問題：</strong>在 <strong>3230–3670 cm<sup>−1</sup></strong> 區域沒有寬吸收峰，這告訴我們化合物 J <strong>不含</strong>甚麼官能基？（排除醇類！）'
+          : '🔍 <strong>Guiding Question:</strong> There is NO broad absorption peak in <strong>3230–3670 cm<sup>−1</sup></strong>. Which functional group can we rule out? (Not an alcohol!)';
+      } else {
+        el.innerHTML = I18N[currentLang].jIrPromptDefault;
+      }
+      drawJIrSpectrum();
+    }
+
+    function toggleJMsHighlight(mz) {
+      jMsHighlight = (jMsHighlight === mz) ? null : mz;
+      const el = document.getElementById('j-ms-prompt');
+      if (jMsHighlight === 100) {
+        el.innerHTML = currentLang === 'zh'
+          ? '⭕ <strong>引導問題：</strong>m/z = <strong>100</strong> 是最右方的峰（分子離子峰），它直接告訴我們化合物 J 的甚麼數值？'
+          : '⭕ <strong>Guiding Question:</strong> m/z = <strong>100</strong> is the rightmost peak (molecular ion peak). What value does it give us directly?';
+      } else if (jMsHighlight === 71) {
+        el.innerHTML = currentLang === 'zh'
+          ? '⭕ <strong>引導問題：</strong>100 − 71 = <strong>29</strong>！即係分子離子甩走咗一嚿質量 29 嘅基團（·CH<sub>2</sub>CH<sub>3</sub>），餘下邊一嚿正離子？'
+          : '⭕ <strong>Guiding Question:</strong> 100 − 71 = <strong>29</strong>! The molecular ion lost a group of mass 29 (·CH<sub>2</sub>CH<sub>3</sub>). What fragment ion remains?';
+      } else if (jMsHighlight === 57) {
+        el.innerHTML = currentLang === 'zh'
+          ? '⭕ <strong>引導問題：</strong>100 − 57 = <strong>43</strong>！即係分子離子甩走咗一嚿質量 43 嘅基團（·CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>），餘下邊一嚿正離子？'
+          : '⭕ <strong>Guiding Question:</strong> 100 − 57 = <strong>43</strong>! The molecular ion lost a group of mass 43 (·CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>). What fragment ion remains?';
+      } else {
+        el.innerHTML = I18N[currentLang].jMsPromptDefault;
+      }
+      drawJMsSpectrum();
+    }
+
+    function toggleKIrHighlight() {
+      kIrHighlight = !kIrHighlight;
+      const el = document.getElementById('k-ir-prompt');
+      el.innerHTML = kIrHighlight
+        ? (currentLang === 'zh'
+          ? '⭕ <strong>引導問題：</strong>在約 <strong>1720 cm<sup>−1</sup></strong> 出現強吸收峰，對應哪一種共價鍵？配合試驗 (2) 的銀鏡結果，確定是甚麼官能基？'
+          : '⭕ <strong>Guiding Question:</strong> Strong peak at ~<strong>1720 cm<sup>−1</sup></strong> corresponds to which bond? Combined with the silver mirror test, which functional group is confirmed?')
+        : I18N[currentLang].kIrPromptDefault;
+      drawKIrSpectrum();
+    }
+
+    function toggleKMsHighlight(mz) {
+      kMsHighlight = (kMsHighlight === mz) ? null : mz;
+      const el = document.getElementById('k-ms-prompt');
+      if (kMsHighlight === 134) {
+        el.innerHTML = currentLang === 'zh'
+          ? '⭕ <strong>引導問題：</strong>m/z = <strong>134</strong> 是最右方的分子離子峰，對應的分子離子化學式是甚麼？（記住寫上 <strong>⁺</strong>！）'
+          : '⭕ <strong>Guiding Question:</strong> m/z = <strong>134</strong> is the molecular ion peak. What is the formula of the molecular ion? (Remember the <strong>⁺</strong>!)';
+      } else if (kMsHighlight === 105) {
+        el.innerHTML = currentLang === 'zh'
+          ? '⭕ <strong>引導問題：</strong>134 − 105 = <strong>29</strong>！剛好是一個醛基 <strong>·CHO</strong> 的質量！由 C<sub>9</sub>H<sub>10</sub>O 減去 CHO，餘下哪一嚿含苯環的正離子？'
+          : '⭕ <strong>Guiding Question:</strong> 134 − 105 = <strong>29</strong>! That is the exact mass of <strong>·CHO</strong>! Subtracting CHO from C<sub>9</sub>H<sub>10</sub>O leaves which aromatic fragment ion?';
+      } else {
+        el.innerHTML = I18N[currentLang].kMsPromptDefault;
+      }
+      drawKMsSpectrum();
+    }
+
+    function drawGenericIrSpectrum(canvasId, peaks, circleWn, checkOhRegion) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas || canvas.width === 0) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas._cssW || canvas.width, h = canvas._cssH || canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const padL = 52, padR = 20, padT = 18, padB = 42;
+      const gw = w - padL - padR, gh = h - padT - padB;
+
+      // Grid & Axes
+      ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+      for (let i = 0; i <= 5; i++) {
+        const y = padT + (i / 5) * gh;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + gw, y); ctx.stroke();
+      }
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+      ctx.strokeRect(padL, padT, gw, gh);
+
+      // Y-axis labels
+      ctx.fillStyle = '#334155'; ctx.font = 'bold 11px Inter, Noto Sans TC'; ctx.textAlign = 'right';
+      [100, 80, 60, 40, 20, 0].forEach((val, i) => {
+        ctx.fillText(val, padL - 6, padT + (i / 5) * gh + 4);
+      });
+      ctx.save();
+      ctx.translate(15, padT + gh / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.textAlign = 'center';
+      ctx.fillText(currentLang === 'zh' ? '透光度 / %' : 'Transmittance / %', 0, 0);
+      ctx.restore();
+
+      // X-axis labels (4000 down to 500)
+      ctx.textAlign = 'center';
+      [4000, 3500, 3000, 2500, 2000, 1500, 1000, 500].forEach(wn => {
+        const x = padL + ((4000 - wn) / 3500) * gw;
+        ctx.fillText(wn, x, padT + gh + 16);
+      });
+      ctx.fillText(currentLang === 'zh' ? '波數 / cm⁻¹' : 'Wavenumber / cm⁻¹', padL + gw / 2, padT + gh + 34);
+
+      // Optional OH region check highlight
+      if (checkOhRegion) {
+        const x1 = padL + ((4000 - 3670) / 3500) * gw;
+        const x2 = padL + ((4000 - 3230) / 3500) * gw;
+        ctx.fillStyle = 'rgba(14, 165, 233, 0.16)';
+        ctx.fillRect(x1, padT, x2 - x1, gh);
+        ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 2; ctx.setLineDash([4, 3]);
+        ctx.strokeRect(x1, padT, x2 - x1, gh);
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#0369a1'; ctx.font = 'bold 11px Inter, Noto Sans TC';
+        ctx.fillText(currentLang === 'zh' ? '無 O–H 寬峰' : 'No O–H peak', (x1 + x2) / 2, padT + 42);
+      }
+
+      // Spectrum Curve
+      ctx.strokeStyle = '#0369a1'; ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let i = 0; i <= 350; i++) {
+        const wn = 4000 - i * 10;
+        let t = 0.92;
+        peaks.forEach(p => {
+          t -= p.depth * Math.exp(-Math.pow((wn - p.wn) / p.width, 2));
+        });
+        t = Math.max(0.05, Math.min(0.96, t));
+        const x = padL + ((4000 - wn) / 3500) * gw;
+        const y = padT + (1 - t) * gh;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Circle specific peak if active
+      if (circleWn) {
+        const cx = padL + ((4000 - circleWn) / 3500) * gw;
+        ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.ellipse(cx, padT + gh * 0.82, 16, 30, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = '#dc2626'; ctx.font = 'bold 12px Inter';
+        ctx.fillText(`~${circleWn} cm⁻¹`, cx, padT + gh * 0.42);
+      }
+    }
+
+    function drawGenericMassSpectrum(canvasId, maxMz, peaks, highlightMz) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas || canvas.width === 0) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas._cssW || canvas.width, h = canvas._cssH || canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const padL = 52, padR = 20, padT = 22, padB = 42;
+      const gw = w - padL - padR, gh = h - padT - padB;
+
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + gh); ctx.lineTo(padL + gw, padT + gh); ctx.stroke();
+
+      ctx.fillStyle = '#334155'; ctx.font = 'bold 11px Inter, Noto Sans TC'; ctx.textAlign = 'right';
+      [100, 80, 60, 40, 20, 0].forEach((val, i) => {
+        ctx.fillText(val, padL - 6, padT + (i / 5) * gh + 4);
+      });
+      ctx.save();
+      ctx.translate(15, padT + gh / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.textAlign = 'center';
+      ctx.fillText(currentLang === 'zh' ? '相對強度 / %' : 'Relative Intensity / %', 0, 0);
+      ctx.restore();
+
+      ctx.textAlign = 'center';
+      const step = maxMz > 110 ? 20 : 10;
+      for (let m = 0; m <= maxMz; m += step) {
+        const x = padL + (m / maxMz) * gw;
+        ctx.fillText(m, x, padT + gh + 16);
+      }
+      ctx.fillText('m/z', padL + gw / 2, padT + gh + 34);
+
+      peaks.forEach(p => {
+        const x = padL + (p.mz / maxMz) * gw;
+        const ph = (p.inten / 100) * (gh - 8);
+        const isHi = (highlightMz === p.mz);
+        ctx.strokeStyle = isHi ? '#ef4444' : '#0369a1';
+        ctx.lineWidth = isHi ? 4 : (p.label ? 2.5 : 1.5);
+        ctx.beginPath(); ctx.moveTo(x, padT + gh); ctx.lineTo(x, padT + gh - ph); ctx.stroke();
+
+        if (p.label || isHi) {
+          ctx.fillStyle = isHi ? '#dc2626' : '#0f172a';
+          ctx.font = 'bold 11px Inter';
+          ctx.fillText(p.mz, x, padT + gh - ph - 6);
+        }
+        if (isHi) {
+          ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2.8;
+          ctx.beginPath(); ctx.arc(x, padT + gh - ph - 4, 18, 0, Math.PI * 2); ctx.stroke();
+        }
+      });
+    }
+
+    function drawJIrSpectrum() {
+      const jIrPeaks = [
+        { wn: 2960, depth: 0.55, width: 35 },
+        { wn: 2880, depth: 0.42, width: 30 },
+        { wn: 2720, depth: 0.32, width: 22 },
+        { wn: 1720, depth: 0.87, width: 38 },
+        { wn: 1410, depth: 0.35, width: 25 },
+        { wn: 1120, depth: 0.32, width: 28 },
+        { wn: 850, depth: 0.40, width: 20 }
+      ];
+      drawGenericIrSpectrum('canvas-j-ir', jIrPeaks, jIrHighlight === 'co' ? 1720 : null, jIrHighlight === 'oh');
+    }
+
+    function drawJMsSpectrum() {
+      const jMsPeaks = [
+        { mz: 27, inten: 26 },
+        { mz: 29, inten: 52, label: true },
+        { mz: 41, inten: 20 },
+        { mz: 43, inten: 100, label: true },
+        { mz: 57, inten: 85, label: true },
+        { mz: 71, inten: 53, label: true },
+        { mz: 100, inten: 28, label: true }
+      ];
+      drawGenericMassSpectrum('canvas-j-ms', 110, jMsPeaks, jMsHighlight);
+    }
+
+    function drawKIrSpectrum() {
+      const kIrPeaks = [
+        { wn: 3030, depth: 0.55, width: 32 },
+        { wn: 2940, depth: 0.68, width: 35 },
+        { wn: 2820, depth: 0.52, width: 28 },
+        { wn: 2720, depth: 0.48, width: 25 },
+        { wn: 1720, depth: 0.86, width: 36 },
+        { wn: 1495, depth: 0.72, width: 22 },
+        { wn: 1450, depth: 0.72, width: 22 },
+        { wn: 1030, depth: 0.68, width: 24 },
+        { wn: 750, depth: 0.76, width: 24 },
+        { wn: 700, depth: 0.82, width: 24 }
+      ];
+      drawGenericIrSpectrum('canvas-k-ir', kIrPeaks, kIrHighlight ? 1720 : null, false);
+    }
+
+    function drawKMsSpectrum() {
+      const kMsPeaks = [
+        { mz: 51, inten: 10 },
+        { mz: 77, inten: 17 },
+        { mz: 79, inten: 17 },
+        { mz: 103, inten: 10 },
+        { mz: 105, inten: 100, label: true },
+        { mz: 134, inten: 12, label: true }
+      ];
+      drawGenericMassSpectrum('canvas-k-ms', 145, kMsPeaks, kMsHighlight);
+    }
+
+    function drawAllStaticSpectra() {
+      drawJIrSpectrum();
+      drawJMsSpectrum();
+      drawKIrSpectrum();
+      drawKMsSpectrum();
+    }
+
+    /* =====================================================================
+     * 6. PAGE 4: TRADITIONAL CHEMICAL TESTS DECODER
+     * ===================================================================== */
+    let currentChemTest = 'dichromate';
+
+    const CHEM_TESTS = {
+      dichromate: {
+        posZh: { obs: '溶液由橙色變為綠色', meaning: '可能含有一級醇 (–OH)、二級醇 (–OH) 或醛基 (–CHO)。' },
+        negZh: { obs: '溶液維持橙色（無變化）', meaning: '不含一級/二級醇或醛基（可能是酮、三級醇、羧酸或酯）。' },
+        posEn: { obs: 'Solution turns from orange to green', meaning: 'May contain a primary alcohol, secondary alcohol (–OH), or aldehyde (–CHO).' },
+        negEn: { obs: 'Solution remains orange (no change)', meaning: 'No 1°/2° alcohol or aldehyde (may be ketone, 3° alcohol, carboxylic acid, or ester).' },
+        posVisual: 'bg-emerald-500', negVisual: 'bg-orange-500'
+      },
+      tollens: {
+        posZh: { obs: '試管內壁生成光亮銀鏡', meaning: '確定含有醛基 (–CHO)！' },
+        negZh: { obs: '沒有銀鏡生成', meaning: '不含醛基（常用以區分醛與酮）。' },
+        posEn: { obs: 'Silver mirror forms on inner wall', meaning: 'Confirms the presence of an aldehyde group (–CHO)!' },
+        negEn: { obs: 'No silver mirror formed', meaning: 'No aldehyde group (used to distinguish aldehydes from ketones).' },
+        posVisual: 'silver-mirror-bg', negVisual: 'bg-slate-200'
+      },
+      dnph: {
+        posZh: { obs: '生成黃色 / 橙色 / 紅色沉澱', meaning: '含有羰基（屬於醛或酮）。' },
+        negZh: { obs: '沒有沉澱生成', meaning: '不含醛或酮的羰基（如醇、羧酸、酯）。' },
+        posEn: { obs: 'Yellow / orange / red precipitate forms', meaning: 'Contains a carbonyl group (aldehyde or ketone).' },
+        negEn: { obs: 'No precipitate formed', meaning: 'No aldehyde or ketone carbonyl group (e.g. alcohol, acid, ester).' },
+        posVisual: 'bg-amber-500', negVisual: 'bg-yellow-100'
+      },
+      nahco3: {
+        posZh: { obs: '釋出無色氣泡 (CO₂)', meaning: '含有羧基 (–COOH)！' },
+        negZh: { obs: '沒有可觀察變化', meaning: '不含羧基 (–COOH)。' },
+        posEn: { obs: 'Colourless gas bubbles (CO₂) evolve', meaning: 'Contains a carboxyl group (–COOH)!' },
+        negEn: { obs: 'No observable change', meaning: 'No carboxyl group (–COOH).' },
+        posVisual: 'bg-sky-200', negVisual: 'bg-slate-100'
+      }
+    };
+
+    function selectChemTest(key) {
+      currentChemTest = key;
+      document.querySelectorAll('.chem-test-card').forEach(card => {
+        const isAct = card.getAttribute('data-test') === key;
+        card.className = isAct
+          ? 'chem-test-card p-3 rounded-xl border-2 border-sky-500 bg-sky-50 text-left transition cursor-pointer shadow-sm'
+          : 'chem-test-card p-3 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-slate-100 text-left transition cursor-pointer';
+      });
+      const data = CHEM_TESTS[key];
+      const isZh = currentLang === 'zh';
+      const pos = isZh ? data.posZh : data.posEn;
+      const neg = isZh ? data.negZh : data.negEn;
+
+      document.getElementById('chem-test-detail').innerHTML = `
+        <div class="flex items-center gap-3.5 bg-white p-3.5 rounded-xl border border-emerald-200">
+          <div class="w-10 h-20 rounded-b-full border-2 border-slate-400 flex items-end overflow-hidden flex-shrink-0 bg-slate-50 relative">
+            <div class="w-full h-12 ${data.posVisual} transition-all duration-500"></div>
+            ${key === 'nahco3' ? '<span class="absolute top-3 left-2 text-xs animate-bounce">🫧</span>' : ''}
+          </div>
+          <div>
+            <span class="inline-block px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-extrabold text-xs mb-1">${isZh ? '✅ 陽性結果 (Positive)' : '✅ Positive Result'}</span>
+            <div class="font-extrabold text-slate-900 text-xs sm:text-sm">${pos.obs}</div>
+            <div class="text-xs text-slate-600 mt-1">${pos.meaning}</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3.5 bg-white p-3.5 rounded-xl border border-slate-200">
+          <div class="w-10 h-20 rounded-b-full border-2 border-slate-400 flex items-end overflow-hidden flex-shrink-0 bg-slate-50">
+            <div class="w-full h-12 ${data.negVisual}"></div>
+          </div>
+          <div>
+            <span class="inline-block px-2 py-0.5 rounded-md bg-slate-200 text-slate-700 font-extrabold text-xs mb-1">${isZh ? '❌ 陰性結果 (Negative)' : '❌ Negative Result'}</span>
+            <div class="font-extrabold text-slate-900 text-xs sm:text-sm">${neg.obs}</div>
+            <div class="text-xs text-slate-600 mt-1">${neg.meaning}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+     * 7. RESPONSIVE CANVAS SIZING (HiDPI) & 60FPS ANIMATION LOOP
+     * ===================================================================== */
+    function resizeCanvasToParent(canvas) {
+      if (!canvas || !canvas.parentElement) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const cssW = Math.floor(rect.width) || (canvas.id === 'p1-canvas' ? 720 : 0);
+      const cssH = Math.floor(rect.height) || (canvas.id === 'p1-canvas' ? 400 : 0);
+      if (cssW > 0 && cssH > 0) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas._cssW = cssW;
+        canvas._cssH = cssH;
+        canvas.width = Math.floor(cssW * dpr);
+        canvas.height = Math.floor(cssH * dpr);
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+    }
+
+    function resizeAllCanvases() {
+      ['p1-canvas', 'p2-canvas', 'canvas-j-ir', 'canvas-j-ms', 'canvas-k-ir', 'canvas-k-ms'].forEach(id => {
+        resizeCanvasToParent(document.getElementById(id));
+      });
+    }
+
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(() => {
+        resizeAllCanvases();
+        drawAllStaticSpectra();
+      });
+      ['p1-canvas', 'p2-canvas', 'canvas-j-ir', 'canvas-j-ms', 'canvas-k-ir', 'canvas-k-ms'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.parentElement) ro.observe(el.parentElement);
+      });
+    }
+
+    let lastTs = 0;
+    let loopStarted = false;
+    function mainLoop(ts) {
+      const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
+      lastTs = ts;
+      if (activeTab === 'page1') drawP1Canvas(dt);
+      if (activeTab === 'page2') drawP2Canvas(dt);
+      requestAnimationFrame(mainLoop);
+    }
+
+    function initApp() {
+      resizeAllCanvases();
+      applyLanguage();
+      if (!loopStarted) {
+        loopStarted = true;
+        requestAnimationFrame(mainLoop);
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      resizeAllCanvases();
+      drawAllStaticSpectra();
+    });
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
