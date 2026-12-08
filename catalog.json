@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-08T01:43:30.471Z",
+  "updatedAt": "2026-12-08T12:29:53.115Z",
   "folders": [
     "中三",
     "中四",
@@ -12,14 +12,14 @@
   ],
   "items": [
     {
-      "fileName": "Chap 64.5 結合分析方法測定未知碳化合物結構.html",
-      "originalFileName": "Chap 64.5 結合分析方法測定未知碳化合物結構.html",
-      "displayName": "Chap 64.5 結合分析方法測定未知碳化合物結構.html",
-      "folder": "中六",
+      "fileName": "Chap 12 反應質量.html",
+      "originalFileName": "Chap 12 反應質量.html",
+      "displayName": "Chap 12 反應質量.html",
+      "folder": "中四",
       "pinned": false,
-      "size": 168723,
-      "createdAt": "2026-12-08T01:43:29.902Z",
-      "updatedAt": "2026-12-08T01:43:29.902Z"
+      "size": 306274,
+      "createdAt": "2026-12-08T12:29:52.208Z",
+      "updatedAt": "2026-12-08T12:29:52.208Z"
     },
     {
       "fileName": "Chap 10 平衡化學反應方程式.html",
@@ -170,6 +170,16 @@
       "size": 168495,
       "createdAt": "2026-11-25T08:10:40.895Z",
       "updatedAt": "2026-11-25T08:10:40.895Z"
+    },
+    {
+      "fileName": "Chap 64.5 結合分析方法測定未知碳化合物結構.html",
+      "originalFileName": "Chap 64.5 結合分析方法測定未知碳化合物結構.html",
+      "displayName": "Chap 64.5 結合分析方法測定未知碳化合物結構.html",
+      "folder": "中六",
+      "pinned": false,
+      "size": 168723,
+      "createdAt": "2026-12-08T01:43:29.902Z",
+      "updatedAt": "2026-12-08T01:43:29.902Z"
     },
     {
       "fileName": "Chap 7 化學離子大師_新.html",
