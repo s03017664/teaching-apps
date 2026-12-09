@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-09T08:32:40.283Z",
+  "updatedAt": "2026-12-09T08:32:56.082Z",
   "folders": [
     "中三",
     "中四",
@@ -11,6 +11,16 @@
     "未分類"
   ],
   "items": [
+    {
+      "fileName": "Chap 12.8 限量反應物與過量反應物.html.html",
+      "originalFileName": "Chap 12.8 限量反應物與過量反應物.html.html",
+      "displayName": "Chap 12.8 限量反應物與過量反應物.html.html",
+      "folder": "中四",
+      "pinned": false,
+      "size": 136850,
+      "createdAt": "2026-12-09T08:32:55.525Z",
+      "updatedAt": "2026-12-09T08:32:55.525Z"
+    },
     {
       "fileName": "Chap 10 平衡化學反應方程式.html",
       "originalFileName": "Chap 10 平衡化學反應方程式.html",
