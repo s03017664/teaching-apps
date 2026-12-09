@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-08T12:29:53.115Z",
+  "updatedAt": "2026-12-09T07:18:25.192Z",
   "folders": [
     "中三",
     "中四",
@@ -11,16 +11,6 @@
     "未分類"
   ],
   "items": [
-    {
-      "fileName": "Chap 12 反應質量.html",
-      "originalFileName": "Chap 12 反應質量.html",
-      "displayName": "Chap 12 反應質量.html",
-      "folder": "中四",
-      "pinned": false,
-      "size": 306274,
-      "createdAt": "2026-12-08T12:29:52.208Z",
-      "updatedAt": "2026-12-08T12:29:52.208Z"
-    },
     {
       "fileName": "Chap 10 平衡化學反應方程式.html",
       "originalFileName": "Chap 10 平衡化學反應方程式.html",
@@ -40,6 +30,16 @@
       "size": 42763,
       "createdAt": "2026-11-25T08:10:27.875Z",
       "updatedAt": "2026-11-25T08:10:27.875Z"
+    },
+    {
+      "fileName": "Chap 12 反應質量.html",
+      "originalFileName": "Chap 12 反應質量.html",
+      "displayName": "Chap 12 反應質量.html",
+      "folder": "中四",
+      "pinned": false,
+      "size": 306274,
+      "createdAt": "2026-12-08T12:29:52.208Z",
+      "updatedAt": "2026-12-08T12:29:52.208Z"
     },
     {
       "fileName": "Chap 12 摩爾比.html",
@@ -214,7 +214,7 @@
     {
       "fileName": "Chap12.8 限量反應物與過量反應物.html",
       "originalFileName": "Chap12.8 限量反應物與過量反應物.html",
-      "displayName": "Chap12.8 限量反應物與過量反應物.html",
+      "displayName": "Chap 12.8 限量反應物與過量反應物.html",
       "folder": "中四",
       "pinned": false,
       "size": 139230,
