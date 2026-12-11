@@ -1,0 +1,2107 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>聖公會梁季彜中學｜化學科 — 第 12 課：限量反應物與過量反應物互動教學平台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    html, body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      overflow-x: hidden;
+      max-width: 100vw;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #4f46e5;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.28);
+      cursor: pointer;
+    }
+    .canvas-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+    }
+    @keyframes stepPop {
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .step-pop {
+      animation: stepPop 0.3s ease-out forwards;
+    }
+    body.device-mobile #app-container {
+      max-width: 430px;
+      margin: 0 auto;
+      box-shadow: 0 0 40px rgba(15, 23, 42, 0.14);
+      border-left: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+    }
+    body.device-mobile .adaptive-grid-2,
+    body.device-mobile .adaptive-grid-3,
+    body.device-mobile .adaptive-grid-4 {
+      grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+    }
+    body.device-tablet #app-container {
+      max-width: 860px;
+      margin: 0 auto;
+      box-shadow: 0 0 36px rgba(15, 23, 42, 0.09);
+    }
+    body.device-tablet .adaptive-grid-4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+    body.device-desktop #app-container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-100 text-slate-900 device-desktop">
+
+  <div id="app-container" class="w-full min-h-screen flex flex-col bg-slate-50 transition-all duration-300">
+
+    <!-- HEADER & SCHOOL BRANDING -->
+    <header class="bg-white border-b border-slate-200 shadow-sm sticky top-0 z-30">
+      <div class="w-full px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <svg viewBox="0 0 120 138" class="w-12 h-14 sm:w-14 sm:h-16 flex-shrink-0 drop-shadow-sm" aria-label="SKHLKYSS Crest">
+            <defs>
+              <clipPath id="shield-clip">
+                <path d="M16,10 H104 V66 C104,96 60,114 60,114 C60,114 16,96 16,66 Z" />
+              </clipPath>
+            </defs>
+            <g clip-path="url(#shield-clip)">
+              <rect x="14" y="8" width="92" height="108" fill="#1d4ed8" />
+              <g fill="#facc15">
+                <polygon points="60,54 14,10 34,10" />
+                <polygon points="60,54 86,10 106,10" />
+                <polygon points="60,54 106,36 106,52" />
+                <polygon points="60,54 14,36 14,52" />
+                <polygon points="60,54 14,82 32,102" />
+                <polygon points="60,54 106,82 88,102" />
+                <polygon points="60,54 44,114 54,114" />
+                <polygon points="60,54 76,114 66,114" />
+              </g>
+              <rect x="48" y="8" width="24" height="108" fill="#ffffff" stroke="#eab308" stroke-width="2" />
+              <rect x="14" y="40" width="92" height="22" fill="#ffffff" stroke="#eab308" stroke-width="2" />
+              <rect x="49.5" y="10" width="21" height="104" fill="#ffffff" />
+              <rect x="16" y="41.5" width="88" height="19" fill="#ffffff" />
+            </g>
+            <path d="M16,10 H104 V66 C104,96 60,114 60,114 C60,114 16,96 16,66 Z" fill="none" stroke="#1e3a8a" stroke-width="3.5" />
+            <g fill="#dc2626" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="14" text-anchor="middle">
+              <text x="60" y="33">L</text>
+              <text x="34" y="56">S</text>
+              <text x="60" y="56">K</text>
+              <text x="86" y="56">H</text>
+              <text x="60" y="75">Y</text>
+              <text x="60" y="91">S</text>
+              <text x="60" y="106">S</text>
+            </g>
+            <path d="M8,108 Q60,126 112,108 L106,125 Q60,141 14,125 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1.8" />
+            <text x="60" y="125" fill="#78350f" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="7.3" text-anchor="middle" letter-spacing="0.4">THE LORD IS MY LIGHT</text>
+          </svg>
+
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="hdr-school" class="text-xs sm:text-sm font-bold tracking-wide text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-200">聖公會梁季彜中學｜化學科</span>
+              <span id="hdr-credit" class="text-xs font-semibold text-slate-500">由吳柏霖老師設計</span>
+            </div>
+            <h1 id="hdr-title" class="text-base sm:text-xl font-black text-slate-900 tracking-tight mt-0.5">
+              聖公會梁季彜中學｜化學科 — 第 12 課：限量反應物與過量反應物互動教學平台
+            </h1>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 ml-auto">
+          <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200" role="group" aria-label="Device Mode">
+            <button type="button" data-device="mobile" class="device-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-white transition cursor-pointer flex items-center gap-1">
+              <span>📱</span><span class="dev-lbl-mobile">手機</span>
+            </button>
+            <button type="button" data-device="tablet" class="device-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-white transition cursor-pointer flex items-center gap-1">
+              <span>📟</span><span class="dev-lbl-tablet">平板</span>
+            </button>
+            <button type="button" data-device="desktop" class="device-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm transition cursor-pointer flex items-center gap-1">
+              <span>💻</span><span class="dev-lbl-desktop">電腦</span>
+            </button>
+          </div>
+
+          <button id="lang-toggle" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+            <span>🌐</span>
+            <span id="lang-toggle-label">繁體中文 / EN</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-slate-100/90 border-t border-slate-200">
+        <div class="w-full px-4 sm:px-6 py-2 flex flex-wrap gap-2">
+          <button id="tab-btn-daily" type="button" class="flex-1 sm:flex-none px-5 py-2 rounded-xl font-bold text-sm sm:text-base transition flex items-center justify-center gap-2 cursor-pointer bg-indigo-600 text-white shadow-md">
+            <span>🍔</span>
+            <span id="tab-label-daily">階段一：生活類比工場</span>
+          </button>
+          <button id="tab-btn-chem" type="button" class="flex-1 sm:flex-none px-5 py-2 rounded-xl font-bold text-sm sm:text-base transition flex items-center justify-center gap-2 cursor-pointer bg-white text-slate-700 border border-slate-300 hover:bg-slate-50">
+            <span>⚗️</span>
+            <span id="tab-label-chem">階段二：HKDSE 化學反應實驗室</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 w-full px-4 sm:px-6 py-5">
+
+      <!-- STAGE 1: EVERYDAY LIFE ANALOGY FACTORY -->
+      <section id="section-daily" class="space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="daily-select-title" class="text-base font-extrabold text-slate-800 flex items-center gap-2">
+              <span>🏭</span> 選擇生活類比情境（入門 2 反應物 → 進階 3 反應物）
+            </h2>
+            <div class="flex flex-wrap items-center gap-2">
+              <div id="daily-recipe-badge" class="text-xs sm:text-sm font-bold text-indigo-800 bg-indigo-50 border border-indigo-200 px-3 py-1.5 rounded-xl"></div>
+              <button id="daily-blueprint-btn" type="button" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-extrabold shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+                <span>📋</span>
+                <span class="bp-btn-text">查看固定比例藍圖</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <div id="daily-grp-beginner" class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 mb-2">● 入門：2 種反應物</div>
+              <div id="daily-beginner-btns" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 adaptive-grid-3"></div>
+            </div>
+            <div>
+              <div id="daily-grp-advanced" class="text-xs font-extrabold uppercase tracking-wider text-rose-700 mb-2">● 進階：3 種反應物</div>
+              <div id="daily-advanced-btns" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 adaptive-grid-3"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="daily-excess-banner" class="hidden rounded-2xl bg-amber-50 border-2 border-amber-400 p-3.5 shadow-sm flex items-center gap-3">
+          <div class="text-2xl">⚠️</div>
+          <p id="daily-excess-banner-text" class="text-sm sm:text-base font-bold text-amber-900"></p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 adaptive-grid-2">
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 id="daily-controls-title" class="font-extrabold text-slate-800 text-sm sm:text-base">🎛️ 調整反應物數量</h3>
+                <div class="flex items-center gap-1.5">
+                  <button id="daily-toggle-results-btn" type="button" class="text-xs font-extrabold px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition cursor-pointer">👁️ 顯示結果</button>
+                  <button id="daily-random-btn" type="button" class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">🎲 隨機數量</button>
+                </div>
+              </div>
+              <div id="daily-reactant-controls" class="space-y-3"></div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 id="daily-chart-title" class="font-extrabold text-slate-800 text-sm">📈 過量平台趨勢圖（生成物 vs 反應物）</h3>
+                <select id="daily-chart-select" class="text-xs font-bold border border-slate-300 rounded-lg px-2 py-1 bg-slate-50 text-slate-800"></select>
+              </div>
+              <div class="w-full h-44 relative">
+                <canvas id="daily-trend-canvas" class="w-full h-full rounded-xl bg-slate-50 border border-slate-200"></canvas>
+                <div id="daily-chart-placeholder" class="absolute inset-0 rounded-xl bg-slate-100/95 border-2 border-dashed border-slate-300 flex items-center justify-center p-4 text-center">
+                  <p id="daily-chart-placeholder-text" class="text-xs sm:text-sm font-bold text-slate-600">🔒 請先估算限量物，然後按「顯示結果」查看趨勢圖</p>
+                </div>
+              </div>
+              <p id="daily-chart-hint" class="text-xs text-slate-500 mt-1.5"></p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-4">
+            <div class="canvas-card p-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h3 id="daily-canvas-title" class="font-extrabold text-slate-800 text-base">🎬 實時組裝動畫視窗</h3>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button id="daily-play-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold cursor-pointer">▶ 播放</button>
+                  <button id="daily-step-btn" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold cursor-pointer">⏭ 逐步組裝 (+1組)</button>
+                  <button id="daily-reset-btn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-bold cursor-pointer">↺ 重置</button>
+                  <div class="flex items-center bg-slate-100 rounded-lg p-0.5 border border-slate-200 ml-1">
+                    <button type="button" data-speed="0.25" class="daily-spd px-2 py-1 text-xs font-bold rounded-md text-slate-600 cursor-pointer">0.25x</button>
+                    <button type="button" data-speed="0.5" class="daily-spd px-2 py-1 text-xs font-bold rounded-md text-slate-600 cursor-pointer">0.5x</button>
+                    <button type="button" data-speed="1" class="daily-spd px-2 py-1 text-xs font-bold rounded-md bg-white text-indigo-700 shadow-sm cursor-pointer">1x</button>
+                    <button type="button" data-speed="2" class="daily-spd px-2 py-1 text-xs font-bold rounded-md text-slate-600 cursor-pointer">2x</button>
+                  </div>
+                  <button id="btn-enlarge-daily" type="button" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-extrabold cursor-pointer transition">🔍 放大播放</button>
+                </div>
+              </div>
+              <div class="w-full h-80 sm:h-96 relative overflow-hidden rounded-xl">
+                <canvas id="daily-sim-canvas" class="w-full h-full rounded-xl bg-slate-50 border border-slate-200"></canvas>
+              </div>
+            </div>
+
+            <button id="daily-trigger-reasoning" type="button" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-extrabold text-sm sm:text-base shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+              <span>🧭</span>
+              <span class="reason-trigger-text">動畫推導：如何找出限量物並計算生成物？</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="daily-reasoning-board" class="bg-white rounded-2xl border-2 border-indigo-200 p-4 sm:p-5 shadow-md space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <h3 id="daily-reason-title" class="font-black text-indigo-950 text-base sm:text-lg flex items-center gap-2">
+                <span>🧭</span> 逐步邏輯推導：先除係數 → 因為...小於... → 找限量物 → 計生成物
+              </h3>
+              <p id="daily-reason-sub" class="text-xs text-slate-500 mt-0.5">動畫完結後自動啟動，亦可手動按「上一步 / 下一步」逐點講解</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="daily-r-prev" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold cursor-pointer">◀ 上一步</button>
+              <button id="daily-r-auto" type="button" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold cursor-pointer">▶ 自動逐步播放</button>
+              <button id="daily-r-next" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold cursor-pointer">下一步 ▶</button>
+            </div>
+          </div>
+          <div id="daily-reason-pills" class="flex flex-wrap gap-2"></div>
+          <div id="daily-reason-content" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- STAGE 2: HKDSE CHAPTER 12 CHEMICAL REACTION LAB -->
+      <section id="section-chem" class="hidden space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="chem-select-title" class="text-base font-extrabold text-slate-800 flex items-center gap-2">
+              <span>⚗️</span> 選擇 HKDSE 第 12 課經典化學反應
+            </h2>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="chem-blueprint-btn" type="button" class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-extrabold shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+                <span>📋</span>
+                <span class="bp-btn-text">查看固定比例藍圖</span>
+              </button>
+              <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
+                <button id="mode-mol-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm cursor-pointer">摩爾數模式 (mol)</button>
+                <button id="mode-mass-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-700 hover:bg-white cursor-pointer">質量運算模式 (g)</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="chem-reaction-btns" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 adaptive-grid-4"></div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+            <span id="preset-label" class="text-xs font-bold text-slate-500">⚡ 課堂快速預設：</span>
+            <button id="preset-ex1216" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 cursor-pointer">📘 例題 12.16 (5.4g H<sub>2</sub> + 3.2g O<sub>2</sub>)</button>
+            <button id="preset-ps123" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 cursor-pointer">📗 解難策略 12.3 (8.14g ZnO + 6.50g C)</button>
+            <button id="preset-fe" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 cursor-pointer">🚨 迷思破除：0.5 mol Fe + 0.8 mol HCl</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div id="chem-equation-display" class="text-lg sm:text-2xl font-black text-slate-900 tracking-wide bg-slate-50 px-4 py-2 rounded-xl border border-slate-200"></div>
+            <div id="chem-ram-display" class="text-xs font-semibold text-slate-500"></div>
+          </div>
+          <div id="chem-reactant-inputs" class="grid grid-cols-1 md:grid-cols-2 gap-4 adaptive-grid-2"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="chem-play-btn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm cursor-pointer">▶ 開始反應</button>
+            <button id="chem-step-btn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm cursor-pointer">⏭ 逐步演示</button>
+            <button id="chem-reset-btn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-bold cursor-pointer">↺ 重置</button>
+            <button id="chem-zoom-btn" type="button" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-sm font-bold cursor-pointer">🔍 放大檢視模式：關</button>
+            <button id="btn-enlarge-chem-dual" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold shadow-sm cursor-pointer transition">⛶ 雙視角全螢幕</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <div id="chem-stage-pill" class="text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200"></div>
+            <div class="flex items-center bg-slate-100 rounded-lg p-0.5 border border-slate-200">
+              <button type="button" data-speed="0.25" class="chem-spd px-2 py-1 text-xs font-bold rounded-md text-slate-600 cursor-pointer">0.25x</button>
+              <button type="button" data-speed="0.5" class="chem-spd px-2 py-1 text-xs font-bold rounded-md text-slate-600 cursor-pointer">0.5x</button>
+              <button type="button" data-speed="1" class="chem-spd px-2 py-1 text-xs font-bold rounded-md bg-white text-indigo-700 shadow-sm cursor-pointer">1x</button>
+              <button type="button" data-speed="2" class="chem-spd px-2 py-1 text-xs font-bold rounded-md text-slate-600 cursor-pointer">2x</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 adaptive-grid-2">
+          <div class="canvas-card p-4 flex flex-col">
+            <div class="flex items-center justify-between mb-2">
+              <h3 id="macro-title" class="font-extrabold text-slate-800 text-base flex items-center gap-1.5">
+                <span>🧪</span> 宏觀實驗室視角 (Macroscopic Lab View)
+              </h3>
+              <div class="flex items-center gap-1.5">
+                <span id="macro-status-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">準備就緒</span>
+                <button id="btn-enlarge-macro" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-extrabold cursor-pointer transition">🔍 放大播放</button>
+              </div>
+            </div>
+            <div class="w-full h-80 sm:h-96 relative overflow-hidden rounded-xl">
+              <canvas id="chem-macro-canvas" class="w-full h-full rounded-xl bg-slate-50 border border-slate-200"></canvas>
+            </div>
+            <div id="macro-readouts" class="grid grid-cols-3 gap-2 mt-3"></div>
+          </div>
+
+          <div class="canvas-card p-4 flex flex-col">
+            <div class="flex items-center justify-between mb-2">
+              <h3 id="micro-title" class="font-extrabold text-slate-800 text-base flex items-center gap-1.5">
+                <span>🔬</span> 微觀粒子視角 (Microscopic Particle View)
+              </h3>
+              <div class="flex items-center gap-1.5">
+                <span id="micro-zoom-badge" class="hidden text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300">🔍 2.0x 放大檢視</span>
+                <button id="btn-enlarge-micro" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-extrabold cursor-pointer transition">🔍 放大播放</button>
+              </div>
+            </div>
+            <div class="w-full h-80 sm:h-96 relative overflow-hidden rounded-xl">
+              <canvas id="chem-micro-canvas" class="w-full h-full rounded-xl bg-slate-900 border border-slate-700"></canvas>
+            </div>
+            <div id="micro-legend" class="flex flex-wrap items-center gap-3 mt-3 text-xs font-bold text-slate-700"></div>
+          </div>
+        </div>
+
+        <button id="chem-trigger-reasoning" type="button" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-extrabold text-sm sm:text-base shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+          <span>🧭</span>
+          <span class="reason-trigger-text">動畫推導：如何找出限量物並計算生成物？</span>
+        </button>
+
+        <div id="chem-reasoning-board" class="bg-white rounded-2xl border-2 border-indigo-200 p-4 sm:p-5 shadow-md space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <h3 id="chem-reason-title" class="font-black text-indigo-950 text-base sm:text-lg flex items-center gap-2">
+                <span>🧭</span> HKDSE 逐步化學計量推導（先除係數 → 因為...小於... → 找限量物 → 摩爾比求生成物）
+              </h3>
+              <p id="chem-reason-sub" class="text-xs text-slate-500 mt-0.5">反應動畫完結後自動展開，支援手動逐步講解或自動播放</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="chem-r-prev" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold cursor-pointer">◀ 上一步</button>
+              <button id="chem-r-auto" type="button" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold cursor-pointer">▶ 自動逐步播放</button>
+              <button id="chem-r-next" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold cursor-pointer">下一步 ▶</button>
+            </div>
+          </div>
+          <div id="chem-reason-pills" class="flex flex-wrap gap-2"></div>
+          <div id="chem-reason-content" class="space-y-3"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-3 px-4 text-center text-xs text-slate-500">
+      <span id="footer-text">聖公會梁季彜中學 化學科｜第 12 課：限量反應物與過量反應物互動教學平台｜由吳柏霖老師設計</span>
+    </footer>
+  </div>
+
+  <!-- FULLSCREEN PLAYBACK MODAL -->
+  <div id="enlarge-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="w-[95vw] h-[95vh] bg-white rounded-2xl shadow-2xl border-2 border-indigo-300 flex flex-col overflow-hidden">
+      <div class="bg-slate-900 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="modal-title-badge" class="px-3 py-1 rounded-full bg-indigo-600 text-white text-xs sm:text-sm font-black"></span>
+          <span id="modal-status-badge" class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 text-xs sm:text-sm font-bold"></span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="modal-play-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-extrabold cursor-pointer">▶ 播放</button>
+          <button id="modal-step-btn" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold cursor-pointer">⏭ 逐步</button>
+          <button id="modal-reset-btn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-xs sm:text-sm font-bold cursor-pointer">↺ 重置</button>
+          <div class="flex items-center bg-slate-800 rounded-lg p-0.5 border border-slate-700">
+            <button type="button" data-speed="0.25" class="modal-spd px-2 py-1 text-xs font-bold rounded-md text-slate-300 cursor-pointer">0.25x</button>
+            <button type="button" data-speed="0.5" class="modal-spd px-2 py-1 text-xs font-bold rounded-md text-slate-300 cursor-pointer">0.5x</button>
+            <button type="button" data-speed="1" class="modal-spd px-2 py-1 text-xs font-bold rounded-md bg-indigo-600 text-white shadow-sm cursor-pointer">1x</button>
+            <button type="button" data-speed="2" class="modal-spd px-2 py-1 text-xs font-bold rounded-md text-slate-300 cursor-pointer">2x</button>
+          </div>
+          <button id="modal-close-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-black cursor-pointer">✕ 關閉 (ESC)</button>
+        </div>
+      </div>
+
+      <div id="modal-stage" class="flex-1 p-3 sm:p-4 bg-slate-100 grid grid-cols-1 gap-4 min-h-0">
+        <div id="modal-daily-wrap" class="hidden bg-white rounded-xl border border-slate-300 p-2 flex flex-col min-h-0">
+          <div id="modal-daily-lbl" class="text-xs font-extrabold text-slate-700 mb-1.5 px-1">🎬 實時組裝動畫視窗</div>
+          <div class="flex-1 relative min-h-0">
+            <canvas id="modal-daily-canvas" class="w-full h-full rounded-lg bg-slate-50 border border-slate-200"></canvas>
+          </div>
+        </div>
+        <div id="modal-macro-wrap" class="hidden bg-white rounded-xl border border-slate-300 p-2 flex flex-col min-h-0">
+          <div id="modal-macro-lbl" class="text-xs font-extrabold text-slate-700 mb-1.5 px-1">🧪 宏觀實驗室視角</div>
+          <div class="flex-1 relative min-h-0">
+            <canvas id="modal-macro-canvas" class="w-full h-full rounded-lg bg-slate-50 border border-slate-200"></canvas>
+          </div>
+        </div>
+        <div id="modal-micro-wrap" class="hidden bg-white rounded-xl border border-slate-300 p-2 flex flex-col min-h-0">
+          <div id="modal-micro-lbl" class="text-xs font-extrabold text-slate-700 mb-1.5 px-1">🔬 微觀粒子視角</div>
+          <div class="flex-1 relative min-h-0">
+            <canvas id="modal-micro-canvas" class="w-full h-full rounded-lg bg-slate-900 border border-slate-700"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div id="modal-footer-info" class="bg-indigo-50 border-t border-indigo-200 px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-800 flex flex-wrap items-center justify-between gap-2"></div>
+    </div>
+  </div>
+
+  <!-- FIXED RECIPE BLUEPRINT MODAL -->
+  <div id="blueprint-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full overflow-hidden border-2 border-indigo-200 step-pop">
+      <div class="bg-gradient-to-r from-indigo-700 to-blue-700 px-5 py-4 flex items-center justify-between text-white">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">📋</span>
+          <div>
+            <h3 id="bp-modal-title" class="text-lg sm:text-xl font-black tracking-tight">固定比例藍圖 / 生成計劃</h3>
+            <p id="bp-modal-subtitle" class="text-xs sm:text-sm text-indigo-100 font-medium"></p>
+          </div>
+        </div>
+        <button id="bp-modal-close" type="button" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 text-white font-black text-lg flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-4">
+        <div id="bp-ratio-badges" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3"></div>
+        <div class="w-full h-56 sm:h-64 relative">
+          <canvas id="bp-canvas" class="w-full h-full rounded-2xl bg-slate-50 border-2 border-slate-200"></canvas>
+        </div>
+        <div class="rounded-2xl bg-amber-50 border-2 border-amber-400 p-4 flex items-start gap-3">
+          <span class="text-2xl flex-shrink-0">💡</span>
+          <div>
+            <div id="bp-core-title" class="text-sm sm:text-base font-black text-amber-950">核心概念：這是固定不變的反應比例，與你一開始準備了多少反應物完全無關！</div>
+            <p id="bp-core-desc" class="text-xs sm:text-sm text-amber-900 mt-1"></p>
+          </div>
+        </div>
+        <div class="flex justify-end">
+          <button id="bp-modal-ok" type="button" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm cursor-pointer">明白了！返回模擬</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT APPLICATION -->
+  <script>
+    (function () {
+      'use strict';
+
+      const I18N = {
+        zh: {
+          school: '聖公會梁季彜中學｜化學科',
+          credit: '由吳柏霖老師設計',
+          title: '聖公會梁季彜中學｜化學科 — 第 12 課：限量反應物與過量反應物互動教學平台',
+          langBtn: '繁體中文 / EN',
+          devMobile: '手機',
+          devTablet: '平板',
+          devDesktop: '電腦',
+          tabDaily: '階段一：生活類比工場',
+          tabChem: '階段二：HKDSE 化學反應實驗室',
+          bpBtn: '查看固定比例藍圖',
+          bpModalTitle: '固定比例藍圖 / 生成計劃',
+          bpCoreTitle: '核心概念：這是固定不變的反應比例，與你一開始準備了多少反應物完全無關！',
+          bpCoreDesc: '無論你最初準備了 5 件還是 500 件材料，每一次完整組裝/反應都必須嚴格遵守這個比例（計量系數）。',
+          bpOk: '明白了！返回模擬',
+          dailySelectTitle: '選擇生活類比情境（入門 2 反應物 → 進階 3 反應物）',
+          grpBeginner: '● 入門：2 種反應物',
+          grpAdvanced: '● 進階：3 種反應物',
+          dailyControlsTitle: '🎛️ 調整反應物數量',
+          dailyShowResults: '👁️ 顯示結果',
+          dailyHideResults: '🙈 隱藏結果',
+          dailyChartLocked: '🔒 請先估算限量物，然後按「顯示結果」查看趨勢圖',
+          dailyRandom: '🎲 隨機數量',
+          dailyChartTitle: '📈 過量平台趨勢圖（生成物 vs 反應物）',
+          dailyChartHint: '斜線段代表該物質為「限量物」；當曲線變平（平台區）時，代表該物質已變為「過量物」，再加也不會增加生成物！',
+          dailyCanvasTitle: '🎬 實時組裝動畫視窗',
+          reasonTrigger: '動畫推導：如何找出限量物並計算生成物？',
+          dailyReasonTitle: '逐步邏輯推導：先除係數 → 因為...小於... → 找限量物 → 計生成物',
+          dailyReasonSub: '動畫完結後自動啟動，亦可手動按「上一步 / 下一步」逐點講解',
+          chemReasonTitle: 'HKDSE 逐步化學計量推導（先除係數 → 因為...小於... → 找限量物 → 摩爾比求生成物）',
+          chemReasonSub: '反應動畫完結後自動展開，支援手動逐步講解或自動播放',
+          prevStep: '◀ 上一步',
+          nextStep: '下一步 ▶',
+          autoPlay: '▶ 自動逐步播放',
+          stopAuto: '⏸ 停止自動播放',
+          play: '▶ 播放',
+          pause: '⏸ 暫停',
+          startRxn: '▶ 開始反應',
+          stepAssemble: '⏭ 逐步組裝 (+1組)',
+          stepDemo: '⏭ 逐步演示',
+          reset: '↺ 重置',
+          limitingTag: '🔴 限量物 (先耗盡)',
+          excessTag: (rem, unit) => `🟡 過量物 (剩餘 ${rem} ${unit})`,
+          zeroTag: '⚠️ 數量為 0 (無法組裝)',
+          excessBanner: (name) => `⚠️ 你增加了「${name}」（過量物）！由於限量物未增加，生成物數量維持不變！`,
+          supplyZone: '反應物供應區',
+          assemblyZone: '組裝生產線',
+          productZone: '完成生成物',
+          leftoverZone: '剩餘過量物區',
+          ratioNeeded: '每組所需',
+          chemSelectTitle: '選擇 HKDSE 第 12 課經典化學反應',
+          modeMol: '摩爾數模式 (mol)',
+          modeMass: '質量運算模式 (g)',
+          presetLabel: '⚡ 課堂快速預設：',
+          presetEx1216: '📘 例題 12.16 (5.4g H₂ + 3.2g O₂)',
+          presetPs123: '📗 解難策略 12.3 (8.14g ZnO + 6.50g C)',
+          presetFe: '🚨 迷思破除：0.5 mol Fe + 0.8 mol HCl',
+          ramDisplay: '相對原子質量 (RAM)：H = 1.0, C = 12.0, O = 16.0, Mg = 24.3, Cl = 35.5, Fe = 55.8, Zn = 65.4',
+          zoomOff: '🔍 放大檢視模式：關',
+          zoomOn: '🔍 放大檢視模式：開',
+          zoomBadge: '🔍 2.0x 放大檢視',
+          macroTitle: '宏觀實驗室視角 (Macroscopic Lab View)',
+          microTitle: '微觀粒子視角 (Microscopic Particle View)',
+          stages: [
+            '步驟 1：初始投入反應物',
+            '步驟 2：換算摩爾數與比較比例',
+            '步驟 3：按摩爾比進行反應',
+            '步驟 4：限量物耗盡，反應停止'
+          ],
+          statusReady: '準備就緒',
+          statusReacting: '反應進行中...',
+          statusStopped: '限量物耗盡，反應停止',
+          enlargeBtn: '🔍 放大播放',
+          enlargeDual: '⛶ 雙視角全螢幕',
+          modalClose: '✕ 關閉 (ESC)',
+          footer: '聖公會梁季彜中學 化學科｜第 12 課：限量反應物與過量反應物互動教學平台｜由吳柏霖老師設計'
+        },
+        en: {
+          school: 'SKH Leung Kwai Yee Secondary School | Chemistry',
+          credit: 'Designed by Mr. Ng Pak Lam',
+          title: 'SKHLKYSS | Chemistry — Ch. 12: Limiting & Excess Reactants Platform',
+          langBtn: 'EN / 繁體中文',
+          devMobile: 'Mobile',
+          devTablet: 'Tablet',
+          devDesktop: 'Desktop',
+          tabDaily: 'Stage 1: Everyday Life Analogy Factory',
+          tabChem: 'Stage 2: HKDSE Chemical Reaction Lab',
+          bpBtn: 'View Fixed Recipe Blueprint',
+          bpModalTitle: 'Fixed Stoichiometric Blueprint / Recipe',
+          bpCoreTitle: 'Core Concept: This stoichiometric ratio is fixed and completely independent of how much reactant you start with!',
+          bpCoreDesc: 'Whether you start with 5 or 500 items, every complete batch or reaction strictly follows these fixed coefficients.',
+          bpOk: 'Got it! Back to Simulation',
+          dailySelectTitle: 'Select Everyday Analogy (Beginner 2-Reactant → Advanced 3-Reactant)',
+          grpBeginner: '● Beginner: 2 Reactants',
+          grpAdvanced: '● Advanced: 3 Reactants',
+          dailyControlsTitle: '🎛️ Adjust Reactant Quantities',
+          dailyShowResults: '👁️ Show Results',
+          dailyHideResults: '🙈 Hide Results',
+          dailyChartLocked: '🔒 Estimate the limiting reactant first, then click "Show Results" to view the plateau chart',
+          dailyRandom: '🎲 Randomize',
+          dailyChartTitle: '📈 Excess Plateau Trend Chart (Product vs Reactant)',
+          dailyChartHint: 'Rising slope = Limiting Reactant; Flat plateau = Excess Reactant (adding more yields zero extra product!).',
+          dailyCanvasTitle: '🎬 Real-Time Assembly Line Animation',
+          reasonTrigger: 'Animated Derivation: How to Find Limiting Reactant & Product?',
+          dailyReasonTitle: 'Step-by-Step Reasoning: Divide by Coeff → Because... < ... → Limiting → Product',
+          dailyReasonSub: 'Auto-activates after animation finishes, or step through manually with Prev / Next',
+          chemReasonTitle: 'HKDSE Step-by-Step Stoichiometry (Divide by Coeff → Because... < ... → Limiting → Mole Ratio)',
+          chemReasonSub: 'Auto-reveals after reaction stops; supports manual stepping or auto-play',
+          prevStep: '◀ Prev Step',
+          nextStep: 'Next Step ▶',
+          autoPlay: '▶ Auto-Play Steps',
+          stopAuto: '⏸ Stop Auto-Play',
+          play: '▶ Play',
+          pause: '⏸ Pause',
+          startRxn: '▶ Start Reaction',
+          stepAssemble: '⏭ Step (+1 Batch)',
+          stepDemo: '⏭ Step-by-Step',
+          reset: '↺ Reset',
+          limitingTag: '🔴 LIMITING (Runs out first)',
+          excessTag: (rem, unit) => `🟡 EXCESS (${rem} ${unit} left)`,
+          zeroTag: '⚠️ Zero quantity',
+          excessBanner: (name) => `⚠️ You added "${name}" (Excess)! Since the limiting reactant did not increase, product count stays unchanged!`,
+          supplyZone: 'Reactant Supply',
+          assemblyZone: 'Assembly Line',
+          productZone: 'Finished Products',
+          leftoverZone: 'Leftover Excess',
+          ratioNeeded: 'Per batch',
+          chemSelectTitle: 'Select an HKDSE Chapter 12 Chemical Reaction',
+          modeMol: 'Mole Mode (mol)',
+          modeMass: 'Mass Mode (g)',
+          presetLabel: '⚡ Classroom Presets:',
+          presetEx1216: '📘 Example 12.16 (5.4g H₂ + 3.2g O₂)',
+          presetPs123: '📗 Strategy 12.3 (8.14g ZnO + 6.50g C)',
+          presetFe: '🚨 Misconception Buster: 0.5 mol Fe + 0.8 mol HCl',
+          ramDisplay: 'RAM: H = 1.0, C = 12.0, O = 16.0, Mg = 24.3, Cl = 35.5, Fe = 55.8, Zn = 65.4',
+          zoomOff: '🔍 Magnifier Mode: OFF',
+          zoomOn: '🔍 Magnifier Mode: ON',
+          zoomBadge: '🔍 2.0x Magnifier',
+          macroTitle: 'Macroscopic Lab View',
+          microTitle: 'Microscopic Particle View',
+          stages: [
+            'Step 1: Initial Reactants Added',
+            'Step 2: Convert to Moles & Compare Ratio',
+            'Step 3: Reacting by Mole Ratio',
+            'Step 4: Limiting Reactant Exhausted, Reaction Stops'
+          ],
+          statusReady: 'Ready',
+          statusReacting: 'Reacting...',
+          statusStopped: 'Limiting Exhausted, Stopped',
+          enlargeBtn: '🔍 Enlarge',
+          enlargeDual: '⛶ Dual Fullscreen',
+          modalClose: '✕ Close (ESC)',
+          footer: 'SKH Leung Kwai Yee Secondary School | Ch. 12: Limiting & Excess Reactants Interactive Platform | Designed by Mr. Ng Pak Lam'
+        }
+      };
+
+      let lang = 'zh';
+      let activeTab = 'daily';
+      let deviceMode = window.innerWidth < 640 ? 'mobile' : window.innerWidth < 1024 ? 'tablet' : 'desktop';
+      let enlargeMode = null;
+
+      const DAILY_SCENARIOS = [
+        {
+          id: 'burger', group: 'beginner', icon: '🍔',
+          name: { zh: '經典漢堡包', en: 'Classic Burger' },
+          recipe: { zh: '2 塊麵包 + 1 塊牛肉 → 1 個漢堡包', en: '2 Buns + 1 Beef Patty → 1 Burger' },
+          product: { id: 'burger', zh: '漢堡包', en: 'Burger', unitZh: '個', unitEn: 'pcs', ratio: 1 },
+          reactants: [
+            { id: 'bun', nameZh: '麵包', nameEn: 'Bun', unitZh: '塊', unitEn: 'pcs', ratio: 2, color: '#d97706', init: 10 },
+            { id: 'patty', nameZh: '牛肉', nameEn: 'Beef Patty', unitZh: '塊', unitEn: 'pcs', ratio: 1, color: '#7c2d12', init: 6 }
+          ]
+        },
+        {
+          id: 'ham_toast', group: 'beginner', icon: '🥪',
+          name: { zh: '烘底火腿三角治', en: 'Toasted Ham Sandwich' },
+          recipe: { zh: '3 片方包 + 2 塊火腿 → 2 件三角治', en: '3 Bread + 2 Ham → 2 Sandwiches' },
+          product: { id: 'sandwich', zh: '三角治', en: 'Sandwich', unitZh: '件', unitEn: 'pcs', ratio: 2 },
+          reactants: [
+            { id: 'toast', nameZh: '方包', nameEn: 'Bread', unitZh: '片', unitEn: 'slices', ratio: 3, color: '#b45309', init: 9 },
+            { id: 'ham', nameZh: '火腿', nameEn: 'Ham', unitZh: '塊', unitEn: 'slices', ratio: 2, color: '#f43f5e', init: 8 }
+          ]
+        },
+        {
+          id: 'stationery', group: 'beginner', icon: '✏️',
+          name: { zh: '開學文具套裝', en: 'Stationery Set' },
+          recipe: { zh: '2 支原子筆 + 3 本筆記簿 → 1 套文具', en: '2 Pens + 3 Notebooks → 1 Set' },
+          product: { id: 'pack', zh: '文具套裝', en: 'Stationery Set', unitZh: '套', unitEn: 'sets', ratio: 1 },
+          reactants: [
+            { id: 'pen', nameZh: '原子筆', nameEn: 'Pen', unitZh: '支', unitEn: 'pcs', ratio: 2, color: '#2563eb', init: 8 },
+            { id: 'notebook', nameZh: '筆記簿', nameEn: 'Notebook', unitZh: '本', unitEn: 'books', ratio: 3, color: '#10b981', init: 9 }
+          ]
+        },
+        {
+          id: 'tricycle', group: 'advanced', icon: '🚲',
+          name: { zh: '三輪單車', en: 'Tricycle' },
+          recipe: { zh: '3 個車輪 + 1 個車架 + 2 個腳踏 → 1 架三輪車', en: '3 Wheels + 1 Frame + 2 Pedals → 1 Tricycle' },
+          product: { id: 'tricycle', zh: '三輪車', en: 'Tricycle', unitZh: '架', unitEn: 'units', ratio: 1 },
+          reactants: [
+            { id: 'wheel', nameZh: '車輪', nameEn: 'Wheel', unitZh: '個', unitEn: 'pcs', ratio: 3, color: '#334155', init: 12 },
+            { id: 'frame', nameZh: '車架', nameEn: 'Frame', unitZh: '個', unitEn: 'pcs', ratio: 1, color: '#2563eb', init: 5 },
+            { id: 'pedal', nameZh: '腳踏', nameEn: 'Pedal', unitZh: '個', unitEn: 'pcs', ratio: 2, color: '#059669', init: 10 }
+          ]
+        },
+        {
+          id: 'club_sandwich', group: 'advanced', icon: '🍳',
+          name: { zh: '總匯三角三文治', en: 'Club Sandwich' },
+          recipe: { zh: '1 隻煎蛋 + 2 塊火腿 + 3 片方包 → 2 件總匯治', en: '1 Egg + 2 Ham + 3 Bread → 2 Club Sandwiches' },
+          product: { id: 'sandwich', zh: '總匯治', en: 'Club Sandwich', unitZh: '件', unitEn: 'pcs', ratio: 2 },
+          reactants: [
+            { id: 'egg', nameZh: '煎蛋', nameEn: 'Egg', unitZh: '隻', unitEn: 'pcs', ratio: 1, color: '#f59e0b', init: 4 },
+            { id: 'ham', nameZh: '火腿', nameEn: 'Ham', unitZh: '塊', unitEn: 'slices', ratio: 2, color: '#f43f5e', init: 6 },
+            { id: 'toast', nameZh: '方包', nameEn: 'Bread', unitZh: '片', unitEn: 'slices', ratio: 3, color: '#b45309', init: 6 }
+          ]
+        },
+        {
+          id: 'boba', group: 'advanced', icon: '🧋',
+          name: { zh: '珍珠奶茶', en: 'Bubble Tea' },
+          recipe: { zh: '2 份茶底 + 1 份鮮奶 + 1 匙珍珠 → 1 杯珍奶', en: '2 Tea + 1 Milk + 1 Pearls → 1 Cup' },
+          product: { id: 'boba', zh: '珍奶', en: 'Bubble Tea', unitZh: '杯', unitEn: 'cups', ratio: 1 },
+          reactants: [
+            { id: 'tea', nameZh: '茶底', nameEn: 'Tea', unitZh: '份', unitEn: 'shots', ratio: 2, color: '#b45309', init: 8 },
+            { id: 'milk', nameZh: '鮮奶', nameEn: 'Milk', unitZh: '份', unitEn: 'shots', ratio: 1, color: '#0284c7', init: 5 },
+            { id: 'pearl', nameZh: '珍珠', nameEn: 'Pearls', unitZh: '匙', unitEn: 'scoops', ratio: 1, color: '#451a03', init: 6 }
+          ]
+        }
+      ];
+
+      const dailyState = {
+        scenarioIdx: 0,
+        counts: [10, 6],
+        chartReactantIdx: 0,
+        showDailyResults: false,
+        playing: false,
+        steppingOne: false,
+        speed: 1,
+        assembledBatches: 0,
+        animProgress: 0,
+        reasonStep: 1,
+        reasonAutoTimer: null
+      };
+
+      const CHEM_REACTIONS = [
+        {
+          id: 'h2_o2',
+          name: { zh: '氫氣與氧氣生成水', en: 'Hydrogen + Oxygen → Water' },
+          eqHtml: '2H<sub>2</sub>(g) + O<sub>2</sub>(g) → 2H<sub>2</sub>O(l)',
+          r1: { sym: 'H2', html: 'H<sub>2</sub>(g)', nameZh: '氫氣', nameEn: 'Hydrogen', coeff: 2, M: 2.0, initMol: 2.7, maxMol: 4.0, color: '#38bdf8' },
+          r2: { sym: 'O2', html: 'O<sub>2</sub>(g)', nameZh: '氧氣', nameEn: 'Oxygen', coeff: 1, M: 32.0, initMol: 0.1, maxMol: 2.0, color: '#ef4444' },
+          p1: { sym: 'H2O', html: 'H<sub>2</sub>O(l)', nameZh: '水', nameEn: 'Water', coeff: 2, M: 18.0, color: '#2563eb' },
+          p2: null,
+          macroType: 'combustion_water'
+        },
+        {
+          id: 'mg_o2',
+          name: { zh: '鎂在空氣中燃燒', en: 'Magnesium + Oxygen → MgO' },
+          eqHtml: '2Mg(s) + O<sub>2</sub>(g) → 2MgO(s)',
+          r1: { sym: 'Mg', html: 'Mg(s)', nameZh: '鎂', nameEn: 'Magnesium', coeff: 2, M: 24.3, initMol: 0.2, maxMol: 1.0, color: '#94a3b8' },
+          r2: { sym: 'O2', html: 'O<sub>2</sub>(g)', nameZh: '氧氣', nameEn: 'Oxygen', coeff: 1, M: 32.0, initMol: 0.15, maxMol: 1.0, color: '#ef4444' },
+          p1: { sym: 'MgO', html: 'MgO(s)', nameZh: '氧化鎂', nameEn: 'Magnesium oxide', coeff: 2, M: 40.3, color: '#f8fafc' },
+          p2: null,
+          macroType: 'solid_gas_crucible'
+        },
+        {
+          id: 'zno_c',
+          name: { zh: '氧化鋅與碳還原反應', en: 'Zinc Oxide + Carbon → Zn + CO₂' },
+          eqHtml: '2ZnO(s) + C(s) → 2Zn(s) + CO<sub>2</sub>(g)',
+          r1: { sym: 'ZnO', html: 'ZnO(s)', nameZh: '氧化鋅', nameEn: 'Zinc oxide', coeff: 2, M: 81.4, initMol: 0.1, maxMol: 1.0, color: '#cbd5e1' },
+          r2: { sym: 'C', html: 'C(s)', nameZh: '碳粉', nameEn: 'Carbon', coeff: 1, M: 12.0, initMol: 0.54, maxMol: 1.0, color: '#334155' },
+          p1: { sym: 'Zn', html: 'Zn(s)', nameZh: '鋅', nameEn: 'Zinc', coeff: 2, M: 65.4, color: '#64748b' },
+          p2: { sym: 'CO2', html: 'CO<sub>2</sub>(g)', nameZh: '二氧化碳', nameEn: 'Carbon dioxide', coeff: 1, M: 44.0, color: '#a855f7' },
+          macroType: 'solid_solid_heat'
+        },
+        {
+          id: 'fe_hcl',
+          name: { zh: '鐵與稀氫氯酸反應', en: 'Iron + Dilute HCl → FeCl₂ + H₂' },
+          eqHtml: 'Fe(s) + 2HCl(aq) → FeCl<sub>2</sub>(aq) + H<sub>2</sub>(g)',
+          r1: { sym: 'Fe', html: 'Fe(s)', nameZh: '鐵', nameEn: 'Iron', coeff: 1, M: 55.8, initMol: 0.5, maxMol: 1.5, color: '#64748b' },
+          r2: { sym: 'HCl', html: 'HCl(aq)', nameZh: '氫氯酸', nameEn: 'Hydrochloric acid', coeff: 2, M: 36.5, initMol: 0.8, maxMol: 2.5, color: '#22c55e' },
+          p1: { sym: 'FeCl2', html: 'FeCl<sub>2</sub>(aq)', nameZh: '氯化鐵(II)', nameEn: 'Iron(II) chloride', coeff: 1, M: 126.8, color: '#4ade80' },
+          p2: { sym: 'H2', html: 'H<sub>2</sub>(g)', nameZh: '氫氣', nameEn: 'Hydrogen gas', coeff: 1, M: 2.0, color: '#38bdf8' },
+          macroType: 'metal_acid_bubbles'
+        }
+      ];
+
+      const chemState = {
+        rxnIdx: 0,
+        inputMode: 'mol',
+        mol1: 2.7,
+        mol2: 0.1,
+        playing: false,
+        speed: 1,
+        zoom: false,
+        stage: 0,
+        progress: 0,
+        particles: [],
+        reasonStep: 1,
+        reasonAutoTimer: null
+      };
+
+      function getCanvasMetrics(canvas) {
+        const rect = canvas.getBoundingClientRect();
+        const w = rect.width > 20 ? rect.width : (canvas.parentElement ? canvas.parentElement.clientWidth : 520) || 520;
+        const h = rect.height > 20 ? rect.height : (canvas.parentElement ? canvas.parentElement.clientHeight : 320) || 320;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      function computeDailyStoich() {
+        const sc = DAILY_SCENARIOS[dailyState.scenarioIdx];
+        const batchesPerReactant = sc.reactants.map((r, i) => Math.floor(dailyState.counts[i] / r.ratio));
+        const maxBatches = Math.min(...batchesPerReactant);
+        const limitingFlags = batchesPerReactant.map((b) => b === maxBatches);
+        const leftovers = sc.reactants.map((r, i) => dailyState.counts[i] - maxBatches * r.ratio);
+        const maxProducts = maxBatches * sc.product.ratio;
+        return { sc, batchesPerReactant, maxBatches, maxProducts, limitingFlags, leftovers };
+      }
+
+      function computeChemStoich() {
+        const rxn = CHEM_REACTIONS[chemState.rxnIdx];
+        const n1 = chemState.mol1;
+        const n2 = chemState.mol2;
+        const b1 = n1 / rxn.r1.coeff;
+        const b2 = n2 / rxn.r2.coeff;
+        const rxnExt = Math.min(b1, b2);
+        let limiting = 'exact';
+        if (Math.abs(b1 - b2) > 1e-4) limiting = b1 < b2 ? 'r1' : 'r2';
+        const rem1 = Math.max(0, n1 - rxnExt * rxn.r1.coeff);
+        const rem2 = Math.max(0, n2 - rxnExt * rxn.r2.coeff);
+        const prod1Mol = rxnExt * rxn.p1.coeff;
+        const prod2Mol = rxn.p2 ? rxnExt * rxn.p2.coeff : 0;
+        return { rxn, n1, n2, b1, b2, rxnExt, limiting, rem1, rem2, prod1Mol, prod2Mol };
+      }
+
+      function applyDeviceMode(mode) {
+        deviceMode = mode;
+        document.body.classList.remove('device-mobile', 'device-tablet', 'device-desktop');
+        document.body.classList.add(`device-${mode}`);
+        document.querySelectorAll('.device-btn').forEach((btn) => {
+          btn.className = btn.dataset.device === mode
+            ? 'device-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm transition cursor-pointer flex items-center gap-1'
+            : 'device-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-white transition cursor-pointer flex items-center gap-1';
+        });
+        setTimeout(() => { if (activeTab === 'daily') drawDailyTrendChart(); }, 60);
+      }
+      document.querySelectorAll('.device-btn').forEach((btn) => btn.addEventListener('click', () => applyDeviceMode(btn.dataset.device)));
+
+      function updateGlobalChrome() {
+        const t = I18N[lang];
+        document.getElementById('hdr-school').textContent = t.school;
+        document.getElementById('hdr-credit').textContent = t.credit;
+        document.getElementById('hdr-title').textContent = t.title;
+        document.getElementById('lang-toggle-label').textContent = t.langBtn;
+        document.querySelectorAll('.dev-lbl-mobile').forEach(el => el.textContent = t.devMobile);
+        document.querySelectorAll('.dev-lbl-tablet').forEach(el => el.textContent = t.devTablet);
+        document.querySelectorAll('.dev-lbl-desktop').forEach(el => el.textContent = t.devDesktop);
+        document.getElementById('tab-label-daily').textContent = t.tabDaily;
+        document.getElementById('tab-label-chem').textContent = t.tabChem;
+        document.querySelectorAll('.bp-btn-text').forEach(el => el.textContent = t.bpBtn);
+        document.querySelectorAll('.reason-trigger-text').forEach(el => el.textContent = t.reasonTrigger);
+        document.getElementById('footer-text').textContent = t.footer;
+
+        if (activeTab === 'daily') renderDailyUI();
+        else renderChemUI();
+        if (enlargeMode) syncEnlargeModalChrome();
+      }
+
+      document.getElementById('lang-toggle').addEventListener('click', () => {
+        lang = lang === 'zh' ? 'en' : 'zh';
+        updateGlobalChrome();
+      });
+
+      document.getElementById('tab-btn-daily').addEventListener('click', () => switchTab('daily'));
+      document.getElementById('tab-btn-chem').addEventListener('click', () => switchTab('chem'));
+
+      function switchTab(tab) {
+        activeTab = tab;
+        const btnD = document.getElementById('tab-btn-daily');
+        const btnC = document.getElementById('tab-btn-chem');
+        if (tab === 'daily') {
+          document.getElementById('section-daily').classList.remove('hidden');
+          document.getElementById('section-chem').classList.add('hidden');
+          btnD.className = 'flex-1 sm:flex-none px-5 py-2 rounded-xl font-bold text-sm sm:text-base transition flex items-center justify-center gap-2 cursor-pointer bg-indigo-600 text-white shadow-md';
+          btnC.className = 'flex-1 sm:flex-none px-5 py-2 rounded-xl font-bold text-sm sm:text-base transition flex items-center justify-center gap-2 cursor-pointer bg-white text-slate-700 border border-slate-300 hover:bg-slate-50';
+          renderDailyUI();
+        } else {
+          document.getElementById('section-daily').classList.add('hidden');
+          document.getElementById('section-chem').classList.remove('hidden');
+          btnC.className = 'flex-1 sm:flex-none px-5 py-2 rounded-xl font-bold text-sm sm:text-base transition flex items-center justify-center gap-2 cursor-pointer bg-indigo-600 text-white shadow-md';
+          btnD.className = 'flex-1 sm:flex-none px-5 py-2 rounded-xl font-bold text-sm sm:text-base transition flex items-center justify-center gap-2 cursor-pointer bg-white text-slate-700 border border-slate-300 hover:bg-slate-50';
+          renderChemUI();
+        }
+      }
+
+      // ======================== STAGE 1: EVERYDAY ANALOGY ========================
+      function stopDailyReasonAuto() {
+        if (dailyState.reasonAutoTimer) {
+          clearInterval(dailyState.reasonAutoTimer);
+          dailyState.reasonAutoTimer = null;
+        }
+      }
+      function startDailyReasonAuto() {
+        stopDailyReasonAuto();
+        dailyState.reasonStep = 1;
+        renderDailyReasoningBoard();
+        dailyState.reasonAutoTimer = setInterval(() => {
+          if (dailyState.reasonStep < 4) {
+            dailyState.reasonStep += 1;
+            renderDailyReasoningBoard();
+          } else {
+            stopDailyReasonAuto();
+            renderDailyReasoningBoard();
+          }
+        }, 1800);
+      }
+
+      function renderDailyUI() {
+        const t = I18N[lang];
+        const { sc, maxBatches, maxProducts, limitingFlags, leftovers } = computeDailyStoich();
+
+        document.getElementById('daily-select-title').textContent = t.dailySelectTitle;
+        document.getElementById('daily-grp-beginner').textContent = t.grpBeginner;
+        document.getElementById('daily-grp-advanced').textContent = t.grpAdvanced;
+        document.getElementById('daily-controls-title').textContent = t.dailyControlsTitle;
+
+        const toggleResBtn = document.getElementById('daily-toggle-results-btn');
+        toggleResBtn.textContent = dailyState.showDailyResults ? t.dailyHideResults : t.dailyShowResults;
+        toggleResBtn.className = dailyState.showDailyResults
+          ? 'text-xs font-extrabold px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-800 text-white shadow-sm transition cursor-pointer'
+          : 'text-xs font-extrabold px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition cursor-pointer';
+
+        document.getElementById('daily-random-btn').textContent = t.dailyRandom;
+        document.getElementById('daily-chart-title').textContent = t.dailyChartTitle;
+        document.getElementById('daily-chart-placeholder-text').textContent = t.dailyChartLocked;
+        document.getElementById('daily-chart-placeholder').classList.toggle('hidden', dailyState.showDailyResults);
+        document.getElementById('daily-chart-hint').textContent = t.dailyChartHint;
+        document.getElementById('daily-canvas-title').textContent = t.dailyCanvasTitle;
+        document.getElementById('daily-play-btn').textContent = dailyState.playing ? t.pause : t.play;
+        document.getElementById('daily-step-btn').textContent = t.stepAssemble;
+        document.getElementById('daily-reset-btn').textContent = t.reset;
+        document.getElementById('btn-enlarge-daily').textContent = t.enlargeBtn;
+        document.getElementById('daily-recipe-badge').textContent = sc.recipe[lang];
+
+        const begWrap = document.getElementById('daily-beginner-btns');
+        const advWrap = document.getElementById('daily-advanced-btns');
+        begWrap.innerHTML = '';
+        advWrap.innerHTML = '';
+        DAILY_SCENARIOS.forEach((s, idx) => {
+          const active = idx === dailyState.scenarioIdx;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = active
+            ? 'p-2.5 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-950 font-bold text-left transition flex items-center gap-2.5 shadow-sm cursor-pointer'
+            : 'p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-left transition flex items-center gap-2.5 cursor-pointer';
+          btn.innerHTML = `<span class="text-2xl">${s.icon}</span><div class="min-w-0"><div class="text-sm font-extrabold truncate">${s.name[lang]}</div><div class="text-[11px] text-slate-500 truncate">${s.recipe[lang]}</div></div>`;
+          btn.addEventListener('click', () => {
+            dailyState.scenarioIdx = idx;
+            dailyState.counts = s.reactants.map(r => r.init);
+            dailyState.chartReactantIdx = 0;
+            dailyState.assembledBatches = 0;
+            dailyState.animProgress = 0;
+            dailyState.playing = false;
+            dailyState.steppingOne = false;
+            stopDailyReasonAuto();
+            dailyState.reasonStep = 1;
+            document.getElementById('daily-excess-banner').classList.add('hidden');
+            renderDailyUI();
+          });
+          (s.group === 'beginner' ? begWrap : advWrap).appendChild(btn);
+        });
+
+        const ctrlWrap = document.getElementById('daily-reactant-controls');
+        ctrlWrap.innerHTML = '';
+        sc.reactants.forEach((r, idx) => {
+          const qty = dailyState.counts[idx], isLim = limitingFlags[idx], rem = leftovers[idx];
+          const name = lang === 'zh' ? r.nameZh : r.nameEn;
+          const unit = lang === 'zh' ? r.unitZh : r.unitEn;
+          let badge = '', borderCls = 'border-slate-200 bg-slate-50/70';
+          if (dailyState.showDailyResults) {
+            if (qty === 0) {
+              badge = `<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">${t.zeroTag}</span>`;
+              borderCls = 'border-rose-300 bg-rose-50/50';
+            } else if (isLim) {
+              badge = `<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">${t.limitingTag}</span>`;
+              borderCls = 'border-rose-300 bg-rose-50/50';
+            } else {
+              badge = `<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">${t.excessTag(rem, unit)}</span>`;
+              borderCls = 'border-sky-200 bg-sky-50/40';
+            }
+          }
+
+          const card = document.createElement('div');
+          card.className = `p-3 rounded-xl border ${borderCls} space-y-2 transition`;
+          card.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-3.5 h-3.5 rounded-full inline-block" style="background:${r.color}"></span>
+                <span class="font-extrabold text-slate-900 text-sm">${name}</span>
+                <span class="text-xs text-slate-500">(${t.ratioNeeded}: ${r.ratio})</span>
+              </div>
+              ${badge}
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" data-idx="${idx}" data-delta="-1" class="daily-adj-btn px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 font-bold text-xs cursor-pointer">-1</button>
+              <input type="range" min="0" max="20" step="1" value="${qty}" data-idx="${idx}" class="daily-slider flex-1" />
+              <button type="button" data-idx="${idx}" data-delta="1" class="daily-adj-btn px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs cursor-pointer">+1</button>
+              <span class="w-16 text-right font-black text-slate-900 text-sm">${qty} <span class="text-xs font-normal text-slate-500">${unit}</span></span>
+            </div>
+          `;
+          ctrlWrap.appendChild(card);
+        });
+
+        ctrlWrap.querySelectorAll('.daily-adj-btn').forEach((btn) => {
+          btn.addEventListener('click', () => handleDailyAdjust(parseInt(btn.dataset.idx, 10), dailyState.counts[parseInt(btn.dataset.idx, 10)] + parseInt(btn.dataset.delta, 10)));
+        });
+        ctrlWrap.querySelectorAll('.daily-slider').forEach((sl) => {
+          sl.addEventListener('input', () => handleDailyAdjust(parseInt(sl.dataset.idx, 10), parseInt(sl.value, 10)));
+        });
+
+        const chartSel = document.getElementById('daily-chart-select');
+        chartSel.innerHTML = '';
+        sc.reactants.forEach((r, idx) => {
+          const opt = document.createElement('option');
+          opt.value = idx;
+          opt.textContent = lang === 'zh' ? r.nameZh : r.nameEn;
+          if (idx === dailyState.chartReactantIdx) opt.selected = true;
+          chartSel.appendChild(opt);
+        });
+
+        drawDailyTrendChart();
+        drawDailySimCanvas();
+        renderDailyReasoningBoard();
+      }
+
+      function handleDailyAdjust(idx, newVal) {
+        const clamped = Math.max(0, Math.min(20, newVal));
+        const prevQty = dailyState.counts[idx];
+        const before = computeDailyStoich();
+        dailyState.counts[idx] = clamped;
+        const after = computeDailyStoich();
+
+        const banner = document.getElementById('daily-excess-banner');
+        if (clamped > prevQty && !before.limitingFlags[idx] && after.maxProducts === before.maxProducts && after.maxProducts > 0) {
+          const r = after.sc.reactants[idx];
+          document.getElementById('daily-excess-banner-text').textContent = I18N[lang].excessBanner(lang === 'zh' ? r.nameZh : r.nameEn);
+          banner.classList.remove('hidden');
+        } else {
+          banner.classList.add('hidden');
+        }
+
+        dailyState.assembledBatches = Math.min(dailyState.assembledBatches, after.maxBatches);
+        dailyState.animProgress = 0;
+        renderDailyUI();
+      }
+
+      function renderDailyReasoningBoard() {
+        const t = I18N[lang];
+        const { sc, batchesPerReactant, maxBatches, maxProducts, limitingFlags, leftovers } = computeDailyStoich();
+        document.getElementById('daily-reason-title').innerHTML = `<span>🧭</span> ${t.dailyReasonTitle}`;
+        document.getElementById('daily-reason-sub').textContent = t.dailyReasonSub;
+        document.getElementById('daily-r-prev').textContent = t.prevStep;
+        document.getElementById('daily-r-next').textContent = t.nextStep;
+        document.getElementById('daily-r-auto').textContent = dailyState.reasonAutoTimer ? t.stopAuto : t.autoPlay;
+
+        const pills = document.getElementById('daily-reason-pills');
+        const labels = lang === 'zh'
+          ? ['1️⃣ 除以每組所需數目', '2️⃣ 比較誰最小（因為...小於...）', '3️⃣ 找出限量物與過量物', '4️⃣ 按比例計算生成物']
+          : ['1️⃣ Divide by Ratio', '2️⃣ Compare (Because < )', '3️⃣ Limiting & Excess', '4️⃣ Product Yield'];
+        pills.innerHTML = '';
+        labels.forEach((lbl, i) => {
+          const s = i + 1;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = dailyState.reasonStep === s
+            ? 'px-3 py-1.5 rounded-full text-xs font-extrabold bg-indigo-600 text-white shadow-sm cursor-pointer'
+            : dailyState.reasonStep > s
+              ? 'px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 cursor-pointer'
+              : 'px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-500 cursor-pointer';
+          b.textContent = lbl;
+          b.addEventListener('click', () => { stopDailyReasonAuto(); dailyState.reasonStep = s; renderDailyReasoningBoard(); });
+          pills.appendChild(b);
+        });
+
+        const content = document.getElementById('daily-reason-content');
+        content.innerHTML = '';
+        const step = dailyState.reasonStep;
+
+        if (step >= 1) {
+          const cards = sc.reactants.map((r, i) => {
+            const name = lang === 'zh' ? r.nameZh : r.nameEn;
+            return `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs font-bold text-slate-500">${name}</div>
+              <div class="text-sm sm:text-base font-black text-slate-900 mt-1">${dailyState.counts[i]} ÷ ${r.ratio} = <span class="text-indigo-700">${(dailyState.counts[i] / r.ratio).toFixed(2).replace(/\.00$/, '')}</span> ${lang === 'zh' ? '組' : 'batches'}</div>
+            </div>`;
+          }).join('');
+          content.innerHTML += `<div class="p-3.5 rounded-xl bg-white border border-indigo-100 step-pop">
+            <div class="text-xs font-extrabold text-indigo-700 mb-2">${lang === 'zh' ? '第一步：將現有反應物數量 ÷ 每組所需係數（切勿只看誰的數量少！）' : 'Step 1: Divide available quantity by required ratio'}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-${sc.reactants.length} gap-2.5">${cards}</div>
+          </div>`;
+        }
+
+        if (step >= 2) {
+          const sorted = sc.reactants.map((r, i) => ({
+            name: lang === 'zh' ? r.nameZh : r.nameEn,
+            val: dailyState.counts[i] / r.ratio,
+            str: (dailyState.counts[i] / r.ratio).toFixed(2).replace(/\.00$/, ''),
+            isLim: limitingFlags[i]
+          })).sort((a, b) => a.val - b.val);
+          const compStr = sorted.map(s => `<span class="px-2 py-0.5 rounded ${s.isLim ? 'bg-rose-100 text-rose-800 font-black' : 'bg-slate-100 text-slate-700 font-bold'}">${s.name} (${s.str})</span>`).join(' &lt; ');
+          content.innerHTML += `<div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-300 step-pop">
+            <div class="text-xs font-extrabold text-amber-900 mb-1.5">${lang === 'zh' ? '第二步：鬥細比較（因為 ... 小於 ...）' : 'Step 2: Compare Batch Capacities'}</div>
+            <div class="text-sm sm:text-base font-bold text-slate-900 flex flex-wrap items-center gap-2">${lang === 'zh' ? '因為：' : 'Because: '} ${compStr}</div>
+          </div>`;
+        }
+
+        if (step >= 3) {
+          const limNames = sc.reactants.filter((_, i) => limitingFlags[i]).map(r => lang === 'zh' ? r.nameZh : r.nameEn);
+          const excParts = sc.reactants.filter((_, i) => !limitingFlags[i]).map((r) => {
+            const origIdx = sc.reactants.indexOf(r);
+            return `${lang === 'zh' ? r.nameZh : r.nameEn} (${lang === 'zh' ? '剩餘' : 'left'} ${leftovers[origIdx]} ${lang === 'zh' ? r.unitZh : r.unitEn})`;
+          });
+          content.innerHTML += `<div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-300 step-pop">
+            <div class="text-xs font-extrabold text-rose-800 mb-1">${lang === 'zh' ? '第三步：所以得出限量物與過量物' : 'Step 3: Identify Limiting & Excess Reactants'}</div>
+            <div class="text-sm sm:text-base font-black text-rose-900">
+              ${lang === 'zh' ? '所以，限量反應物是：' : 'Therefore, Limiting Reactant = '} <span class="underline decoration-2">${limNames.join('、')}</span>
+              ${excParts.length ? `<span class="text-sky-800 font-bold ml-2">｜ ${lang === 'zh' ? '過量物：' : 'Excess: '} ${excParts.join('、')}</span>` : ''}
+            </div>
+          </div>`;
+        }
+
+        if (step >= 4) {
+          const limIdx = limitingFlags.findIndex(Boolean);
+          const limR = sc.reactants[limIdx >= 0 ? limIdx : 0];
+          const pName = lang === 'zh' ? sc.product.zh : sc.product.en;
+          const pUnit = lang === 'zh' ? sc.product.unitZh : sc.product.unitEn;
+          content.innerHTML += `<div class="p-3.5 rounded-xl bg-emerald-50 border-2 border-emerald-400 step-pop">
+            <div class="text-xs font-extrabold text-emerald-800 mb-1">${lang === 'zh' ? '第四步：只用「限量物」按係數比例計算生成物' : 'Step 4: Calculate Product Yield from Limiting Reactant Only'}</div>
+            <div class="text-sm sm:text-base font-black text-emerald-950">
+              ${lang === 'zh' ? `可完成 ${maxBatches} 組 × 每組生成 ${sc.product.ratio} ${pUnit} ${pName} ＝ ` : `${maxBatches} batches × ${sc.product.ratio} ${pUnit} = `}
+              <span class="text-xl text-emerald-700">${maxProducts} ${pUnit} ${pName}</span>
+            </div>
+            <div class="text-xs font-semibold text-emerald-800 mt-1">${lang === 'zh' ? `（比例：${limR.nameZh} : ${pName} = ${limR.ratio} : ${sc.product.ratio}）` : `(Ratio: ${limR.nameEn} : ${pName} = ${limR.ratio} : ${sc.product.ratio})`}</div>
+          </div>`;
+        }
+      }
+
+      // ======================== STAGE 1 CANVAS DRAWING ========================
+      function drawDailyItemIcon(ctx, id, x, y, scale = 1.45) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(scale, scale);
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+
+        if (id === 'bun') {
+          const g = ctx.createLinearGradient(0, -10, 0, 8);
+          g.addColorStop(0, '#fbbf24'); g.addColorStop(1, '#d97706');
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(0, 3, 12, Math.PI, 0); ctx.closePath(); ctx.fill();
+          ctx.strokeStyle = '#92400e'; ctx.lineWidth = 1.4; ctx.stroke();
+          ctx.fillStyle = '#fef3c7';
+          [[-4, -2], [1, -4], [5, -1]].forEach(([sx, sy]) => { ctx.beginPath(); ctx.ellipse(sx, sy, 1.3, 0.8, 0.4, 0, Math.PI * 2); ctx.fill(); });
+        } else if (id === 'patty') {
+          const g = ctx.createLinearGradient(0, -4, 0, 4);
+          g.addColorStop(0, '#9a3412'); g.addColorStop(1, '#451a03');
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.roundRect(-12, -4, 24, 8, 4); ctx.fill();
+          ctx.strokeStyle = '#451a03'; ctx.lineWidth = 1.2; ctx.stroke();
+        } else if (id === 'burger') {
+          ctx.fillStyle = '#d97706'; ctx.beginPath(); ctx.roundRect(-12, 4, 24, 5, 2.5); ctx.fill();
+          ctx.fillStyle = '#22c55e'; ctx.fillRect(-13, 2, 26, 2.5);
+          ctx.fillStyle = '#7c2d12'; ctx.beginPath(); ctx.roundRect(-12, -2, 24, 5, 2.5); ctx.fill();
+          ctx.fillStyle = '#facc15'; ctx.fillRect(-11, -3.5, 22, 2);
+          ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(0, -3, 12, Math.PI, 0); ctx.closePath(); ctx.fill();
+        } else if (id === 'toast') {
+          ctx.fillStyle = '#fef3c7'; ctx.strokeStyle = '#b45309'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.roundRect(-10, -10, 20, 20, 4); ctx.fill(); ctx.stroke();
+        } else if (id === 'ham') {
+          ctx.fillStyle = '#fb7185'; ctx.strokeStyle = '#e11d48'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.ellipse(0, 0, 12, 7, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        } else if (id === 'egg') {
+          ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.ellipse(0, 0, 12, 9, 0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(1, 0, 4.8, 0, Math.PI * 2); ctx.fill();
+        } else if (id === 'sandwich') {
+          ctx.fillStyle = '#fef3c7'; ctx.strokeStyle = '#b45309'; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.moveTo(-12, 9); ctx.lineTo(12, 9); ctx.lineTo(0, -11); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#f43f5e'; ctx.fillRect(-6, 1, 12, 3);
+          ctx.fillStyle = '#facc15'; ctx.fillRect(-5, -2, 10, 2.5);
+        } else if (id === 'pen') {
+          ctx.rotate(-0.45);
+          ctx.fillStyle = '#3b82f6'; ctx.fillRect(-12, -2.5, 20, 5);
+          ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.moveTo(8, -2.5); ctx.lineTo(14, 0); ctx.lineTo(8, 2.5); ctx.closePath(); ctx.fill();
+        } else if (id === 'notebook') {
+          ctx.fillStyle = '#10b981'; ctx.strokeStyle = '#065f46'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.roundRect(-9, -11, 18, 22, 2.5); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#ffffff'; ctx.fillRect(-5, -6, 10, 4);
+        } else if (id === 'pack') {
+          ctx.fillStyle = '#10b981'; ctx.beginPath(); ctx.roundRect(-10, -9, 17, 19, 3); ctx.fill();
+          ctx.fillStyle = '#2563eb'; ctx.fillRect(-13, -11, 4, 18);
+          ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(8, 7, 5, 0, Math.PI * 2); ctx.fill();
+        } else if (id === 'wheel') {
+          ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(0, 0, 9.5, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.arc(0, 0, 3, 0, Math.PI * 2); ctx.fill();
+        } else if (id === 'frame') {
+          ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(-11, 6); ctx.lineTo(0, -6); ctx.lineTo(10, 6); ctx.moveTo(-3, -6); ctx.lineTo(7, -6); ctx.stroke();
+        } else if (id === 'pedal') {
+          ctx.fillStyle = '#059669'; ctx.beginPath(); ctx.roundRect(-8, -3.5, 16, 7, 2); ctx.fill();
+        } else if (id === 'tricycle') {
+          ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2.4;
+          ctx.beginPath(); ctx.arc(-9, 6, 5.5, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.arc(9, 6, 5.5, 0, Math.PI * 2); ctx.stroke();
+          ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.moveTo(-9, 6); ctx.lineTo(0, -4); ctx.lineTo(9, 6); ctx.moveTo(0, -4); ctx.lineTo(-2, -10); ctx.stroke();
+        } else if (id === 'tea') {
+          ctx.fillStyle = '#b45309'; ctx.beginPath(); ctx.roundRect(-8, -8, 16, 17, 3); ctx.fill();
+        } else if (id === 'milk') {
+          ctx.fillStyle = '#e0f2fe'; ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.roundRect(-7, -9, 14, 18, 2.5); ctx.fill(); ctx.stroke();
+        } else if (id === 'pearl') {
+          ctx.fillStyle = '#451a03';
+          [[-5, 2], [4, 3], [0, -4], [-4, -5], [5, -4]].forEach(([px, py]) => { ctx.beginPath(); ctx.arc(px, py, 3, 0, Math.PI * 2); ctx.fill(); });
+        } else if (id === 'boba') {
+          ctx.fillStyle = '#fed7aa'; ctx.strokeStyle = '#9a3412'; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(-8, -9); ctx.lineTo(8, -9); ctx.lineTo(6, 10); ctx.lineTo(-6, 10); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#451a03';
+          [[-3, 6], [2, 6], [0, 3]].forEach(([px, py]) => { ctx.beginPath(); ctx.arc(px, py, 2, 0, Math.PI * 2); ctx.fill(); });
+          ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.moveTo(2, -9); ctx.lineTo(5, -15); ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawDailySimCanvas(targetCanvasId = 'daily-sim-canvas') {
+        const canvas = document.getElementById(targetCanvasId);
+        if (!canvas) return;
+        const { ctx, w, h } = getCanvasMetrics(canvas);
+        const t = I18N[lang];
+        const { sc, maxBatches, maxProducts } = computeDailyStoich();
+        const isModal = targetCanvasId === 'modal-daily-canvas';
+        const isNarrow = w < 440;
+        const iconScale = isModal
+          ? Math.min(3.2, Math.max(2.0, w / 360))
+          : (isNarrow ? 1.55 : Math.min(2.35, Math.max(1.75, w / 310)));
+
+        ctx.clearRect(0, 0, w, h);
+        const z1W = w * 0.36, z2W = w * 0.28, z3X = z1W + z2W;
+
+        ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, z1W, h);
+        ctx.fillStyle = '#eef2ff'; ctx.fillRect(z1W, 0, z2W, h);
+        ctx.fillStyle = '#ecfdf5'; ctx.fillRect(z3X, 0, w - z3X, h * 0.62);
+        ctx.fillStyle = '#f0f9ff'; ctx.fillRect(z3X, h * 0.62, w - z3X, h * 0.38);
+
+        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(z1W, 0); ctx.lineTo(z1W, h); ctx.moveTo(z3X, 0); ctx.lineTo(z3X, h); ctx.moveTo(z3X, h * 0.62); ctx.lineTo(w, h * 0.62); ctx.stroke();
+
+        const hdrSize = isModal ? (isNarrow ? 16 : 26) : (isNarrow ? 13 : 18);
+        const hdrY = isModal ? 34 : 24;
+        ctx.fillStyle = '#334155'; ctx.font = `900 ${hdrSize}px Inter, Noto Sans TC`; ctx.textAlign = 'center';
+        ctx.fillText(t.supplyZone, z1W / 2, hdrY);
+        ctx.fillStyle = '#4338ca'; ctx.fillText(t.assemblyZone, z1W + z2W / 2, hdrY);
+
+        const hasStarted = dailyState.assembledBatches > 0 || dailyState.animProgress > 0 || dailyState.playing || dailyState.steppingOne;
+        ctx.fillStyle = '#047857';
+        ctx.fillText(hasStarted ? `${t.productZone} (${dailyState.assembledBatches * sc.product.ratio}/${maxProducts})` : t.productZone, z3X + (w - z3X) / 2, hdrY);
+        ctx.fillStyle = '#0369a1';
+        ctx.fillText(t.leftoverZone, z3X + (w - z3X) / 2, h * 0.62 + hdrY);
+
+        const rowH = (h - (hdrY + 18)) / sc.reactants.length;
+        const stepX = Math.max(28, Math.round(24 * iconScale));
+        const stepY = Math.max(26, Math.round(21 * iconScale));
+        const lblSize = isModal ? (isNarrow ? 15 : 22) : (isNarrow ? 12 : 16);
+
+        sc.reactants.forEach((r, rIdx) => {
+          const used = dailyState.assembledBatches * r.ratio;
+          const remaining = Math.max(0, dailyState.counts[rIdx] - used);
+          const baseY = hdrY + 20 + rIdx * rowH;
+          ctx.fillStyle = '#0f172a'; ctx.font = `800 ${lblSize}px Inter, Noto Sans TC`; ctx.textAlign = 'left';
+          ctx.fillText(`${lang === 'zh' ? r.nameZh : r.nameEn}: ${remaining}`, 12, baseY + 6);
+
+          const cols = Math.max(2, Math.floor((z1W - 24) / stepX));
+          const maxRows = Math.max(1, Math.floor((rowH - 26) / stepY));
+          const maxShow = Math.min(remaining, cols * maxRows);
+          for (let i = 0; i < maxShow; i++) {
+            const c = i % cols, rw = Math.floor(i / cols);
+            drawDailyItemIcon(ctx, r.id, 12 + stepX / 2 + c * stepX, baseY + 26 + rw * stepY, iconScale * 0.85);
+          }
+        });
+
+        const cx = z1W + z2W / 2, cy = h / 2 + 12;
+        const boxW = Math.max(80, z2W - 24), boxH = isModal ? 120 : 96;
+        ctx.fillStyle = '#c7d2fe'; ctx.strokeStyle = '#6366f1'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.roundRect(cx - boxW / 2, cy - boxH / 2, boxW, boxH, 16); ctx.fill(); ctx.stroke();
+
+        if (dailyState.animProgress > 0) {
+          const p = dailyState.animProgress;
+          if (p < 0.65) {
+            const subP = p / 0.65;
+            sc.reactants.forEach((r, rIdx) => {
+              const yOff = (rIdx - (sc.reactants.length - 1) / 2) * (isModal ? 44 : 32);
+              drawDailyItemIcon(ctx, r.id, z1W + 10 + (cx - z1W - 10) * subP, cy + yOff, iconScale * 0.95);
+            });
+          } else {
+            const subP = (p - 0.65) / 0.35;
+            drawDailyItemIcon(ctx, sc.product.id, cx + (z3X - cx + 24) * subP, cy, iconScale * 1.15);
+          }
+        } else {
+          ctx.fillStyle = '#3730a3'; ctx.font = `900 ${isModal ? 22 : (isNarrow ? 12 : 16)}px Inter, Noto Sans TC`; ctx.textAlign = 'center';
+          ctx.fillText(dailyState.assembledBatches >= maxBatches && maxBatches > 0 ? '✅ Complete!' : (lang === 'zh' ? '按「播放」開始' : 'Press Play'), cx, cy + 6);
+        }
+
+        const prodCols = Math.max(2, Math.floor((w - z3X - 24) / stepX));
+        const prodMaxRows = Math.max(1, Math.floor((h * 0.62 - hdrY - 24) / stepY));
+        const prodShow = Math.min(dailyState.assembledBatches * sc.product.ratio, prodCols * prodMaxRows);
+        for (let i = 0; i < prodShow; i++) {
+          const c = i % prodCols, rw = Math.floor(i / prodCols);
+          drawDailyItemIcon(ctx, sc.product.id, z3X + 12 + stepX / 2 + c * stepX, hdrY + 28 + rw * stepY, iconScale * 0.9);
+        }
+
+        if (dailyState.assembledBatches >= maxBatches && maxBatches > 0) {
+          let lx = z3X + 12 + stepX / 2;
+          sc.reactants.forEach((r, rIdx) => {
+            const rem = dailyState.counts[rIdx] - maxBatches * r.ratio;
+            for (let i = 0; i < Math.min(rem, 6); i++) {
+              if (lx < w - 16) {
+                drawDailyItemIcon(ctx, r.id, lx, h * 0.62 + hdrY + 34, iconScale * 0.78);
+                lx += stepX * 0.9;
+              }
+            }
+          });
+        }
+      }
+
+      function drawDailyTrendChart() {
+        const canvas = document.getElementById('daily-trend-canvas');
+        if (!canvas) return;
+        const { ctx, w, h } = getCanvasMetrics(canvas);
+        const sc = DAILY_SCENARIOS[dailyState.scenarioIdx];
+        const idx = dailyState.chartReactantIdx;
+        const r = sc.reactants[idx];
+
+        ctx.clearRect(0, 0, w, h);
+        const padL = 34, padR = 14, padT = 14, padB = 22;
+        const cw = w - padL - padR, ch = h - padT - padB;
+        const otherBatches = sc.reactants.filter((_, i) => i !== idx).map((o, k) => {
+          const origI = i_map(sc.reactants, idx, k);
+          return Math.floor(dailyState.counts[origI] / o.ratio);
+        });
+        const otherCap = otherBatches.length ? Math.min(...otherBatches) : 10;
+        const maxProdY = Math.max(4, Math.min(Math.floor(20 / r.ratio), otherCap) * sc.product.ratio + 2);
+        const plateauStartX = otherCap * r.ratio;
+
+        if (plateauStartX <= 20) {
+          const px = padL + (plateauStartX / 20) * cw;
+          ctx.fillStyle = 'rgba(14, 165, 233, 0.12)';
+          ctx.fillRect(px, padT, padL + cw - px, ch);
+          ctx.fillStyle = '#0369a1'; ctx.font = '700 10px Inter, Noto Sans TC';
+          ctx.fillText(lang === 'zh' ? '過量平台區' : 'Excess Plateau', Math.min(px + 6, w - 70), padT + 14);
+        }
+
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + ch); ctx.lineTo(padL + cw, padT + ch); ctx.stroke();
+
+        ctx.strokeStyle = '#4f46e5'; ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        for (let q = 0; q <= 20; q++) {
+          const prod = Math.min(Math.floor(q / r.ratio), otherCap) * sc.product.ratio;
+          const x = padL + (q / 20) * cw, y = padT + ch - (prod / maxProdY) * ch;
+          if (q === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        const curQ = dailyState.counts[idx];
+        const curProd = Math.min(Math.floor(curQ / r.ratio), otherCap) * sc.product.ratio;
+        const cx = padL + (curQ / 20) * cw, cy = padT + ch - (curProd / maxProdY) * ch;
+        ctx.fillStyle = '#e11d48'; ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI * 2); ctx.fill();
+      }
+      function i_map(arr, skipIdx, k) {
+        let c = 0;
+        for (let i = 0; i < arr.length; i++) {
+          if (i === skipIdx) continue;
+          if (c === k) return i;
+          c++;
+        }
+        return 0;
+      }
+
+      // ======================== STAGE 2: HKDSE CHEMISTRY ========================
+      function stopChemReasonAuto() {
+        if (chemState.reasonAutoTimer) {
+          clearInterval(chemState.reasonAutoTimer);
+          chemState.reasonAutoTimer = null;
+        }
+      }
+      function startChemReasonAuto() {
+        stopChemReasonAuto();
+        chemState.reasonStep = chemState.inputMode === 'mass' ? 0 : 1;
+        renderChemReasoningBoard();
+        chemState.reasonAutoTimer = setInterval(() => {
+          const maxS = chemState.inputMode === 'mass' ? 5 : 4;
+          if (chemState.reasonStep < maxS) {
+            chemState.reasonStep += 1;
+            renderChemReasoningBoard();
+          } else {
+            stopChemReasonAuto();
+            renderChemReasoningBoard();
+          }
+        }, 1900);
+      }
+
+      function initChemParticles() {
+        const st = computeChemStoich();
+        const scale = 12;
+        const c1 = Math.max(2, Math.min(28, Math.round(st.n1 * scale)));
+        const c2 = Math.max(2, Math.min(28, Math.round(st.n2 * scale)));
+        chemState.particles = [];
+        const addP = (type, color, label, rad, count) => {
+          for (let i = 0; i < count; i++) {
+            chemState.particles.push({
+              type, color, label, rad,
+              x: 0.1 + Math.random() * 0.8, y: 0.12 + Math.random() * 0.76,
+              vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25,
+              rxnOrder: i / Math.max(1, count)
+            });
+          }
+        };
+        addP('r1', st.rxn.r1.color, st.rxn.r1.sym, 11, c1);
+        addP('r2', st.rxn.r2.color, st.rxn.r2.sym, 11, c2);
+      }
+
+      function renderChemUI() {
+        const t = I18N[lang];
+        const st = computeChemStoich();
+        document.getElementById('chem-select-title').textContent = t.chemSelectTitle;
+        document.getElementById('mode-mol-btn').textContent = t.modeMol;
+        document.getElementById('mode-mass-btn').textContent = t.modeMass;
+        document.getElementById('preset-label').textContent = t.presetLabel;
+        document.getElementById('preset-ex1216').innerHTML = t.presetEx1216;
+        document.getElementById('preset-ps123').innerHTML = t.presetPs123;
+        document.getElementById('preset-fe').innerHTML = t.presetFe;
+        document.getElementById('chem-ram-display').textContent = t.ramDisplay;
+        document.getElementById('chem-play-btn').textContent = chemState.playing ? t.pause : t.startRxn;
+        document.getElementById('chem-step-btn').textContent = t.stepDemo;
+        document.getElementById('chem-reset-btn').textContent = t.reset;
+        document.getElementById('chem-zoom-btn').textContent = chemState.zoom ? t.zoomOn : t.zoomOff;
+        document.getElementById('micro-zoom-badge').classList.toggle('hidden', !chemState.zoom);
+        document.getElementById('micro-zoom-badge').textContent = t.zoomBadge;
+        document.getElementById('macro-title').innerHTML = `<span>🧪</span> ${t.macroTitle}`;
+        document.getElementById('micro-title').innerHTML = `<span>🔬</span> ${t.microTitle}`;
+        document.getElementById('btn-enlarge-macro').textContent = t.enlargeBtn;
+        document.getElementById('btn-enlarge-micro').textContent = t.enlargeBtn;
+        document.getElementById('btn-enlarge-chem-dual').textContent = t.enlargeDual;
+        document.getElementById('chem-stage-pill').textContent = t.stages[chemState.stage];
+        document.getElementById('chem-equation-display').innerHTML = st.rxn.eqHtml;
+
+        document.getElementById('mode-mol-btn').className = chemState.inputMode === 'mol'
+          ? 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm cursor-pointer'
+          : 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-700 hover:bg-white cursor-pointer';
+        document.getElementById('mode-mass-btn').className = chemState.inputMode === 'mass'
+          ? 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm cursor-pointer'
+          : 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-700 hover:bg-white cursor-pointer';
+
+        const rWrap = document.getElementById('chem-reaction-btns');
+        rWrap.innerHTML = '';
+        CHEM_REACTIONS.forEach((rx, idx) => {
+          const active = idx === chemState.rxnIdx;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = active
+            ? 'p-2.5 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-950 text-left transition shadow-sm cursor-pointer'
+            : 'p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-left transition cursor-pointer';
+          btn.innerHTML = `<div class="text-xs font-extrabold">${rx.name[lang]}</div><div class="text-[11px] font-bold text-indigo-700 mt-0.5">${rx.eqHtml}</div>`;
+          btn.addEventListener('click', () => {
+            chemState.rxnIdx = idx;
+            chemState.mol1 = rx.r1.initMol;
+            chemState.mol2 = rx.r2.initMol;
+            chemState.progress = 0;
+            chemState.stage = 0;
+            chemState.playing = false;
+            stopChemReasonAuto();
+            chemState.reasonStep = chemState.inputMode === 'mass' ? 0 : 1;
+            initChemParticles();
+            renderChemUI();
+          });
+          rWrap.appendChild(btn);
+        });
+
+        const inWrap = document.getElementById('chem-reactant-inputs');
+        inWrap.innerHTML = '';
+        [
+          { key: 'r1', r: st.rxn.r1, mol: st.n1, isLim: st.limiting === 'r1', rem: st.rem1 },
+          { key: 'r2', r: st.rxn.r2, mol: st.n2, isLim: st.limiting === 'r2', rem: st.rem2 }
+        ].forEach((item) => {
+          const isMass = chemState.inputMode === 'mass';
+          const val = isMass ? +(item.mol * item.r.M).toFixed(2) : +item.mol.toFixed(2);
+          const maxVal = isMass ? +(item.r.maxMol * item.r.M).toFixed(1) : item.r.maxMol;
+          const step = isMass ? 0.1 : 0.05;
+          const unit = isMass ? 'g' : 'mol';
+          const name = lang === 'zh' ? item.r.nameZh : item.r.nameEn;
+          const badge = st.limiting === 'exact'
+            ? `<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">${lang === 'zh' ? '完全反應' : 'Exact'}</span>`
+            : item.isLim
+              ? `<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">${t.limitingTag}</span>`
+              : `<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">${t.excessTag(item.rem.toFixed(2), 'mol')}</span>`;
+
+          const card = document.createElement('div');
+          card.className = `p-3.5 rounded-xl border ${item.isLim ? 'border-rose-300 bg-rose-50/40' : 'border-slate-200 bg-slate-50/60'} space-y-2`;
+          card.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-3.5 h-3.5 rounded-full" style="background:${item.r.color}"></span>
+                <span class="font-extrabold text-slate-900 text-sm">${item.r.html} (${name})</span>
+              </div>
+              ${badge}
+            </div>
+            <div class="flex items-center gap-2.5">
+              <input type="range" min="0" max="${maxVal}" step="${step}" value="${val}" data-key="${item.key}" class="chem-slider flex-1" />
+              <span class="w-24 text-right font-black text-slate-900 text-sm">${val} <span class="text-xs font-normal text-slate-500">${unit}</span></span>
+            </div>
+            <div class="text-[11px] text-slate-500 font-semibold">
+              ${lang === 'zh' ? '摩爾質量' : 'Molar mass'}: ${item.r.M.toFixed(1)} g mol⁻¹ | ${lang === 'zh' ? '摩爾數' : 'Moles'}: ${item.mol.toFixed(3)} mol
+            </div>
+          `;
+          inWrap.appendChild(card);
+        });
+
+        inWrap.querySelectorAll('.chem-slider').forEach((sl) => {
+          sl.addEventListener('input', () => {
+            const v = parseFloat(sl.value);
+            const r = sl.dataset.key === 'r1' ? st.rxn.r1 : st.rxn.r2;
+            const molVal = chemState.inputMode === 'mass' ? v / r.M : v;
+            if (sl.dataset.key === 'r1') chemState.mol1 = molVal; else chemState.mol2 = molVal;
+            chemState.progress = 0; chemState.stage = 0; chemState.playing = false;
+            initChemParticles(); renderChemUI();
+          });
+        });
+
+        const leg = document.getElementById('micro-legend');
+        leg.innerHTML = `
+          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full inline-block" style="background:${st.rxn.r1.color}"></span>${st.rxn.r1.html}</span>
+          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full inline-block" style="background:${st.rxn.r2.color}"></span>${st.rxn.r2.html}</span>
+          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full inline-block" style="background:${st.rxn.p1.color}"></span>${st.rxn.p1.html}</span>
+        `;
+
+        updateMacroReadouts();
+        drawChemMacroCanvas(performance.now() / 1000);
+        drawChemMicroCanvas(0.016);
+        renderChemReasoningBoard();
+      }
+
+      function updateMacroReadouts() {
+        const st = computeChemStoich();
+        const p = chemState.progress;
+        const r1Cur = Math.max(0, st.n1 - st.rxnExt * st.rxn.r1.coeff * p);
+        const r2Cur = Math.max(0, st.n2 - st.rxnExt * st.rxn.r2.coeff * p);
+        const p1Cur = st.prod1Mol * p;
+        document.getElementById('macro-readouts').innerHTML = `
+          <div class="p-2 rounded-lg bg-slate-50 border border-slate-200 text-center">
+            <div class="text-[11px] font-bold text-slate-500">${st.rxn.r1.html}</div>
+            <div class="text-sm font-black text-slate-900">${r1Cur.toFixed(2)} mol</div>
+          </div>
+          <div class="p-2 rounded-lg bg-slate-50 border border-slate-200 text-center">
+            <div class="text-[11px] font-bold text-slate-500">${st.rxn.r2.html}</div>
+            <div class="text-sm font-black text-slate-900">${r2Cur.toFixed(2)} mol</div>
+          </div>
+          <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200 text-center">
+            <div class="text-[11px] font-bold text-emerald-700">${st.rxn.p1.html}</div>
+            <div class="text-sm font-black text-emerald-900">${p1Cur.toFixed(2)} mol</div>
+          </div>
+        `;
+      }
+
+      function renderChemReasoningBoard() {
+        const t = I18N[lang];
+        const st = computeChemStoich();
+        const isMass = chemState.inputMode === 'mass';
+        document.getElementById('chem-reason-title').innerHTML = `<span>🧭</span> ${t.chemReasonTitle}`;
+        document.getElementById('chem-reason-sub').textContent = t.chemReasonSub;
+        document.getElementById('chem-r-prev').textContent = t.prevStep;
+        document.getElementById('chem-r-next').textContent = t.nextStep;
+        document.getElementById('chem-r-auto').textContent = chemState.reasonAutoTimer ? t.stopAuto : t.autoPlay;
+
+        const stepsList = isMass
+          ? ['0️⃣ 質量換算摩爾數', '1️⃣ 除以方程式係數', '2️⃣ 因為...小於...', '3️⃣ 找出限量與過量物', '4️⃣ 摩爾比求生成物', '5️⃣ 換算生成物質量 (g)']
+          : ['1️⃣ 除以方程式係數', '2️⃣ 因為...小於...', '3️⃣ 找出限量與過量物', '4️⃣ 摩爾比求生成物'];
+
+        const pills = document.getElementById('chem-reason-pills');
+        pills.innerHTML = '';
+        stepsList.forEach((lbl, i) => {
+          const s = isMass ? i : i + 1;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = chemState.reasonStep === s
+            ? 'px-3 py-1.5 rounded-full text-xs font-extrabold bg-indigo-600 text-white shadow-sm cursor-pointer'
+            : chemState.reasonStep > s
+              ? 'px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 cursor-pointer'
+              : 'px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-500 cursor-pointer';
+          b.textContent = lbl;
+          b.addEventListener('click', () => { stopChemReasonAuto(); chemState.reasonStep = s; renderChemReasoningBoard(); });
+          pills.appendChild(b);
+        });
+
+        const content = document.getElementById('chem-reason-content');
+        content.innerHTML = '';
+        const step = chemState.reasonStep;
+
+        if (isMass && step >= 0) {
+          content.innerHTML += `<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 step-pop">
+            <div class="text-xs font-extrabold text-slate-700 mb-1.5">步驟 0：先將反應物質量 (g) 換算為摩爾數 (mol)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm font-bold">
+              <div>${st.rxn.r1.html} 摩爾數 = ${(st.n1 * st.rxn.r1.M).toFixed(2)} ÷ ${st.rxn.r1.M.toFixed(1)} = <span class="text-indigo-700">${st.n1.toFixed(3)} mol</span></div>
+              <div>${st.rxn.r2.html} 摩爾數 = ${(st.n2 * st.rxn.r2.M).toFixed(2)} ÷ ${st.rxn.r2.M.toFixed(1)} = <span class="text-indigo-700">${st.n2.toFixed(3)} mol</span></div>
+            </div>
+          </div>`;
+        }
+
+        if (step >= 1) {
+          content.innerHTML += `<div class="p-3.5 rounded-xl bg-white border border-indigo-100 step-pop">
+            <div class="text-xs font-extrabold text-indigo-700 mb-1.5">步驟 1：將摩爾數 ÷ 平衡化學方程式的係數（找出可進行反應的組數）</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm font-black">
+              <div>${st.rxn.r1.html}: ${st.n1.toFixed(3)} ÷ ${st.rxn.r1.coeff} = <span class="text-indigo-700">${st.b1.toFixed(3)}</span></div>
+              <div>${st.rxn.r2.html}: ${st.n2.toFixed(3)} ÷ ${st.rxn.r2.coeff} = <span class="text-indigo-700">${st.b2.toFixed(3)}</span></div>
+            </div>
+          </div>`;
+        }
+
+        if (step >= 2) {
+          const cmp = st.limiting === 'exact'
+            ? `${st.rxn.r1.html} (${st.b1.toFixed(3)}) = ${st.rxn.r2.html} (${st.b2.toFixed(3)})`
+            : st.limiting === 'r1'
+              ? `<span class="text-rose-700 font-black">${st.rxn.r1.html} (${st.b1.toFixed(3)})</span> &lt; ${st.rxn.r2.html} (${st.b2.toFixed(3)})`
+              : `<span class="text-rose-700 font-black">${st.rxn.r2.html} (${st.b2.toFixed(3)})</span> &lt; ${st.rxn.r1.html} (${st.b1.toFixed(3)})`;
+          content.innerHTML += `<div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-300 step-pop">
+            <div class="text-xs font-extrabold text-amber-900 mb-1">步驟 2：鬥細比較（因為 ... 小於 ...）</div>
+            <div class="text-sm sm:text-base font-bold text-slate-900">因為：${cmp}</div>
+          </div>`;
+        }
+
+        if (step >= 3) {
+          const limObj = st.limiting === 'r1' ? st.rxn.r1 : st.limiting === 'r2' ? st.rxn.r2 : null;
+          const excObj = st.limiting === 'r1' ? st.rxn.r2 : st.limiting === 'r2' ? st.rxn.r1 : null;
+          const remVal = st.limiting === 'r1' ? st.rem2 : st.rem1;
+          content.innerHTML += `<div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-300 step-pop">
+            <div class="text-xs font-extrabold text-rose-800 mb-1">步驟 3：所以得出限量反應物與過量反應物</div>
+            <div class="text-sm sm:text-base font-black text-rose-900">
+              ${limObj ? `所以，限量反應物是 ${limObj.html}；${excObj.html} 是過量物（剩餘 ${remVal.toFixed(3)} mol）。` : '兩者剛好完全反應，沒有剩餘！'}
+            </div>
+          </div>`;
+        }
+
+        if (step >= 4) {
+          const limObj = st.limiting === 'r2' ? st.rxn.r2 : st.rxn.r1;
+          const limMol = st.limiting === 'r2' ? st.n2 : st.n1;
+          content.innerHTML += `<div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 step-pop">
+            <div class="text-xs font-extrabold text-emerald-800 mb-1">步驟 4：根據限量物的摩爾比計算生成物摩爾數</div>
+            <div class="text-sm sm:text-base font-black text-emerald-950">
+              ${limObj.html} : ${st.rxn.p1.html} = ${limObj.coeff} : ${st.rxn.p1.coeff} → 生成 ${st.rxn.p1.html} 摩爾數 = ${limMol.toFixed(3)} × (${st.rxn.p1.coeff} / ${limObj.coeff}) = <span class="text-emerald-700 text-lg">${st.prod1Mol.toFixed(3)} mol</span>
+            </div>
+          </div>`;
+        }
+
+        if (isMass && step >= 5) {
+          content.innerHTML += `<div class="p-3.5 rounded-xl bg-indigo-50 border-2 border-indigo-400 step-pop">
+            <div class="text-xs font-extrabold text-indigo-800 mb-1">步驟 5：換算為生成物質量 (g)</div>
+            <div class="text-sm sm:text-base font-black text-indigo-950">
+              ${st.rxn.p1.html} 質量 = ${st.prod1Mol.toFixed(3)} mol × ${st.rxn.p1.M.toFixed(1)} g mol⁻¹ = <span class="text-xl text-indigo-700">${(st.prod1Mol * st.rxn.p1.M).toFixed(2)} g</span>
+            </div>
+          </div>`;
+        }
+      }
+
+      function drawChemMacroCanvas(timeSec, targetCanvasId = 'chem-macro-canvas') {
+        const canvas = document.getElementById(targetCanvasId);
+        if (!canvas) return;
+        const { ctx, w, h } = getCanvasMetrics(canvas);
+        const st = computeChemStoich();
+        const p = chemState.progress;
+        const isModal = targetCanvasId === 'modal-macro-canvas';
+        const isNarrow = w < 440;
+
+        ctx.clearRect(0, 0, w, h);
+        const cx = w / 2, cy = h / 2 + 16;
+        const bw = Math.min(w * 0.62, isModal ? 380 : 280), bh = Math.min(h * 0.68, isModal ? 320 : 230);
+
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = isModal ? 4.5 : 3.5;
+        ctx.beginPath();
+        ctx.moveTo(cx - bw / 2, cy - bh / 2);
+        ctx.lineTo(cx - bw / 2, cy + bh / 2 - 16);
+        ctx.quadraticCurveTo(cx - bw / 2, cy + bh / 2, cx - bw / 2 + 16, cy + bh / 2);
+        ctx.lineTo(cx + bw / 2 - 16, cy + bh / 2);
+        ctx.quadraticCurveTo(cx + bw / 2, cy + bh / 2, cx + bw / 2, cy + bh / 2 - 16);
+        ctx.lineTo(cx + bw / 2, cy - bh / 2);
+        ctx.stroke();
+
+        const liqH = bh * 0.54;
+        ctx.fillStyle = st.rxn.macroType === 'metal_acid_bubbles'
+          ? `rgba(74, 222, 128, ${0.18 + 0.35 * p})`
+          : `rgba(56, 189, 248, ${0.15 + 0.30 * p})`;
+        ctx.fillRect(cx - bw / 2 + 4, cy + bh / 2 - liqH, bw - 8, liqH - 4);
+
+        if (st.rxn.macroType === 'metal_acid_bubbles' || st.rxn.macroType === 'solid_gas_crucible' || st.rxn.macroType === 'solid_solid_heat') {
+          const solidRem = st.limiting === 'r1' ? (1 - p) : 1 - p * (st.n1 > 0 ? (st.rxnExt * st.rxn.r1.coeff) / st.n1 : 0);
+          const sw = Math.max(16, (bw * 0.45) * Math.max(0.1, solidRem));
+          const sh = isModal ? 22 : 16;
+          ctx.fillStyle = st.rxn.r1.color;
+          ctx.beginPath();
+          ctx.roundRect(cx - sw / 2, cy + bh / 2 - sh - 6, sw, sh, 6);
+          ctx.fill();
+        }
+
+        if (chemState.playing && p < 1) {
+          for (let i = 0; i < 10; i++) {
+            const bx = cx - bw * 0.28 + ((i * 29 + timeSec * 22) % (bw * 0.56));
+            const by = cy + bh / 2 - 24 - ((timeSec * 65 + i * 31) % (liqH + 35));
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+            ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.6;
+            ctx.beginPath(); ctx.arc(bx, by, (isModal ? 7 : 5) + (i % 4), 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          }
+        }
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = `900 ${isModal ? (isNarrow ? 18 : 26) : (isNarrow ? 15 : 20)}px Inter, Noto Sans TC`;
+        ctx.textAlign = 'center';
+        ctx.fillText(`${st.rxn.name[lang]} (${Math.round(p * 100)}%)`, cx, isModal ? 36 : 28);
+      }
+
+      function drawChemMicroCanvas(dt, targetCanvasId = 'chem-micro-canvas') {
+        const canvas = document.getElementById(targetCanvasId);
+        if (!canvas) return;
+        const { ctx, w, h } = getCanvasMetrics(canvas);
+        const st = computeChemStoich();
+        const p = chemState.progress;
+        const isModal = targetCanvasId === 'modal-micro-canvas';
+        const radScale = isModal ? 1.45 : 1.0;
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.save();
+        if (chemState.zoom) {
+          ctx.translate(w / 2, h / 2);
+          ctx.scale(2.0, 2.0);
+          ctx.translate(-w / 2, -h / 2);
+        }
+
+        chemState.particles.forEach((pt) => {
+          if (chemState.playing) {
+            pt.x += pt.vx * dt * chemState.speed;
+            pt.y += pt.vy * dt * chemState.speed;
+            if (pt.x < 0.08 || pt.x > 0.92) pt.vx *= -1;
+            if (pt.y < 0.12 || pt.y > 0.88) pt.vy *= -1;
+          }
+          const px = pt.x * w, py = pt.y * h;
+          const reacted = p > pt.rxnOrder * 0.95 && (
+            (pt.type === 'r1' && (st.limiting === 'r1' || st.limiting === 'exact' || pt.rxnOrder <= (st.rxnExt * st.rxn.r1.coeff) / Math.max(0.001, st.n1))) ||
+            (pt.type === 'r2' && (st.limiting === 'r2' || st.limiting === 'exact' || pt.rxnOrder <= (st.rxnExt * st.rxn.r2.coeff) / Math.max(0.001, st.n2)))
+          );
+
+          const drawColor = reacted ? st.rxn.p1.color : pt.color;
+          const drawLabel = reacted ? st.rxn.p1.sym : pt.label;
+          const rad = (reacted ? 24 : 19) * radScale;
+
+          const grad = ctx.createRadialGradient(px - rad * 0.3, py - rad * 0.3, 2, px, py, rad);
+          grad.addColorStop(0, '#ffffff');
+          grad.addColorStop(0.35, drawColor);
+          grad.addColorStop(1, '#0f172a');
+          ctx.fillStyle = grad;
+          ctx.beginPath(); ctx.arc(px, py, rad, 0, Math.PI * 2); ctx.fill();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = `900 ${Math.round((reacted ? 14 : 12) * radScale)}px Inter, sans-serif`;
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(drawLabel, px, py);
+        });
+        ctx.restore();
+      }
+
+      // ======================== BLUEPRINT MODAL ========================
+      function openBlueprintModal(mode) {
+        const t = I18N[lang];
+        document.getElementById('bp-modal-title').textContent = t.bpModalTitle;
+        document.getElementById('bp-core-title').textContent = t.bpCoreTitle;
+        document.getElementById('bp-core-desc').textContent = t.bpCoreDesc;
+        document.getElementById('bp-modal-ok').textContent = t.bpOk;
+
+        const badges = document.getElementById('bp-ratio-badges');
+        badges.innerHTML = '';
+
+        if (mode === 'daily') {
+          const sc = DAILY_SCENARIOS[dailyState.scenarioIdx];
+          document.getElementById('bp-modal-subtitle').textContent = `${sc.icon} ${sc.name[lang]} — ${sc.recipe[lang]}`;
+          sc.reactants.forEach((r, i) => {
+            if (i > 0) badges.innerHTML += `<span class="text-xl font-black text-slate-400">+</span>`;
+            badges.innerHTML += `<span class="px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 font-extrabold text-indigo-900 text-sm">${r.ratio} ${lang === 'zh' ? r.nameZh : r.nameEn}</span>`;
+          });
+          badges.innerHTML += `<span class="text-xl font-black text-indigo-600">→</span>`;
+          badges.innerHTML += `<span class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-300 font-extrabold text-emerald-900 text-sm">${sc.product.ratio} ${lang === 'zh' ? sc.product.zh : sc.product.en}</span>`;
+        } else {
+          const rxn = CHEM_REACTIONS[chemState.rxnIdx];
+          document.getElementById('bp-modal-subtitle').innerHTML = `⚗️ ${rxn.name[lang]} — ${rxn.eqHtml}`;
+          badges.innerHTML = `
+            <span class="px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 font-extrabold text-indigo-900 text-sm">${rxn.r1.coeff} mol ${rxn.r1.html}</span>
+            <span class="text-xl font-black text-slate-400">+</span>
+            <span class="px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 font-extrabold text-indigo-900 text-sm">${rxn.r2.coeff} mol ${rxn.r2.html}</span>
+            <span class="text-xl font-black text-indigo-600">→</span>
+            <span class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-300 font-extrabold text-emerald-900 text-sm">${rxn.p1.coeff} mol ${rxn.p1.html}</span>
+          `;
+        }
+        document.getElementById('blueprint-modal').classList.remove('hidden');
+
+        setTimeout(() => {
+          const canvas = document.getElementById('bp-canvas');
+          const { ctx, w, h } = getCanvasMetrics(canvas);
+          ctx.clearRect(0, 0, w, h);
+          if (mode === 'daily') {
+            const sc = DAILY_SCENARIOS[dailyState.scenarioIdx];
+            const totalSlots = sc.reactants.length + 1;
+            const slotW = w / (totalSlots + 0.5);
+            sc.reactants.forEach((r, i) => {
+              const cx = slotW * (i + 0.75);
+              for (let k = 0; k < r.ratio; k++) {
+                drawDailyItemIcon(ctx, r.id, cx + (k - (r.ratio - 1) / 2) * 34, h / 2 - 10, 1.5);
+              }
+              ctx.fillStyle = '#1e293b'; ctx.font = '800 13px Inter, Noto Sans TC'; ctx.textAlign = 'center';
+              ctx.fillText(`${r.ratio} ${lang === 'zh' ? r.nameZh : r.nameEn}`, cx, h - 22);
+            });
+            const px = slotW * (sc.reactants.length + 0.75);
+            for (let k = 0; k < sc.product.ratio; k++) {
+              drawDailyItemIcon(ctx, sc.product.id, px + (k - (sc.product.ratio - 1) / 2) * 40, h / 2 - 10, 1.7);
+            }
+            ctx.fillStyle = '#047857'; ctx.font = '800 13px Inter, Noto Sans TC'; ctx.textAlign = 'center';
+            ctx.fillText(`${sc.product.ratio} ${lang === 'zh' ? sc.product.zh : sc.product.en}`, px, h - 22);
+          } else {
+            const rxn = CHEM_REACTIONS[chemState.rxnIdx];
+            ctx.fillStyle = '#1e293b'; ctx.font = '900 22px Inter, Noto Sans TC'; ctx.textAlign = 'center';
+            ctx.fillText(`${rxn.r1.coeff} ${rxn.r1.sym}  +  ${rxn.r2.coeff} ${rxn.r2.sym}  →  ${rxn.p1.coeff} ${rxn.p1.sym}`, w / 2, h / 2);
+          }
+        }, 50);
+      }
+
+      document.getElementById('daily-blueprint-btn').addEventListener('click', () => openBlueprintModal('daily'));
+      document.getElementById('chem-blueprint-btn').addEventListener('click', () => openBlueprintModal('chem'));
+      document.getElementById('bp-modal-close').addEventListener('click', () => document.getElementById('blueprint-modal').classList.add('hidden'));
+      document.getElementById('bp-modal-ok').addEventListener('click', () => document.getElementById('blueprint-modal').classList.add('hidden'));
+
+      // ======================== BUTTON EVENT LISTENERS ========================
+      document.getElementById('daily-toggle-results-btn').addEventListener('click', () => {
+        dailyState.showDailyResults = !dailyState.showDailyResults;
+        renderDailyUI();
+      });
+      document.getElementById('daily-chart-select').addEventListener('change', (e) => {
+        dailyState.chartReactantIdx = parseInt(e.target.value, 10);
+        drawDailyTrendChart();
+      });
+      document.getElementById('daily-random-btn').addEventListener('click', () => {
+        const sc = DAILY_SCENARIOS[dailyState.scenarioIdx];
+        dailyState.counts = sc.reactants.map(() => 2 + Math.floor(Math.random() * 14));
+        dailyState.assembledBatches = 0; dailyState.animProgress = 0; dailyState.playing = false; dailyState.steppingOne = false;
+        document.getElementById('daily-excess-banner').classList.add('hidden');
+        renderDailyUI();
+      });
+      document.getElementById('daily-play-btn').addEventListener('click', () => {
+        const { maxBatches } = computeDailyStoich();
+        if (maxBatches <= 0) return;
+        if (dailyState.assembledBatches >= maxBatches) {
+          dailyState.assembledBatches = 0;
+          dailyState.animProgress = 0;
+        }
+        dailyState.playing = !dailyState.playing;
+        dailyState.steppingOne = false;
+        lastTime = performance.now();
+        renderDailyUI();
+      });
+      document.getElementById('daily-step-btn').addEventListener('click', () => {
+        const { maxBatches } = computeDailyStoich();
+        if (dailyState.assembledBatches < maxBatches) {
+          dailyState.playing = false;
+          dailyState.steppingOne = true;
+          dailyState.animProgress = 0.02;
+          lastTime = performance.now();
+          renderDailyUI();
+        }
+      });
+      document.getElementById('daily-reset-btn').addEventListener('click', () => {
+        dailyState.assembledBatches = 0; dailyState.animProgress = 0; dailyState.playing = false; dailyState.steppingOne = false;
+        renderDailyUI();
+      });
+      document.querySelectorAll('.daily-spd').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          dailyState.speed = parseFloat(btn.dataset.speed);
+          document.querySelectorAll('.daily-spd').forEach(b => b.className = 'daily-spd px-2 py-1 text-xs font-bold rounded-md text-slate-600 cursor-pointer');
+          btn.className = 'daily-spd px-2 py-1 text-xs font-bold rounded-md bg-white text-indigo-700 shadow-sm cursor-pointer';
+        });
+      });
+      document.getElementById('daily-trigger-reasoning').addEventListener('click', () => {
+        document.getElementById('daily-reasoning-board').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        startDailyReasonAuto();
+      });
+      document.getElementById('daily-r-prev').addEventListener('click', () => { stopDailyReasonAuto(); dailyState.reasonStep = Math.max(1, dailyState.reasonStep - 1); renderDailyReasoningBoard(); });
+      document.getElementById('daily-r-next').addEventListener('click', () => { stopDailyReasonAuto(); dailyState.reasonStep = Math.min(4, dailyState.reasonStep + 1); renderDailyReasoningBoard(); });
+      document.getElementById('daily-r-auto').addEventListener('click', () => { if (dailyState.reasonAutoTimer) { stopDailyReasonAuto(); renderDailyReasoningBoard(); } else startDailyReasonAuto(); });
+
+      document.getElementById('mode-mol-btn').addEventListener('click', () => { chemState.inputMode = 'mol'; renderChemUI(); });
+      document.getElementById('mode-mass-btn').addEventListener('click', () => { chemState.inputMode = 'mass'; renderChemUI(); });
+      document.getElementById('preset-ex1216').addEventListener('click', () => {
+        chemState.rxnIdx = 0; chemState.inputMode = 'mass'; chemState.mol1 = 5.4 / 2.0; chemState.mol2 = 3.2 / 32.0;
+        chemState.progress = 0; chemState.stage = 0; chemState.playing = false; initChemParticles(); renderChemUI();
+      });
+      document.getElementById('preset-ps123').addEventListener('click', () => {
+        chemState.rxnIdx = 2; chemState.inputMode = 'mass'; chemState.mol1 = 8.14 / 81.4; chemState.mol2 = 6.50 / 12.0;
+        chemState.progress = 0; chemState.stage = 0; chemState.playing = false; initChemParticles(); renderChemUI();
+      });
+      document.getElementById('preset-fe').addEventListener('click', () => {
+        chemState.rxnIdx = 3; chemState.inputMode = 'mol'; chemState.mol1 = 0.5; chemState.mol2 = 0.8;
+        chemState.progress = 0; chemState.stage = 0; chemState.playing = false; initChemParticles(); renderChemUI();
+      });
+      document.getElementById('chem-play-btn').addEventListener('click', () => {
+        if (chemState.progress >= 0.99) { chemState.progress = 0; chemState.stage = 0; }
+        chemState.playing = !chemState.playing;
+        if (chemState.playing && chemState.stage < 2) chemState.stage = 2;
+        lastTime = performance.now();
+        renderChemUI();
+      });
+      document.getElementById('chem-step-btn').addEventListener('click', () => {
+        chemState.playing = false; chemState.stage = (chemState.stage + 1) % 4;
+        chemState.progress = chemState.stage === 2 ? 0.5 : chemState.stage === 3 ? 1.0 : 0;
+        renderChemUI();
+      });
+      document.getElementById('chem-reset-btn').addEventListener('click', () => {
+        chemState.playing = false; chemState.progress = 0; chemState.stage = 0; initChemParticles(); renderChemUI();
+      });
+      document.getElementById('chem-zoom-btn').addEventListener('click', () => { chemState.zoom = !chemState.zoom; renderChemUI(); });
+      document.querySelectorAll('.chem-spd').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          chemState.speed = parseFloat(btn.dataset.speed);
+          document.querySelectorAll('.chem-spd').forEach(b => b.className = 'chem-spd px-2 py-1 text-xs font-bold rounded-md text-slate-600 cursor-pointer');
+          btn.className = 'chem-spd px-2 py-1 text-xs font-bold rounded-md bg-white text-indigo-700 shadow-sm cursor-pointer';
+        });
+      });
+      document.getElementById('chem-trigger-reasoning').addEventListener('click', () => {
+        document.getElementById('chem-reasoning-board').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        startChemReasonAuto();
+      });
+      document.getElementById('chem-r-prev').addEventListener('click', () => {
+        stopChemReasonAuto(); const minS = chemState.inputMode === 'mass' ? 0 : 1;
+        chemState.reasonStep = Math.max(minS, chemState.reasonStep - 1); renderChemReasoningBoard();
+      });
+      document.getElementById('chem-r-next').addEventListener('click', () => {
+        stopChemReasonAuto(); const maxS = chemState.inputMode === 'mass' ? 5 : 4;
+        chemState.reasonStep = Math.min(maxS, chemState.reasonStep + 1); renderChemReasoningBoard();
+      });
+      document.getElementById('chem-r-auto').addEventListener('click', () => { if (chemState.reasonAutoTimer) { stopChemReasonAuto(); renderChemReasoningBoard(); } else startChemReasonAuto(); });
+
+      // Fullscreen Playback Modal
+      function syncEnlargeModalChrome() {
+        if (!enlargeMode) return;
+        const t = I18N[lang];
+        document.getElementById('modal-reset-btn').textContent = t.reset;
+        document.getElementById('modal-close-btn').textContent = t.modalClose;
+        const curSpeed = enlargeMode === 'daily' ? dailyState.speed : chemState.speed;
+        document.querySelectorAll('.modal-spd').forEach((b) => {
+          b.className = parseFloat(b.dataset.speed) === curSpeed
+            ? 'modal-spd px-2 py-1 text-xs font-bold rounded-md bg-indigo-600 text-white shadow-sm cursor-pointer'
+            : 'modal-spd px-2 py-1 text-xs font-bold rounded-md text-slate-300 cursor-pointer';
+        });
+
+        if (enlargeMode === 'daily') {
+          const { sc, maxBatches, maxProducts, limitingFlags } = computeDailyStoich();
+          const limNames = sc.reactants.filter((_, i) => limitingFlags[i]).map(r => lang === 'zh' ? r.nameZh : r.nameEn);
+          const pUnit = lang === 'zh' ? sc.product.unitZh : sc.product.unitEn;
+          const hasStarted = dailyState.assembledBatches > 0 || dailyState.animProgress > 0 || dailyState.playing || dailyState.steppingOne;
+          document.getElementById('modal-title-badge').textContent = `${sc.icon} ${sc.name[lang]}`;
+          document.getElementById('modal-status-badge').textContent = hasStarted
+            ? `${lang === 'zh' ? '限量物' : 'Limiting'}: ${limNames.join(', ')} | ${dailyState.assembledBatches * sc.product.ratio}/${maxProducts} ${pUnit}`
+            : (lang === 'zh' ? '估計結果後按「播放」' : 'Estimate result, then press Play');
+          document.getElementById('modal-play-btn').textContent = dailyState.playing ? t.pause : t.play;
+          document.getElementById('modal-step-btn').textContent = t.stepAssemble;
+          document.getElementById('modal-daily-lbl').textContent = t.dailyCanvasTitle;
+          document.getElementById('modal-footer-info').innerHTML = `<span>📋 ${sc.recipe[lang]}</span><span>${hasStarted ? `${dailyState.assembledBatches} / ${maxBatches}` : ''}</span>`;
+        } else {
+          const st = computeChemStoich();
+          const limObj = st.limiting === 'r2' ? st.rxn.r2 : st.limiting === 'r1' ? st.rxn.r1 : null;
+          const hasStarted = chemState.progress > 0 || chemState.playing || chemState.stage > 0;
+          document.getElementById('modal-title-badge').innerHTML = `⚗️ ${st.rxn.name[lang]} (${st.rxn.eqHtml})`;
+          document.getElementById('modal-status-badge').innerHTML = hasStarted
+            ? `${lang === 'zh' ? '限量物' : 'Limiting'}: ${limObj ? limObj.html : (lang === 'zh' ? '完全反應' : 'Exact')} | ${st.rxn.p1.html}: ${(st.prod1Mol * chemState.progress).toFixed(2)} mol`
+            : (lang === 'zh' ? '估計結果後按「開始反應」' : 'Estimate result, then press Start');
+          document.getElementById('modal-play-btn').textContent = chemState.playing ? t.pause : t.startRxn;
+          document.getElementById('modal-step-btn').textContent = t.stepDemo;
+          document.getElementById('modal-macro-lbl').innerHTML = `🧪 ${t.macroTitle}`;
+          document.getElementById('modal-micro-lbl').innerHTML = `🔬 ${t.microTitle}`;
+          document.getElementById('modal-footer-info').innerHTML = `<span>${t.stages[chemState.stage]}</span><span>${Math.round(chemState.progress * 100)}%</span>`;
+        }
+      }
+
+      function openEnlargeModal(mode) {
+        enlargeMode = mode;
+        const modal = document.getElementById('enlarge-modal');
+        const stage = document.getElementById('modal-stage');
+        document.getElementById('modal-daily-wrap').classList.toggle('hidden', mode !== 'daily');
+        document.getElementById('modal-macro-wrap').classList.toggle('hidden', mode !== 'macro' && mode !== 'dual');
+        document.getElementById('modal-micro-wrap').classList.toggle('hidden', mode !== 'micro' && mode !== 'dual');
+        stage.className = mode === 'dual'
+          ? 'flex-1 p-3 sm:p-4 bg-slate-100 grid grid-cols-1 lg:grid-cols-2 gap-4 min-h-0'
+          : 'flex-1 p-3 sm:p-4 bg-slate-100 grid grid-cols-1 gap-4 min-h-0';
+        modal.classList.remove('hidden');
+        syncEnlargeModalChrome();
+      }
+      function closeEnlargeModal() { enlargeMode = null; document.getElementById('enlarge-modal').classList.add('hidden'); }
+
+      document.getElementById('btn-enlarge-daily').addEventListener('click', () => openEnlargeModal('daily'));
+      document.getElementById('btn-enlarge-macro').addEventListener('click', () => openEnlargeModal('macro'));
+      document.getElementById('btn-enlarge-micro').addEventListener('click', () => openEnlargeModal('micro'));
+      document.getElementById('btn-enlarge-chem-dual').addEventListener('click', () => openEnlargeModal('dual'));
+      document.getElementById('modal-close-btn').addEventListener('click', closeEnlargeModal);
+      document.getElementById('enlarge-modal').addEventListener('click', (e) => { if (e.target.id === 'enlarge-modal') closeEnlargeModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && enlargeMode) closeEnlargeModal(); });
+
+      document.getElementById('modal-play-btn').addEventListener('click', () => {
+        if (enlargeMode === 'daily') document.getElementById('daily-play-btn').click();
+        else document.getElementById('chem-play-btn').click();
+        syncEnlargeModalChrome();
+      });
+      document.getElementById('modal-step-btn').addEventListener('click', () => {
+        if (enlargeMode === 'daily') document.getElementById('daily-step-btn').click();
+        else document.getElementById('chem-step-btn').click();
+        syncEnlargeModalChrome();
+      });
+      document.getElementById('modal-reset-btn').addEventListener('click', () => {
+        if (enlargeMode === 'daily') document.getElementById('daily-reset-btn').click();
+        else document.getElementById('chem-reset-btn').click();
+        syncEnlargeModalChrome();
+      });
+      document.querySelectorAll('.modal-spd').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const spd = parseFloat(btn.dataset.speed);
+          if (enlargeMode === 'daily') dailyState.speed = spd;
+          else chemState.speed = spd;
+          syncEnlargeModalChrome();
+        });
+      });
+
+      // Main 60fps Animation Loop
+      let lastTime = performance.now();
+      function animateLoop(now) {
+        try {
+          if (!now || isNaN(now)) now = performance.now();
+          const dt = Math.max(0.001, Math.min(0.05, (now - lastTime) / 1000));
+          lastTime = now;
+          const timeSec = now / 1000;
+
+          if (activeTab === 'daily') {
+            const { maxBatches } = computeDailyStoich();
+            if ((dailyState.playing || dailyState.steppingOne) && dailyState.assembledBatches < maxBatches) {
+              dailyState.animProgress += dt * 1.15 * dailyState.speed;
+              if (dailyState.animProgress >= 1) {
+                dailyState.animProgress = 0;
+                dailyState.assembledBatches += 1;
+                if (dailyState.steppingOne || dailyState.assembledBatches >= maxBatches) {
+                  dailyState.steppingOne = false;
+                  if (dailyState.assembledBatches >= maxBatches) {
+                    dailyState.playing = false;
+                    document.getElementById('daily-play-btn').textContent = I18N[lang].play;
+                    startDailyReasonAuto();
+                  }
+                }
+              }
+            }
+            drawDailySimCanvas();
+            if (enlargeMode === 'daily') {
+              drawDailySimCanvas('modal-daily-canvas');
+              syncEnlargeModalChrome();
+            }
+          } else {
+            if (chemState.playing) {
+              chemState.progress += dt * 0.25 * chemState.speed;
+              if (chemState.progress >= 1) {
+                chemState.progress = 1;
+                chemState.playing = false;
+                chemState.stage = 3;
+                document.getElementById('chem-play-btn').textContent = I18N[lang].startRxn;
+                document.getElementById('chem-stage-pill').textContent = I18N[lang].stages[3];
+                startChemReasonAuto();
+              } else {
+                chemState.stage = 2;
+                document.getElementById('chem-stage-pill').textContent = I18N[lang].stages[2];
+              }
+              updateMacroReadouts();
+            }
+            drawChemMacroCanvas(timeSec);
+            drawChemMicroCanvas(dt);
+            if (enlargeMode === 'macro' || enlargeMode === 'dual') {
+              drawChemMacroCanvas(timeSec, 'modal-macro-canvas');
+              syncEnlargeModalChrome();
+            }
+            if (enlargeMode === 'micro' || enlargeMode === 'dual') {
+              drawChemMicroCanvas(dt, 'modal-micro-canvas');
+              syncEnlargeModalChrome();
+            }
+          }
+        } catch (err) {
+          console.error('Animation loop error:', err);
+        }
+        requestAnimationFrame(animateLoop);
+      }
+
+      window.addEventListener('resize', () => {
+        if (activeTab === 'daily') drawDailyTrendChart();
+      });
+
+      applyDeviceMode(deviceMode);
+      initChemParticles();
+      updateGlobalChrome();
+      requestAnimationFrame(animateLoop);
+    })();
+  </script>
+</body>
+</html>
