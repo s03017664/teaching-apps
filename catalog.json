@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-13T06:12:28.987Z",
+  "updatedAt": "2026-12-13T06:13:27.082Z",
   "folders": [
     "中三",
     "中四",
@@ -11,16 +11,6 @@
     "未分類"
   ],
   "items": [
-    {
-      "fileName": "寶可夢親子對戰平台 · Pokémon Battle Arena (2).html",
-      "originalFileName": "寶可夢親子對戰平台 · Pokémon Battle Arena (2).html",
-      "displayName": "寶可夢親子對戰平台 · Pokémon Battle Arena (2).html",
-      "folder": "互動遊戲",
-      "pinned": false,
-      "size": 285051,
-      "createdAt": "2026-12-13T06:12:28.435Z",
-      "updatedAt": "2026-12-13T06:12:28.435Z"
-    },
     {
       "fileName": "Chap 10 平衡化學反應方程式.html",
       "originalFileName": "Chap 10 平衡化學反應方程式.html",
@@ -292,14 +282,14 @@
       "updatedAt": "2026-11-27T17:14:31.311Z"
     },
     {
-      "fileName": "寶可夢親子對戰平台 · Pokémon Battle Arena (1).html",
-      "originalFileName": "寶可夢親子對戰平台 · Pokémon Battle Arena (1).html",
-      "displayName": "寶可夢親子對戰平台 · Pokémon Battle Arena (1).html",
+      "fileName": "寶可夢親子對戰平台 · Pokémon Battle Arena (2).html",
+      "originalFileName": "寶可夢親子對戰平台 · Pokémon Battle Arena (2).html",
+      "displayName": "寶可夢親子對戰平台 · Pokémon Battle Arena (2).html",
       "folder": "互動遊戲",
       "pinned": false,
-      "size": 267351,
-      "createdAt": "2026-12-13T05:03:50.991Z",
-      "updatedAt": "2026-12-13T05:03:50.991Z"
+      "size": 285051,
+      "createdAt": "2026-12-13T06:12:28.435Z",
+      "updatedAt": "2026-12-13T06:12:28.435Z"
     },
     {
       "fileName": "寶可夢親子對戰平台.html",
