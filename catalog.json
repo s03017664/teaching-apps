@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-14T05:57:54.345Z",
+  "updatedAt": "2026-12-14T05:58:01.638Z",
   "folders": [
     "中三",
     "中四",
@@ -11,6 +11,16 @@
     "未分類"
   ],
   "items": [
+    {
+      "fileName": "MediaVault.html",
+      "originalFileName": "MediaVault[1]",
+      "displayName": "MediaVault",
+      "folder": "工具",
+      "pinned": false,
+      "size": 7466,
+      "createdAt": "2026-12-14T05:58:01.059Z",
+      "updatedAt": "2026-12-14T05:58:01.059Z"
+    },
     {
       "fileName": "Chap 10 平衡化學反應方程式.html",
       "originalFileName": "Chap 10 平衡化學反應方程式.html",
