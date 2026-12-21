@@ -1,0 +1,2219 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="figure">
+  <title>重要有機物反應機制圖解：加鹼水解、皂化與縮合聚合｜HKDSE 化學 第46章</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@400;600;700&family=Roboto+Mono:wght@400;500;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Figure) */
+      --background: #ffffff;
+      --surface-container-low: #f7f7f7;
+      --surface-container: #f2f2f2;
+      --surface-container-high: #ececec;
+
+      /* Ink */
+      --on-surface: #121212;
+      --on-surface-variant: #5f5f5f;
+
+      /* Rules */
+      --outline: #8a8a8a;
+      --outline-variant: #e3e3e3;
+
+      /* Accents */
+      --primary: #121212;
+      --on-primary: #ffffff;
+      --primary-container: #e8e8e8;
+      --on-primary-container: #121212;
+      --secondary: #1f5fa8;
+      --tertiary: #b43c0b;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e8590c;
+      --data-2: #2f6db5;
+      --data-3: #1b8a6b;
+      --data-4: #8e5bb5;
+      --data-context: #c4c4c4;
+
+      /* Semantic */
+      --positive: #1b8a6b;
+      --warning: #b45309;
+      --focus: #1f5fa8;
+
+      /* Fonts (Figure + Traditional Chinese Hong Kong support) */
+      --font-headline: 'Noto Sans TC', 'Schibsted Grotesk', sans-serif;
+      --font-body: 'Noto Serif TC', 'Newsreader', serif;
+      --font-label: 'Roboto Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --ink-rule: 1px solid var(--on-surface);
+      --heavy-rule: 2px solid var(--on-surface);
+      --hairline: 1px solid var(--outline-variant);
+      --grid-dash: 2 3;
+      --story-stroke: 3px;
+      --compare-stroke: 2px;
+      --context-stroke: 1.4px;
+      --bar-height: 6px;
+      --highlight-1: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-1) 15%, var(--background)) 60%);
+      --highlight-2: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-2) 15%, var(--background)) 60%);
+      --highlight-3: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-3) 15%, var(--background)) 60%);
+      --tint-1: color-mix(in srgb, var(--data-1) 8%, var(--background));
+      --tint-2: color-mix(in srgb, var(--data-2) 8%, var(--background));
+      --tint-3: color-mix(in srgb, var(--data-3) 9%, var(--background));
+      --tint-error: color-mix(in srgb, var(--error) 8%, var(--background));
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.2rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.42rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.22vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Masthead & Navigation */
+    .masthead {
+      border-top: var(--heavy-rule);
+      border-bottom: var(--hairline);
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-xl);
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--tertiary);
+      letter-spacing: 0.04em;
+    }
+
+    .kicker-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: 0;
+      margin: 0 0 var(--space-md) 0;
+      max-width: 24ch;
+    }
+
+    .deck {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 62ch;
+    }
+
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-headline);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .toc-link:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .toc-num {
+      font-family: var(--font-label);
+      color: var(--tertiary);
+      font-weight: 700;
+    }
+
+    /* Key Stat Row (Figure Treatment #4) */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    .stat {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+      border-radius: var(--rounded-lg);
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .stat-value {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    .stat-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-delta.blue { color: var(--secondary); }
+    .stat-delta.green { color: var(--positive); }
+
+    .stat-bar {
+      height: var(--bar-height);
+      background: var(--surface-container-high);
+      margin-top: var(--space-sm);
+      overflow: hidden;
+    }
+
+    .stat-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--data-1);
+      transition: transform var(--dur-long) var(--ease-out);
+      transform-origin: left center;
+    }
+
+    .stat-bar.blue > span { background: var(--data-2); }
+    .stat-bar.green > span { background: var(--data-3); }
+
+    /* Reading Column & Sections */
+    .chapter {
+      padding-top: var(--space-xl);
+      border-top: var(--ink-rule);
+    }
+
+    .chapter-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .chapter-kicker.blue { color: var(--secondary); }
+    .chapter-kicker.green { color: var(--positive); }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: 0;
+      margin: 0 0 var(--space-md) 0;
+      max-width: 34ch;
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .prose {
+      max-width: 66ch;
+    }
+
+    .prose p {
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    /* Color-keyed text highlights (Figure Treatment #2) */
+    .hl-1 {
+      background: var(--highlight-1);
+      color: var(--tertiary);
+      font-weight: 600;
+      padding: 0 var(--space-xs);
+    }
+
+    .hl-2 {
+      background: var(--highlight-2);
+      color: var(--secondary);
+      font-weight: 600;
+      padding: 0 var(--space-xs);
+    }
+
+    .hl-3 {
+      background: var(--highlight-3);
+      color: var(--positive);
+      font-weight: 600;
+      padding: 0 var(--space-xs);
+    }
+
+    .chem {
+      font-family: var(--font-label);
+      font-size: 0.92em;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Interactive Figure Containers */
+    .figure-frame {
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-lg);
+    }
+
+    .figure-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .chart-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .chart-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Segmented Tabs & Action Buttons */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--hairline);
+      margin-bottom: var(--space-md);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-headline);
+      font-size: var(--label-size);
+      font-weight: 600;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--on-surface);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-surface-variant);
+      border-color: var(--on-surface-variant);
+    }
+
+    .btn-tab[aria-pressed="true"],
+    .btn-step[aria-current="step"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-accent[aria-pressed="true"] {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+
+    /* Stage & Annotation Split */
+    .stage-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .svg-canvas-wrap {
+      background: var(--background);
+      border: var(--hairline);
+      padding: var(--space-md);
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .svg-canvas-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .step-panel {
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      border-left: 3px solid var(--data-1);
+    }
+
+    .step-panel.blue { border-left-color: var(--data-2); }
+    .step-panel.green { border-left-color: var(--data-3); }
+
+    .step-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .step-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      background: var(--tint-1);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+    }
+
+    .step-tag.blue {
+      color: var(--secondary);
+      background: var(--tint-2);
+    }
+
+    .step-tag.green {
+      color: var(--positive);
+      background: var(--tint-3);
+    }
+
+    .step-counter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .step-desc {
+      margin: 0 0 var(--space-md) 0;
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+
+    .eq-box {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      background: var(--background);
+      border: var(--hairline);
+      padding: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-md);
+      overflow-x: auto;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.5;
+    }
+
+    .sba-note {
+      font-size: 0.9rem;
+      background: var(--background);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+    }
+
+    .sba-note strong {
+      font-family: var(--font-headline);
+      color: var(--secondary);
+    }
+
+    /* SVG Chemistry Styling (all token-based) */
+    .chem-bond { stroke: var(--on-surface); stroke-width: 2.2; stroke-linecap: round; }
+    .chem-bond-double { stroke: var(--on-surface); stroke-width: 2.2; stroke-linecap: round; }
+    .chem-bond-context { stroke: var(--on-surface-variant); stroke-width: 1.8; stroke-linecap: round; }
+    .chem-bond-orange { stroke: var(--data-1); stroke-width: 3; stroke-linecap: round; }
+    .chem-bond-blue { stroke: var(--data-2); stroke-width: 3; stroke-linecap: round; }
+    .chem-bond-green { stroke: var(--data-3); stroke-width: 3; stroke-linecap: round; }
+    .chem-dash { stroke: var(--data-1); stroke-width: 2; stroke-dasharray: 4 4; fill: none; }
+    .chem-arrow-curve { stroke: var(--data-1); stroke-width: 2.2; fill: none; }
+    .chem-text {
+      font-family: var(--font-label);
+      font-size: 14px;
+      font-weight: 700;
+      fill: var(--on-surface);
+    }
+    .chem-text-sm {
+      font-family: var(--font-label);
+      font-size: 11.5px;
+      font-weight: 500;
+      fill: var(--on-surface-variant);
+    }
+    .chem-text-orange {
+      font-family: var(--font-label);
+      font-size: 14px;
+      font-weight: 700;
+      fill: var(--tertiary);
+    }
+    .chem-text-blue {
+      font-family: var(--font-label);
+      font-size: 14px;
+      font-weight: 700;
+      fill: var(--secondary);
+    }
+    .chem-text-green {
+      font-family: var(--font-label);
+      font-size: 14px;
+      font-weight: 700;
+      fill: var(--positive);
+    }
+    .chem-annotation {
+      font-family: var(--font-headline);
+      font-size: 12px;
+      font-weight: 600;
+      fill: var(--on-surface-variant);
+    }
+    .chem-box-bg {
+      fill: var(--surface-container-low);
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+    }
+    .chem-highlight-pill {
+      fill: var(--tint-1);
+      stroke: var(--data-1);
+      stroke-width: 1.5;
+    }
+    .chem-highlight-pill-blue {
+      fill: var(--tint-2);
+      stroke: var(--data-2);
+      stroke-width: 1.5;
+    }
+    .chem-highlight-pill-green {
+      fill: var(--tint-3);
+      stroke: var(--data-3);
+      stroke-width: 1.5;
+    }
+
+    /* Animated SVG helpers */
+    .anim-group {
+      transition: transform var(--dur-long) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+
+    @keyframes float-out {
+      0% { transform: translate(0, 0); opacity: 1; }
+      100% { transform: translate(0, -28px); opacity: 0.95; }
+    }
+
+    .leaving-anim {
+      animation: float-out 1.1s var(--ease-out) forwards;
+    }
+
+    /* Polymer Metadata Grid */
+    .poly-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    .metric-cell {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-xs);
+    }
+
+    .metric-k {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .metric-v {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      margin-top: var(--space-xs);
+    }
+
+    .metric-v.mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Dual Comparison Lanes */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    .lane-card {
+      border: var(--hairline);
+      padding: var(--space-md);
+      background: var(--background);
+    }
+
+    .lane-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: var(--ink-rule);
+      padding-bottom: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .lane-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lane-badge.orange { color: var(--tertiary); }
+    .lane-badge.blue { color: var(--secondary); }
+
+    /* Figure-style Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-lg);
+    }
+
+    table.dse-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.96rem;
+    }
+
+    table.dse-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--ink-rule);
+      white-space: nowrap;
+    }
+
+    table.dse-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+
+    table.dse-table tbody td:first-child {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+
+    table.dse-table tbody tr:hover {
+      background: var(--surface-container-low);
+    }
+
+    /* Interactive HKDSE Practice Cards */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    .quiz-card {
+      border-top: var(--heavy-rule);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quiz-svg-box {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      padding: var(--space-sm);
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quiz-svg-box svg {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-xs);
+    }
+
+    .quiz-opt {
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-headline);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .quiz-opt.is-correct {
+      background: var(--tint-3);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    .quiz-opt.is-wrong {
+      background: var(--tint-error);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .quiz-feedback {
+      font-size: 0.92rem;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--on-surface);
+      display: none;
+    }
+
+    .quiz-feedback.visible {
+      display: block;
+    }
+
+    .quiz-feedback.ok { border-left-color: var(--positive); }
+    .quiz-feedback.bad { border-left-color: var(--error); }
+
+    /* Footer & Sources */
+    .sources-footer {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.7;
+    }
+
+    /* Lab apparatus inline toggle */
+    .hidden { display: none !important; }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .stage-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .control-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn-group {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Masthead -->
+    <header class="masthead">
+      <div class="kicker-row">
+        <span class="kicker">HKDSE 化學 · 選修／必修有機化學 · 第46章 重要有機物</span>
+        <span class="kicker-meta">互動圖解與動態機制研習</span>
+      </div>
+      <h1>從肥皂到合成纖維：加鹼水解、皂化與縮合聚合反應圖解</h1>
+      <p class="deck">
+        解構酯鍵如何在鹼性介質中不可逆斷裂並生成清潔劑，並觀察雙官能基單體怎樣透過消去 <span class="chem">H₂O</span> 或 <span class="chem">HCl</span> 逐步連結成尼龍-6,6 與滌綸高分子鏈。
+      </p>
+
+      <nav class="toc-strip" aria-label="章節快速跳轉">
+        <a class="toc-link" href="#sec-saponification"><span class="toc-num">01</span> 加鹼水解與皂化機制</a>
+        <a class="toc-link" href="#sec-condensation"><span class="toc-num">02</span> 縮合聚合：尼龍-6,6 與滌綸</a>
+        <a class="toc-link" href="#sec-comparison"><span class="toc-num">03</span> 加成聚合 vs 縮合聚合比較</a>
+        <a class="toc-link" href="#sec-practice"><span class="toc-num">04</span> 結構推斷實戰練習</a>
+      </nav>
+
+      <div class="stat-row" aria-label="核心化學反應摘要">
+        <div class="stat">
+          <div class="stat-label">反應類型 I · 酯的加鹼水解（皂化）</div>
+          <div class="stat-value">不可逆反應 · 生成羧酸鹽與醇</div>
+          <div class="stat-delta">三酯 + 3 NaOH(aq) → 甘油 + 3 肥皂</div>
+          <div class="stat-bar"><span style="width: 100%;"></span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">反應類型 II · 縮合聚合</div>
+          <div class="stat-value">消去細小分子（H₂O 或 HCl）</div>
+          <div class="stat-delta blue">形成酰胺鍵合 –CONH– ／ 酯鍵合 –COO–</div>
+          <div class="stat-bar blue"><span style="width: 82%;"></span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">原子經濟性對照 · 加成 vs 縮合</div>
+          <div class="stat-value">加成 100% 保留 vs 縮合脫去副產物</div>
+          <div class="stat-delta green">兩類合成聚合物均無固定相對分子質量</div>
+          <div class="stat-bar green"><span style="width: 68%;"></span></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section 1: Alkaline Hydrolysis & Saponification -->
+    <section id="sec-saponification" class="chapter" aria-labelledby="h-sap">
+      <div class="chapter-kicker">01 · ALKALINE HYDROLYSIS &amp; SAPONIFICATION</div>
+      <h2 id="h-sap">加鹼水解為何徹底？從親核進攻到皂化鹽析的分子與實驗步驟</h2>
+
+      <div class="prose">
+        <p>
+          與可逆的加酸水解不同，酯在 <span class="chem">NaOH(aq)</span> 中回流加熱進行的<strong>加鹼水解</strong>屬<span class="hl-1">不可逆反應</span>。當 <span class="hl-2">氫氧離子 (<span class="chem">OH⁻</span>)</span> 進攻酯基的羰基碳並切斷 <span class="chem">C–O</span> 鍵後，生成的羧酸會即時與強鹼性的烷氧離子發生質子轉移，生成極為穩定的<strong>羧酸根離子 (<span class="chem">RCOO⁻</span>)</strong>，由於負電荷分散在兩個氧原子上，它不會再與醇逆向酯化。
+        </p>
+        <p>
+          當反應物是植物油或動物脂肪（即甘油與長鏈脂肪酸形成的<strong>三酯</strong>）時，這項加鹼水解稱為<strong>皂化反應</strong>。每 1 摩爾三酯與 3 摩爾 <span class="chem">NaOH(aq)</span> 共熱，便生成 1 摩爾<span class="hl-2">甘油（丙-1,2,3-三醇）</span>與 3 摩爾<span class="hl-1">肥皂（如硬脂酸鈉）</span>。
+        </p>
+      </div>
+
+      <div class="figure-frame">
+        <div class="figure-head">
+          <div>
+            <h3 class="chart-title">互動圖解：加鹼水解微觀機制與實驗室製皂流程</h3>
+            <p class="chart-sub" id="sap-subtitle">模式：分子反應機制（4 步動態）｜酯基斷裂與不可逆羧酸鹽形成</p>
+          </div>
+          <div class="btn-group" role="group" aria-label="切換皂化圖解模式">
+            <button type="button" class="btn btn-tab" id="btn-mode-mech" aria-pressed="true" onclick="setSapMode('mech')">分子機制動畫</button>
+            <button type="button" class="btn btn-tab" id="btn-mode-lab" aria-pressed="false" onclick="setSapMode('lab')">實驗室製皂步驟 (SBA)</button>
+          </div>
+        </div>
+
+        <!-- Controls for Saponification -->
+        <div class="control-bar">
+          <div class="btn-group" id="sap-step-buttons" role="group" aria-label="步驟選擇">
+            <button type="button" class="btn btn-step" id="sap-s0" aria-current="step" onclick="setSapStep(0)">步驟 1</button>
+            <button type="button" class="btn btn-step" id="sap-s1" onclick="setSapStep(1)">步驟 2</button>
+            <button type="button" class="btn btn-step" id="sap-s2" onclick="setSapStep(2)">步驟 3</button>
+            <button type="button" class="btn btn-step" id="sap-s3" onclick="setSapStep(3)">步驟 4</button>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-tab" id="btn-ester-toggle" onclick="toggleEsterType()">切換反應物：一般酯 ↔ 三酯</button>
+            <button type="button" class="btn btn-primary" id="btn-sap-play" onclick="toggleSapPlay()">自動播放機制</button>
+          </div>
+        </div>
+
+        <div class="stage-layout">
+          <div class="svg-canvas-wrap">
+            <svg id="sap-svg" viewBox="0 0 640 360" role="img" aria-label="加鹼水解與皂化反應圖解"></svg>
+            <div class="chart-sub" id="sap-canvas-caption">註：橙色標示反應中心與斷裂的酯鍵；藍色標示進攻的 OH⁻ 離子與醇／甘油骨架。</div>
+          </div>
+
+          <aside class="step-panel" id="sap-info-panel" aria-live="polite">
+            <div class="step-badge-row">
+              <span class="step-tag" id="sap-step-tag">機制第 1 步</span>
+              <span class="step-counter" id="sap-step-counter">1 / 4</span>
+            </div>
+            <h4 class="step-title" id="sap-step-title">氫氧離子親核進攻羰基碳</h4>
+            <p class="step-desc" id="sap-step-desc"></p>
+            <div class="eq-box" id="sap-step-eq"></div>
+            <div class="sba-note" id="sap-step-note"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Condensation Polymerization -->
+    <section id="sec-condensation" class="chapter" aria-labelledby="h-cond">
+      <div class="chapter-kicker blue">02 · CONDENSATION POLYMERIZATION</div>
+      <h2 id="h-cond">縮合聚合如何不斷延伸？尼龍-6,6 與滌綸的單體結合與小分子釋出</h2>
+
+      <div class="prose">
+        <p>
+          <strong>縮合聚合</strong>是指單體分子互相重複連結成聚合物分子的反應，過程中<span class="hl-3">消去了細小的分子（如 <span class="chem">H₂O</span> 或 <span class="chem">HCl</span>）</span>。關鍵結構要求在於：參與聚合的單體分子<strong>兩端均帶有反應性官能基</strong>。當兩個單體縮合連結後，生成物的兩端仍然保有未反應的官能基，令反應可像接力般無限延伸。
+        </p>
+        <p>
+          在<strong>尼龍-6,6</strong>（一種聚酰胺）中，「6,6」分別標示<span class="hl-2">二胺單體（己-1,6-二胺）</span>和<span class="hl-1">二酸單體（己二酸／己二酰氯）</span>分子中所含的碳原子數目；而在<strong>滌綸（Terylene / PET）</strong>（一種聚酯）中，則由二羧酸與二醇縮合形成酯鍵合。
+        </p>
+      </div>
+
+      <div class="figure-frame">
+        <div class="figure-head">
+          <div>
+            <h3 class="chart-title">互動組裝台：縮合聚合動畫與重複單位構造</h3>
+            <p class="chart-sub" id="cond-subtitle">選定聚合物：尼龍-6,6（工業法：己二酸 + 己-1,6-二胺）｜釋出 H₂O</p>
+          </div>
+          <div class="btn-group" role="group" aria-label="選擇縮合聚合物">
+            <button type="button" class="btn btn-tab" id="poly-nylon-acid" aria-pressed="true" onclick="selectPolymer('nylonAcid')">尼龍-6,6 (二酸路線)</button>
+            <button type="button" class="btn btn-tab" id="poly-nylon-cl" aria-pressed="false" onclick="selectPolymer('nylonCl')">尼龍-6,6 (二酰氯界面法)</button>
+            <button type="button" class="btn btn-tab" id="poly-terylene" aria-pressed="false" onclick="selectPolymer('terylene')">滌綸 Terylene (PET)</button>
+          </div>
+        </div>
+
+        <div class="control-bar">
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" id="btn-cond-animate" onclick="triggerCondensationAnim()">播放單體縮合動畫</button>
+            <button type="button" class="btn" id="btn-cond-extend" onclick="extendPolymerChain()">延長鏈段 (+1 單體對)</button>
+            <button type="button" class="btn" id="btn-cond-reset" onclick="resetPolymerChain()">重設 (n = 1)</button>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-accent" id="btn-toggle-ru" aria-pressed="false" onclick="toggleRepeatingUnit()">顯示重複單位括號</button>
+            <button type="button" class="btn btn-tab" id="btn-toggle-beaker" aria-pressed="false" onclick="toggleInterfaceLab()">界面聚合燒杯圖</button>
+          </div>
+        </div>
+
+        <div class="stage-layout">
+          <div class="svg-canvas-wrap">
+            <svg id="cond-svg" viewBox="0 0 660 350" role="img" aria-label="縮合聚合動態圖解"></svg>
+            <div class="poly-metrics" aria-label="當前聚合物計量">
+              <div class="metric-cell">
+                <div class="metric-k">鏈長（單體對數 n）</div>
+                <div class="metric-v mono" id="metric-n">n = 1</div>
+              </div>
+              <div class="metric-cell">
+                <div class="metric-k">新形成鍵合數目</div>
+                <div class="metric-v mono" id="metric-bonds">1 個 –CONH–</div>
+              </div>
+              <div class="metric-cell">
+                <div class="metric-k">釋出細小分子數目</div>
+                <div class="metric-v mono" id="metric-small">1 個 H₂O</div>
+              </div>
+              <div class="metric-cell">
+                <div class="metric-k">長鏈比例（n 對單體）</div>
+                <div class="metric-v mono" id="metric-formula">2n − 1 個小分子（≈ 2n）</div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="step-panel blue" id="cond-info-panel" aria-live="polite">
+            <div class="step-badge-row">
+              <span class="step-tag blue" id="cond-type-tag">聚酰胺 · Polyamide</span>
+              <span class="step-counter" id="cond-linkage-tag">酰胺鍵合 –CONH–</span>
+            </div>
+            <h4 class="step-title" id="cond-title">尼龍-6,6（己二酸與己-1,6-二胺）</h4>
+            <p class="step-desc" id="cond-desc"></p>
+            <div class="eq-box" id="cond-eq"></div>
+            <div class="sba-note" id="cond-uses"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Addition vs. Condensation Comparison -->
+    <section id="sec-comparison" class="chapter" aria-labelledby="h-comp">
+      <div class="chapter-kicker green">03 · ADDITION VS. CONDENSATION POLYMERIZATION</div>
+      <h2 id="h-comp">同為合成高分子，為何「加成」不失原子而「縮合」必釋副產物？</h2>
+
+      <div class="prose">
+        <p>
+          從第23章的<strong>加成聚合</strong>到第46與57章的<strong>縮合聚合</strong>，兩者雖然都能生成沒有固定相對分子質量的長鏈大分子，但反應驅動力截然不同。加成聚合依靠打開單體上的<span class="hl-1">碳-碳雙鍵 (<span class="chem">C=C</span>)</span> 來直接串連，沒有任何原子流失；縮合聚合則透過兩端官能基反應，以<span class="hl-3">脫去小分子（<span class="chem">H₂O</span> 或 <span class="chem">HCl</span>）</span>作為代價換取新鍵合的建立。
+        </p>
+      </div>
+
+      <div class="figure-frame">
+        <div class="figure-head">
+          <div>
+            <h3 class="chart-title">雙軌同步模擬：加成聚合 vs 縮合聚合（原子守恆對照）</h3>
+            <p class="chart-sub">點擊「同步播放反應」比較單體雙鍵斷裂與官能基消去的結構差異</p>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" id="btn-comp-play" onclick="playComparisonAnim()">同步播放反應</button>
+            <button type="button" class="btn" id="btn-comp-reset" onclick="resetComparisonAnim()">重設至單體狀態</button>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="lane-card">
+            <div class="lane-header">
+              <strong>軌道 A · 加成聚合（乙烯 → 聚乙烯 PE）</strong>
+              <span class="lane-badge orange" id="comp-status-add">原子保留：100%</span>
+            </div>
+            <svg id="comp-svg-add" viewBox="0 0 460 220" role="img" aria-label="加成聚合動畫：乙烯轉化為聚乙烯"></svg>
+            <p class="chart-sub" id="comp-cap-add">單體含 C=C 不飽和雙鍵；反應打開 π 鍵形成飽和 C–C 主鏈，無副產物。</p>
+          </div>
+
+          <div class="lane-card">
+            <div class="lane-header">
+              <strong>軌道 B · 縮合聚合（己二酸 + 己-1,6-二胺）</strong>
+              <span class="lane-badge blue" id="comp-status-cond">副產物：等待反應</span>
+            </div>
+            <svg id="comp-svg-cond" viewBox="0 0 460 220" role="img" aria-label="縮合聚合動畫：形成酰胺鍵合並釋出水分子"></svg>
+            <p class="chart-sub" id="comp-cap-cond">單體兩端含 –COOH 與 –NH₂ 官能基；連結同時消去 H₂O，主鏈含雜原子鍵合。</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="dse-table" aria-label="加成聚合與縮合聚合比較表">
+            <thead>
+              <tr>
+                <th>比較項目</th>
+                <th>加成聚合 (Addition Polymerization)</th>
+                <th>縮合聚合 (Condensation Polymerization)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>單體結構要求</td>
+                <td>通常只需一種單體，且必須含有<strong>不飽和碳-碳雙鍵 (<span class="chem">C=C</span>)</strong>。</td>
+                <td>通常需要兩種單體（或單一雙官能基單體），分子<strong>兩端各有反應性官能基</strong>（如 <span class="chem">–COOH</span>、<span class="chem">–COCl</span>、<span class="chem">–NH₂</span>、<span class="chem">–OH</span>）。</td>
+              </tr>
+              <tr>
+                <td>小分子副產物</td>
+                <td><strong>沒有</strong>；反應中沒有從單體分子失去任何原子。</td>
+                <td><strong>有</strong>；反應過程中會消去細小的分子（如 <span class="chem">H₂O</span> 或 <span class="chem">HCl</span>）。</td>
+              </tr>
+              <tr>
+                <td>主鏈鍵合特徵</td>
+                <td>主鏈全由<strong>碳-碳單鍵 (<span class="chem">–C–C–</span>)</strong> 組成（飽和烴主鏈）。</td>
+                <td>主鏈含有<strong>酰胺鍵合 (<span class="chem">–CONH–</span>)</strong> 或<strong>酯鍵合 (<span class="chem">–COO–</span>)</strong>。</td>
+              </tr>
+              <tr>
+                <td>質量與實驗式</td>
+                <td>聚合物質量等於單體總質量；兩者實驗式相同。</td>
+                <td>聚合物質量<strong>小於</strong>反應單體總質量；實驗式不同。</td>
+              </tr>
+              <tr>
+                <td>相對分子質量</td>
+                <td>因聚合度 <span class="chem">n</span> 不固定（常介乎 1000–30 000），<strong>沒有固定相對分子質量</strong>。</td>
+                <td>同樣因鏈長分布不一，<strong>沒有固定相對分子質量</strong>。</td>
+              </tr>
+              <tr>
+                <td>DSE 常見例子</td>
+                <td>聚乙烯 (PE)、聚氯乙烯 (PVC)、聚四氟乙烯 (PTFE／特氟綸)、有機玻璃。</td>
+                <td>尼龍-6,6、凱庫勒 (Kevlar)、滌綸 (Terylene / PET)、聚羥基丁酸酯 (PHB)。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Practice & Deduction -->
+    <section id="sec-practice" class="chapter" aria-labelledby="h-prac">
+      <div class="chapter-kicker">04 · DSE STRUCTURE DEDUCTION PRACTICE</div>
+      <h2 id="h-prac">單體與聚合物結構推斷練習（改編自 HKDSE 課本例題）</h2>
+
+      <div class="prose">
+        <p>
+          面對未知有機分子或聚合物部分結構時，觀察分子內是否含有 <span class="chem">C=C</span> 雙鍵、抑或兩端具備可縮合的官能基（或主鏈上出現 <span class="chem">–CONH–</span> / <span class="chem">–COO–</span>），即可準確判斷其聚合途徑並還原單體。完成以下四題以驗證掌握程度。
+        </p>
+      </div>
+
+      <div class="control-bar">
+        <div class="kicker-meta" id="quiz-score-readout">作答進度：0 / 4 題｜正確：0</div>
+        <button type="button" class="btn" onclick="resetQuiz()">全部重設再試</button>
+      </div>
+
+      <div class="quiz-grid" id="quiz-container"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="sources-footer">
+      <div><strong>資料來源與香港 DSE 化學詞彙對照：</strong></div>
+      <div>主要依據教學文本《第46章：重要有機物》(cbte46_c.pdf — 皂化反應、圖 46.6 實驗室製備肥皂、尼龍-6,6 與縮合聚合)、《實驗 46.3 製造肥皂》(New_Expt 46.3_c.pdf)、《第44章：碳化合物的反應》(cbte44_c.pdf — 酯的加鹼水解不可逆性)、《第23章：加成聚合物》(cbte23_c.pdf — 乙烯加成聚合與例題 23.1–23.2) 及《第57章：合成聚合物》(cbte57pdf_c.pdf — 界面聚合例題 57.3、PTFE 與例題 57.5 比較)。</div>
+    </footer>
+  </main>
+
+  <script>
+    /* ============================================================
+       STATE & DATA DEFINITIONS (Backtick literals throughout)
+       ============================================================ */
+    let sapMode = 'mech'; // 'mech' | 'lab'
+    let sapStep = 0;
+    let sapIsTriester = false;
+    let sapTimer = null;
+
+    const SAP_MECH_DATA = {
+      simple: [
+        {
+          tag: `機制第 1 步`,
+          title: `親核進攻：OH⁻ 離子攻擊羰基碳`,
+          desc: `在鹼性溶液中，氫氧離子 (OH⁻) 帶有一對孤電子對，受到酯基上帶部分正電荷 (δ+) 的羰基碳 (C=O) 吸引並進攻。同時，C=O 雙鍵中的 π 電子轉移至氧原子，形成四面體中間體。`,
+          eq: `CH₃CH₂–C(=O)–OCH₃  +  OH⁻  →  CH₃CH₂–C(O⁻)(OH)–OCH₃`,
+          note: `<strong>關鍵概念：</strong> 此步驟需要在水浴或熱板上加熱（通常回流加熱 heat under reflux），以提供足夠活化能打斷酯結構。`
+        },
+        {
+          tag: `機制第 2 步`,
+          title: `酯鍵斷裂：重建 C=O 並釋出烷氧離子`,
+          desc: `四面體中間體不穩定，氧原子上的負電荷電子對回流重建 C=O 雙鍵，同時將原本相連的烷氧基 (–OCH₃) 推出，導致 C–O 酯鍵斷裂，暫時產生羧酸分子及甲醇鹽離子 (CH₃O⁻)。`,
+          eq: `CH₃CH₂–C(O⁻)(OH)–OCH₃  →  CH₃CH₂COOH  +  CH₃O⁻`,
+          note: `<strong>反應中心：</strong> 斷裂發生在羰基碳與單鍵氧之間 (酰基–氧鍵斷裂)，釋出強鹼性的烷氧離子。`
+        },
+        {
+          tag: `機制第 3 步`,
+          title: `不可逆質子轉移（酸鹼中和）`,
+          desc: `釋出的烷氧離子 (CH₃O⁻) 是極強的鹼，立即從剛生成的羧酸 (CH₃CH₂COOH) 奪取質子 (H⁺)，生成醇類 (甲醇 CH₃OH) 與穩定的羧酸根離子 (CH₃CH₂COO⁻)。`,
+          eq: `CH₃CH₂COOH  +  CH₃O⁻  →  CH₃CH₂COO⁻  +  CH₃OH   (不可逆)`,
+          note: `<strong>為何不可逆？</strong> 羧酸根離子的負電荷可在兩個氧原子間共振分散，非常穩定，不會再接受親核攻擊而逆向生成酯。`
+        },
+        {
+          tag: `機制第 4 步`,
+          title: `生成羧酸鈉鹽（可選擇酸化取回羧酸）`,
+          desc: `羧酸根離子與溶液中的 Na⁺ 離子形成丙酸鈉溶液。若實驗目的是製取自由羧酸（而非肥皂），則需於冷卻後加入過量稀強酸（如稀 HCl），把質子還給羧酸根離子。`,
+          eq: `總反應：CH₃CH₂COOCH₃ + NaOH(aq) —(加熱)→ CH₃CH₂COO⁻Na⁺ + CH₃OH`,
+          note: `<strong>DSE 實驗題提示：</strong> 酸化步驟須使用「稀氫氯酸或稀硫酸」，將羧酸鹽轉化為羧酸 (RCOO⁻ + H⁺ → RCOOH)。`
+        }
+      ],
+      triester: [
+        {
+          tag: `皂化第 1 步`,
+          title: `三個酯基同步受 OH⁻ 進攻`,
+          desc: `油或脂肪是甘油三酯（三酯），分子中擁有三個酯基 (–COO–)。與濃 NaOH(aq) 共熱時，三個 OH⁻ 離子分別進攻三個羰基碳 (δ+)，逐步開啟三條長鏈脂肪酸的酯鍵。`,
+          eq: `C₃H₅(OOC–C₁₇H₃₅)₃  +  3 OH⁻  →  三面體四價過渡中間體`,
+          note: `<strong>名詞辨析：</strong> 當被加鹼水解的酯屬於天然脂肪或植物油（三酯）時，該反應特稱為「皂化反應」(Saponification)。`
+        },
+        {
+          tag: `皂化第 2 步`,
+          title: `三條長鏈相繼脫離甘油骨架`,
+          desc: `每個酯基的四面體中間體重建 C=O 雙鍵，並依次切斷連接在三碳甘油骨幹上的 C–O 鍵，生成三個硬脂酸分子與帶負電的甘油醇鹽離子。`,
+          eq: `酯鍵斷裂  →  3 C₁₇H₃₅COOH  +  甘油三醇鹽離子`,
+          note: `<strong>結構觀察：</strong> 硬脂酸鈉中的長烷基鏈 (–C₁₇H₃₅) 是疏水端，而羧酸根 (–COO⁻) 則是親水端，這正是肥皂能去油污的原因。`
+        },
+        {
+          tag: `皂化第 3 步`,
+          title: `不可逆質子轉移生成甘油與肥皂`,
+          desc: `強鹼性的甘油醇鹽離子迅速從硬脂酸奪取三個質子，不可逆地生成含有三個 –OH 基團的甘油（丙-1,2,3-三醇），以及三個穩定的硬脂酸根離子。`,
+          eq: `3 C₁₇H₃₅COOH + 甘油醇鹽  →  3 C₁₇H₃₅COO⁻ + CH₂(OH)CH(OH)CH₂OH`,
+          note: `<strong>丙-1,2,3-三醇性質：</strong> 因具有三個 –OH 基團可形成大量氫鍵，甘油黏度極高、密度大且完全溶於水。`
+        },
+        {
+          tag: `皂化第 4 步`,
+          title: `皂化完成：1 份甘油 + 3 份肥皂`,
+          desc: `反應完成後，原本不溶於水的油層完全消失，所有三酯轉化為溶於水的甘油與硬脂酸鈉（皂性清潔劑）。這一步需靠後續加入飽和食鹽水才能令肥皂析出。`,
+          eq: `三酯 + 3 NaOH(aq) —(加熱)→ 甘油 + 3 RCOO⁻Na⁺ (肥皂)`,
+          note: `<strong>SBA 判別完成指標：</strong> 在實驗室加熱約 15 分鐘後，當燒杯內「完全看不到油層」，即代表加鹼水解已經完成。`
+        }
+      ]
+    };
+
+    const SAP_LAB_DATA = [
+      {
+        tag: `實驗步驟 1`,
+        title: `混合 3.0 M NaOH(aq) 與蓖麻油`,
+        desc: `先用量筒把 30 cm³ 的 3.0 M 氫氧化鈉溶液加入 100 cm³ 燒杯中，再用塑膠針筒把 2 cm³ 蓖麻油慢慢轉移至燒杯。由於蓖麻油密度較低且不溶於水，會在水面形成一層明顯油層。`,
+        eq: `試劑比例：30 cm³ 3.0 M NaOH(aq) (過量) + 2 cm³ 蓖麻油`,
+        note: `<strong>SBA 提示：</strong> 必須把油「慢慢加入」燒杯，以避免具強腐蝕性的氫氧化鈉溶液濺出傷及皮膚或眼睛。`
+      },
+      {
+        tag: `實驗步驟 2`,
+        title: `磁力攪拌加熱煮沸約 15 分鐘`,
+        desc: `小心放入磁力攪拌棒並置於磁力攪拌器熱板上，同時開啟加熱及攪拌功能，把混合物輕微煮沸約 15 分鐘，直至表面產生大量泡沫且原本浮在表面的不溶油層完全消失。`,
+        eq: `蓖麻油 (三酯) + 3 NaOH(aq) —(加熱・攪拌 15 分鐘)→ 甘油 + 肥皂(aq)`,
+        note: `<strong>SBA 提示與註2：</strong> 持續攪拌可防止溶液發生「漰沸」(bumping)；切勿煮沸至乾涸，如有需要可加入蒸餾水補充水分。`
+      },
+      {
+        tag: `實驗步驟 3`,
+        title: `加入飽和氯化鈉溶液（鹽析法）`,
+        desc: `停止加熱後，用潔淨量筒把 30 cm³ 飽和氯化鈉溶液 (saturated NaCl(aq)) 加入熱的反應混合物中，並以磁力攪拌棒徹底攪拌均勻。`,
+        eq: `NaCl(aq) 飽和溶液 → 大幅增加溶液中 [Na⁺(aq)]`,
+        note: `<strong>鹽析原理 (Salting Out)：</strong> 加入飽和 NaCl(aq) 可顯著降低肥皂在水中的溶解度，迫使肥皂從水溶液中結晶／凝結析出。`
+      },
+      {
+        tag: `實驗步驟 4`,
+        title: `白色奶油狀肥皂固體浮出分離`,
+        desc: `攪拌後靜置，大量白色奶油狀的肥皂固體會析出並浮在溶液表面，而副產物甘油、過量鹼及氯化鈉則留在下層水溶液中，隨即可以過濾及少量蒸餾水洗滌收集肥皂。`,
+        eq: `產物分離：上層白色固體 ＝ 肥皂｜下層清液 ＝ 甘油 + NaCl(aq)`,
+        note: `<strong>SBA 提示：</strong> 肥皂密度比飽和食鹽水低，故浮於液面；過濾後只應用少量冰冷蒸餾水沖洗，避免肥皂重新溶解。`
+      }
+    ];
+
+    /* Polymer Studio Data */
+    let selectedPoly = 'nylonAcid';
+    let polyChainN = 1;
+    let showRU = false;
+    let showInterfaceLab = false;
+    let condAnimActive = false;
+
+    const POLY_DATA = {
+      nylonAcid: {
+        title: `尼龍-6,6（工業路線：己二酸 + 己-1,6-二胺）`,
+        subtitle: `選定聚合物：尼龍-6,6（己二酸 + 己-1,6-二胺）｜聚酰胺 · 釋出 H₂O`,
+        typeTag: `聚酰胺 · Polyamide`,
+        linkageTag: `酰胺鍵合 –CONH–`,
+        linkageShort: `–CONH–`,
+        smallMol: `H₂O`,
+        monomerAName: `己二酸 (6個碳)`,
+        monomerBName: `己-1,6-二胺 (6個碳)`,
+        desc: `己二酸兩端各有羧基 (–COOH)，己-1,6-二胺兩端各有胺基 (–NH₂)。當兩者縮合時，羧基脫去 –OH 而胺基脫去 –H，結合釋出 1 個水分子 (H₂O)，並以酰胺鍵合 (–CONH–) 串連成長鏈。`,
+        eq: `n HOOC–(CH₂)₄–COOH  +  n H₂N–(CH₂)₆–NH₂  →  –[ CO–(CH₂)₄–CO–NH–(CH₂)₆–NH ]ₙ–  +  (2n−1) H₂O`,
+        uses: `<strong>名稱「6,6」由來與用途：</strong> 第一個「6」代表二胺中的 6 個碳，第二個「6」代表二酸中的 6 個碳。尼龍纖維質地強韌、富有彈性、易於清洗且可染色，廣泛用於繩索、魚絲、羽毛球拍線及降落傘。`
+      },
+      nylonCl: {
+        title: `尼龍-6,6（實驗室界面聚合：己二酰氯 + 己-1,6-二胺）`,
+        subtitle: `選定聚合物：尼龍-6,6（己二酰氯 + 己-1,6-二胺）｜聚酰胺 · 釋出 HCl`,
+        typeTag: `聚酰胺 · 界面縮合`,
+        linkageTag: `酰胺鍵合 –CONH–`,
+        linkageShort: `–CONH–`,
+        smallMol: `HCl`,
+        monomerAName: `己二酰氯 (6個碳)`,
+        monomerBName: `己-1,6-二胺 (6個碳)`,
+        desc: `在學校實驗室（實驗 46.5／例題 57.3），可用反應活性更高的己二酰氯 (ClOC–(CH₂)₄–COCl) 代替己二酸。醯氯上的 –Cl 與胺基上的 –H 會在室溫下迅速消去，釋出氯化氫 (HCl) 並形成同一種尼龍-6,6 重複單位。`,
+        eq: `n ClOC–(CH₂)₄–COCl  +  n H₂N–(CH₂)₆–NH₂  →  –[ CO–(CH₂)₄–CO–NH–(CH₂)₆–NH ]ₙ–  +  (2n−1) HCl`,
+        uses: `<strong>兩液層界面現象 (例題 57.3)：</strong> 環己烷（溶有己二酰氯）與水（溶有己-1,6-二胺及 NaOH）互不相溶；環己烷密度較低位於上層 P，氫氧化鈉溶液位於下層 Q，NaOH 同時負責中和所釋出的 HCl。`
+      },
+      terylene: {
+        title: `滌綸 Terylene / PET（苯-1,4-二羧酸 + 乙-1,2-二醇）`,
+        subtitle: `選定聚合物：滌綸 Terylene / PET（苯-1,4-二羧酸 + 乙-1,2-二醇）｜聚酯 · 釋出 H₂O`,
+        typeTag: `聚酯 · Polyester`,
+        linkageTag: `酯鍵合 –COO–`,
+        linkageShort: `–COO–`,
+        smallMol: `H₂O`,
+        monomerAName: `苯-1,4-二羧酸`,
+        monomerBName: `乙-1,2-二醇`,
+        desc: `滌綸（聚對苯二甲酸乙二醇酯，簡稱 PET）是最具代表性的聚酯。二羧酸兩端的 –COOH 脫去 –OH，二醇兩端的 –OH 脫去 –H，消去水分子 (H₂O) 後形成酯鍵合 (–COO–)，兩端仍留有活性官能基可繼續延伸。`,
+        eq: `n HOOC–C₆H₄–COOH  +  n HO–CH₂CH₂–OH  →  –[ CO–C₆H₄–CO–O–CH₂CH₂–O ]ₙ–  +  (2n−1) H₂O`,
+        uses: `<strong>結構特性與用途：</strong> 苯環結構賦予聚合物主鏈剛性與強度，製成的滌綸纖維強韌、抗皺、耐化學品侵蝕且不縮水，常用作紡織衣物及塑膠飲料瓶 (PET 膠樽)。`
+      }
+    };
+
+    /* ============================================================
+       SECTION 1: SAPONIFICATION RENDERING & CONTROLS
+       ============================================================ */
+    function setSapMode(mode) {
+      sapMode = mode;
+      sapStep = 0;
+      stopSapPlay();
+
+      const btnMech = document.getElementById('btn-mode-mech');
+      const btnLab = document.getElementById('btn-mode-lab');
+      const btnToggleEster = document.getElementById('btn-ester-toggle');
+      const subEl = document.getElementById('sap-subtitle');
+
+      if (btnMech) btnMech.setAttribute('aria-pressed', mode === 'mech' ? 'true' : 'false');
+      if (btnLab) btnLab.setAttribute('aria-pressed', mode === 'lab' ? 'true' : 'false');
+      if (btnToggleEster) btnToggleEster.classList.toggle('hidden', mode === 'lab');
+
+      if (subEl) {
+        subEl.textContent = mode === 'mech'
+          ? `模式：分子反應機制（4 步動態）｜` + (sapIsTriester ? `三酯（甘油三硬脂酸酯）皂化` : `一般酯（丙酸甲酯）加鹼水解`)
+          : `模式：實驗室製備肥皂 4 步實務（蓖麻油 + 3.0 M NaOH + 飽和 NaCl）`;
+      }
+
+      renderSap();
+    }
+
+    function setSapStep(idx) {
+      sapStep = idx;
+      renderSap();
+    }
+
+    function toggleEsterType() {
+      sapIsTriester = !sapIsTriester;
+      const btn = document.getElementById('btn-ester-toggle');
+      const subEl = document.getElementById('sap-subtitle');
+      if (btn) {
+        btn.textContent = sapIsTriester ? `目前：三酯（甘油三酯）↔ 切換一般酯` : `目前：一般酯（丙酸甲酯）↔ 切換三酯`;
+      }
+      if (subEl && sapMode === 'mech') {
+        subEl.textContent = `模式：分子反應機制（4 步動態）｜` + (sapIsTriester ? `三酯（甘油三硬脂酸酯）皂化` : `一般酯（丙酸甲酯）加鹼水解`);
+      }
+      renderSap();
+    }
+
+    function stopSapPlay() {
+      if (sapTimer) {
+        clearInterval(sapTimer);
+        sapTimer = null;
+      }
+      const playBtn = document.getElementById('btn-sap-play');
+      if (playBtn) playBtn.textContent = `自動播放機制`;
+    }
+
+    function toggleSapPlay() {
+      if (sapTimer) {
+        stopSapPlay();
+        return;
+      }
+      const playBtn = document.getElementById('btn-sap-play');
+      if (playBtn) playBtn.textContent = `暫停播放`;
+      sapTimer = setInterval(function () {
+        sapStep = (sapStep + 1) % 4;
+        renderSap();
+      }, 2200);
+    }
+
+    function renderSap() {
+      for (let i = 0; i < 4; i++) {
+        const b = document.getElementById('sap-s' + i);
+        if (b) {
+          if (i === sapStep) b.setAttribute('aria-current', 'step');
+          else b.removeAttribute('aria-current');
+        }
+      }
+
+      const dataArr = sapMode === 'lab'
+        ? SAP_LAB_DATA
+        : (sapIsTriester ? SAP_MECH_DATA.triester : SAP_MECH_DATA.simple);
+      const item = dataArr[sapStep];
+
+      const tagEl = document.getElementById('sap-step-tag');
+      const cntEl = document.getElementById('sap-step-counter');
+      const titleEl = document.getElementById('sap-step-title');
+      const descEl = document.getElementById('sap-step-desc');
+      const eqEl = document.getElementById('sap-step-eq');
+      const noteEl = document.getElementById('sap-step-note');
+      const capEl = document.getElementById('sap-canvas-caption');
+
+      if (tagEl) tagEl.textContent = item.tag;
+      if (cntEl) cntEl.textContent = `${sapStep + 1} / 4`;
+      if (titleEl) titleEl.textContent = item.title;
+      if (descEl) descEl.textContent = item.desc;
+      if (eqEl) eqEl.textContent = item.eq;
+      if (noteEl) noteEl.innerHTML = item.note;
+      if (capEl) {
+        capEl.textContent = sapMode === 'lab'
+          ? `圖解依據：New_Expt 46.3_c.pdf 及 cbte46_c.pdf 圖 46.6（鹽析前後狀態對比）。`
+          : `註：橙色標示反應中心與斷裂的酯鍵；藍色標示進攻的 OH⁻ 離子與醇／甘油骨架。`;
+      }
+
+      const svg = document.getElementById('sap-svg');
+      if (!svg) return;
+
+      if (sapMode === 'lab') {
+        svg.innerHTML = buildSapLabSvg(sapStep);
+      } else if (sapIsTriester) {
+        svg.innerHTML = buildSapTriesterSvg(sapStep);
+      } else {
+        svg.innerHTML = buildSapSimpleMechSvg(sapStep);
+      }
+    }
+
+    function buildSapSimpleMechSvg(step) {
+      if (step === 0) {
+        return `
+          <defs>
+            <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" style="fill: var(--data-1);" />
+            </marker>
+            <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" style="fill: var(--data-2);" />
+            </marker>
+          </defs>
+          <rect x="16" y="16" width="608" height="328" class="chem-box-bg" rx="4" />
+          <text x="34" y="44" class="chem-annotation">步驟 1：OH⁻ 親核進攻酯基上的羰基碳 (δ+)</text>
+
+          <!-- Ester molecule -->
+          <text x="115" y="175" class="chem-text" text-anchor="end">CH₃CH₂</text>
+          <line x1="125" y1="170" x2="185" y2="170" class="chem-bond" />
+          <rect x="186" y="146" width="44" height="44" rx="6" class="chem-highlight-pill" />
+          <text x="208" y="175" class="chem-text-orange" text-anchor="middle">C</text>
+          <text x="208" y="206" class="chem-text-sm" text-anchor="middle">δ+</text>
+
+          <!-- C=O -->
+          <line x1="203" y1="146" x2="203" y2="96" class="chem-bond-double" />
+          <line x1="213" y1="146" x2="213" y2="96" class="chem-bond-double" />
+          <text x="208" y="84" class="chem-text" text-anchor="middle">O (δ−)</text>
+          <path d="M 220 112 Q 245 90 226 74" class="chem-arrow-curve" marker-end="url(#arr-orange)" />
+          <text x="252" y="96" class="chem-text-sm">π 鍵打開</text>
+
+          <!-- -OCH3 -->
+          <line x1="230" y1="170" x2="295" y2="170" class="chem-bond" />
+          <text x="305" y="175" class="chem-text-blue">O</text>
+          <line x1="322" y1="170" x2="368" y2="170" class="chem-bond" />
+          <text x="376" y="175" class="chem-text-blue">CH₃</text>
+
+          <!-- Attacking OH- -->
+          <rect x="166" y="254" width="84" height="42" rx="6" class="chem-highlight-pill-blue" />
+          <text x="208" y="280" class="chem-text-blue" text-anchor="middle">:OH⁻</text>
+          <path d="M 208 252 L 208 216" style="stroke: var(--data-2); stroke-width: 2.5;" marker-end="url(#arr-blue)" />
+          <text x="234" y="238" class="chem-annotation" style="fill: var(--secondary);">孤電子對進攻</text>
+
+          <!-- Right side summary box -->
+          <line x1="445" y1="68" x2="445" y2="305" style="stroke: var(--outline-variant); stroke-width: 1;" />
+          <text x="465" y="96" class="chem-text">關鍵極性位置</text>
+          <text x="465" y="128" class="chem-annotation">1. 羰基碳因連接兩個</text>
+          <text x="465" y="148" class="chem-annotation">   電負性氧原子而帶 δ+</text>
+          <text x="465" y="182" class="chem-annotation">2. OH⁻ 作為親核試劑</text>
+          <text x="465" y="202" class="chem-annotation">   提供電子對形成新 C–O 鍵</text>
+          <text x="465" y="246" class="chem-text-orange">條件：與 NaOH(aq) 加熱</text>
+        `;
+      }
+      if (step === 1) {
+        return `
+          <defs>
+            <marker id="arr-orange2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" style="fill: var(--data-1);" />
+            </marker>
+          </defs>
+          <rect x="16" y="16" width="608" height="328" class="chem-box-bg" rx="4" />
+          <text x="34" y="44" class="chem-annotation">步驟 2：四面體中間體崩解，C–O 酯鍵斷裂</text>
+
+          <!-- Tetrahedral Intermediate -->
+          <text x="108" y="175" class="chem-text" text-anchor="end">CH₃CH₂</text>
+          <line x1="118" y1="170" x2="184" y2="170" class="chem-bond" />
+          <text x="204" y="175" class="chem-text-orange" text-anchor="middle">C</text>
+
+          <!-- Top O- -->
+          <line x1="204" y1="152" x2="204" y2="104" class="chem-bond" />
+          <text x="204" y="90" class="chem-text-orange" text-anchor="middle">O⁻</text>
+          <path d="M 190 92 Q 168 118 192 136" class="chem-arrow-curve" marker-end="url(#arr-orange2)" />
+          <text x="115" y="108" class="chem-text-sm">電子回流重建 C=O</text>
+
+          <!-- Bottom OH -->
+          <line x1="204" y1="186" x2="204" y2="236" class="chem-bond-blue" />
+          <text x="204" y="256" class="chem-text-blue" text-anchor="middle">OH</text>
+
+          <!-- Leaving -OCH3 -->
+          <line x1="224" y1="170" x2="288" y2="170" class="chem-dash" />
+          <line x1="248" y1="154" x2="264" y2="186" style="stroke: var(--error); stroke-width: 3;" />
+          <line x1="264" y1="154" x2="248" y2="186" style="stroke: var(--error); stroke-width: 3;" />
+          <text x="256" y="142" class="chem-text-orange" text-anchor="middle">酯鍵斷裂</text>
+
+          <rect x="296" y="146" width="110" height="44" rx="6" class="chem-highlight-pill-blue" />
+          <text x="351" y="175" class="chem-text-blue" text-anchor="middle">⁻OCH₃ (脫離)</text>
+
+          <!-- Products arrow -->
+          <text x="452" y="128" class="chem-text">短暫生成：</text>
+          <text x="452" y="160" class="chem-text-orange">CH₃CH₂COOH</text>
+          <text x="452" y="182" class="chem-text-sm">(羧酸)</text>
+          <text x="452" y="220" class="chem-text-blue">+ CH₃O⁻</text>
+          <text x="452" y="242" class="chem-text-sm">(強鹼性烷氧離子)</text>
+        `;
+      }
+      if (step === 2) {
+        return `
+          <defs>
+            <marker id="arr-green3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" style="fill: var(--data-3);" />
+            </marker>
+          </defs>
+          <rect x="16" y="16" width="608" height="328" class="chem-box-bg" rx="4" />
+          <text x="34" y="44" class="chem-annotation">步驟 3：快速不可逆質子轉移（酸鹼中和驅動反應徹底進行）</text>
+
+          <!-- Carboxylic acid -->
+          <text x="160" y="168" class="chem-text" text-anchor="end">CH₃CH₂–C(=O)–O</text>
+          <rect x="164" y="142" width="38" height="36" rx="6" class="chem-highlight-pill-green" />
+          <text x="183" y="166" class="chem-text-green" text-anchor="middle">H⁺</text>
+
+          <!-- Alkoxide grabbing H+ -->
+          <rect x="260" y="140" width="96" height="40" rx="6" class="chem-highlight-pill-blue" />
+          <text x="308" y="166" class="chem-text-blue" text-anchor="middle">⁻OCH₃</text>
+
+          <path d="M 275 138 Q 228 96 190 136" style="stroke: var(--data-3); stroke-width: 2.5; fill: none;" marker-end="url(#arr-green3)" />
+          <text x="230" y="102" class="chem-text-green" text-anchor="middle">奪取質子 (極快！)</text>
+
+          <!-- Irreversible Arrow -->
+          <line x1="120" y1="224" x2="520" y2="224" style="stroke: var(--on-surface); stroke-width: 2;" />
+          <polygon points="520,218 534,224 520,230" style="fill: var(--on-surface);" />
+          <text x="320" y="212" class="chem-text-orange" text-anchor="middle">不可逆反應 (Irreversible)</text>
+
+          <!-- Final stabilized products -->
+          <rect x="74" y="252" width="220" height="58" rx="4" class="chem-highlight-pill" />
+          <text x="184" y="278" class="chem-text-orange" text-anchor="middle">CH₃CH₂–COO⁻</text>
+          <text x="184" y="298" class="chem-text-sm" text-anchor="middle">羧酸根離子（負電荷共振穩定）</text>
+
+          <rect x="348" y="252" width="200" height="58" rx="4" class="chem-highlight-pill-blue" />
+          <text x="448" y="278" class="chem-text-blue" text-anchor="middle">CH₃OH</text>
+          <text x="448" y="298" class="chem-text-sm" text-anchor="middle">甲醇（醇類生成物）</text>
+        `;
+      }
+      return `
+        <rect x="16" y="16" width="608" height="328" class="chem-box-bg" rx="4" />
+        <text x="34" y="44" class="chem-annotation">步驟 4：完整加鹼水解結果（若要取回游離羧酸，須再加稀強酸）</text>
+
+        <!-- Overall Equation Cards -->
+        <rect x="44" y="78" width="552" height="82" rx="4" style="fill: var(--background); stroke: var(--outline-variant);" />
+        <text x="64" y="108" class="chem-text">丙酸甲酯 + NaOH(aq)  —(回流加熱)→  丙酸鈉 + 甲醇</text>
+        <text x="64" y="138" class="chem-text-orange">CH₃CH₂COOCH₃  +  NaOH(aq)  →  CH₃CH₂COO⁻Na⁺(aq)  +  CH₃OH(aq)</text>
+
+        <!-- Optional Acidification -->
+        <rect x="44" y="190" width="552" height="114" rx="4" style="fill: var(--tint-2); stroke: var(--data-2);" />
+        <text x="64" y="220" class="chem-text-blue">補充步驟（cbte44_c.pdf）：加入過量稀強酸如 HCl(aq)</text>
+        <text x="64" y="250" class="chem-text">CH₃CH₂COO⁻(aq)  +  H⁺(aq)  →  CH₃CH₂COOH(aq)</text>
+        <text x="64" y="280" class="chem-annotation">酸化將羧酸鹽轉回丙酸；若是製造肥皂（第46章），則不酸化，保留羧酸鈉鹽！</text>
+      `;
+    }
+
+    function buildSapTriesterSvg(step) {
+      const cleaved = step >= 1;
+      const neutralized = step >= 2;
+      const done = step >= 3;
+
+      return `
+        <rect x="16" y="16" width="608" height="328" class="chem-box-bg" rx="4" />
+        <text x="34" y="44" class="chem-annotation">三酯皂化機制（步驟 ${step + 1} / 4）：甘油三硬脂酸酯 → 甘油 + 3 × 硬脂酸鈉</text>
+
+        <!-- Glycerol 3-carbon vertical backbone -->
+        <rect x="52" y="76" width="110" height="228" rx="6" class="${neutralized ? 'chem-highlight-pill-blue' : 'chem-box-bg'}" />
+        <text x="107" y="114" class="chem-text-blue" text-anchor="middle">CH₂</text>
+        <line x1="107" y1="122" x2="107" y2="162" class="chem-bond-blue" />
+        <text x="107" y="186" class="chem-text-blue" text-anchor="middle">CH</text>
+        <line x1="107" y1="194" x2="107" y2="234" class="chem-bond-blue" />
+        <text x="107" y="258" class="chem-text-blue" text-anchor="middle">CH₂</text>
+        <text x="107" y="290" class="chem-text-sm" text-anchor="middle">${neutralized ? '甘油骨架 (C₃)' : '三酯甘油端'}</text>
+
+        <!-- 3 ester linkages -->
+        ${[108, 180, 252].map(function (y, i) {
+          const shiftX = cleaved ? 78 : 0;
+          return `
+            <line x1="130" y1="${y}" x2="180" y2="${y}" class="${cleaved ? 'chem-dash' : 'chem-bond'}" />
+            <text x="195" y="${y + 5}" class="chem-text-blue" text-anchor="middle">${neutralized ? 'OH' : 'O'}</text>
+            ${!cleaved ? `
+              <line x1="214" y1="${y}" x2="262" y2="${y}" class="chem-bond-orange" />
+              <text x="272" y="${y + 5}" class="chem-text-orange">C(=O)–C₁₇H₃₅</text>
+            ` : `
+              <text x="236" y="${y + 5}" class="chem-text-orange">✂</text>
+              <rect x="${268 + shiftX * 0.2}" y="${y - 18}" width="290" height="36" rx="4" class="chem-highlight-pill" />
+              <text x="${284 + shiftX * 0.2}" y="${y + 5}" class="chem-text-orange">
+                ${neutralized ? 'Na⁺ ⁻OOC–C₁₇H₃₅ (硬脂酸鈉)' : 'C₁₇H₃₅–COOH (待中和)'}
+              </text>
+            `}
+          `;
+        }).join('')}
+
+        ${step === 0 ? `
+          <rect x="424" y="84" width="166" height="202" rx="4" class="chem-highlight-pill-blue" />
+          <text x="507" y="128" class="chem-text-blue" text-anchor="middle">3 × OH⁻ 離子</text>
+          <text x="507" y="158" class="chem-annotation" text-anchor="middle">分別進攻三個</text>
+          <text x="507" y="178" class="chem-annotation" text-anchor="middle">羰基碳 C=O (δ+)</text>
+          <text x="507" y="228" class="chem-text-orange" text-anchor="middle">需要 3 摩爾 NaOH</text>
+          <text x="507" y="252" class="chem-text-sm" text-anchor="middle">每 1 摩爾三酯</text>
+        ` : ''}
+
+        ${done ? `
+          <text x="320" y="330" class="chem-text-green" text-anchor="middle">✓ 皂化完成：共生成 1 摩爾甘油（溶於水）及 3 摩爾硬脂酸鈉（肥皂）</text>
+        ` : ''}
+      `;
+    }
+
+    function buildSapLabSvg(step) {
+      const hasOilLayer = step === 0;
+      const isHeating = step === 1;
+      const hasSalt = step >= 2;
+      const hasSoapTop = step === 3;
+
+      return `
+        <rect x="16" y="16" width="608" height="328" class="chem-box-bg" rx="4" />
+        <text x="34" y="44" class="chem-annotation">實驗室製備肥皂裝置圖（階段 ${step + 1} / 4）</text>
+
+        <!-- Hotplate -->
+        <rect x="160" y="276" width="210" height="38" rx="4" style="fill: var(--surface-container-high); stroke: var(--on-surface); stroke-width: 1.8;" />
+        <text x="265" y="300" class="chem-text-sm" text-anchor="middle">${isHeating ? '磁力攪拌器熱板（加熱 + 攪拌中）' : '磁力攪拌器熱板'}</text>
+        ${isHeating ? `<circle cx="185" cy="295" r="5" style="fill: var(--data-1);" />` : ''}
+
+        <!-- Beaker (100 cm3) -->
+        <path d="M 192 108 L 192 268 Q 192 276 200 276 L 330 276 Q 338 276 338 268 L 338 108" style="fill: var(--background); stroke: var(--on-surface); stroke-width: 2.2;" />
+        <line x1="184" y1="108" x2="192" y2="108" class="chem-bond" />
+        <line x1="338" y1="108" x2="346" y2="108" class="chem-bond" />
+
+        <!-- Aqueous Solution inside beaker -->
+        <rect x="195" y="166" width="140" height="108" style="fill: var(--tint-2);" />
+
+        <!-- Oil layer (Step 0) -->
+        ${hasOilLayer ? `
+          <rect x="195" y="150" width="140" height="16" style="fill: var(--tint-1); stroke: var(--data-1); stroke-width: 1.2;" />
+          <text x="366" y="160" class="chem-text-orange">← 2 cm³ 蓖麻油（不溶油層）</text>
+          <!-- Syringe -->
+          <rect x="254" y="64" width="22" height="54" style="fill: var(--surface-container); stroke: var(--on-surface); stroke-width: 1.5;" />
+          <line x1="265" y1="118" x2="265" y2="142" class="chem-bond-orange" />
+          <text x="366" y="92" class="chem-annotation">塑膠針筒慢慢加入</text>
+        ` : ''}
+
+        <!-- Heating bubbles & foam (Step 1) -->
+        ${isHeating ? `
+          <rect x="195" y="146" width="140" height="20" style="fill: var(--surface-container); stroke: var(--outline-variant);" />
+          <circle cx="220" cy="156" r="5" style="fill: var(--background); stroke: var(--outline);" />
+          <circle cx="248" cy="154" r="6" style="fill: var(--background); stroke: var(--outline);" />
+          <circle cx="285" cy="158" r="5" style="fill: var(--background); stroke: var(--outline);" />
+          <circle cx="312" cy="154" r="6" style="fill: var(--background); stroke: var(--outline);" />
+          <text x="366" y="160" class="chem-text-orange">← 產生大量泡沫（油層消失）</text>
+          <text x="366" y="216" class="chem-text-blue">← 磁力攪拌棒防止漰沸</text>
+        ` : ''}
+
+        <!-- Magnetic stirrer bar -->
+        <rect x="242" y="260" width="46" height="9" rx="4" style="fill: var(--on-surface);" />
+
+        <!-- Saturated NaCl poured (Step 2) -->
+        ${hasSalt && !hasSoapTop ? `
+          <path d="M 285 68 L 268 158" style="stroke: var(--data-3); stroke-width: 4; stroke-dasharray: 4 3;" />
+          <text x="366" y="102" class="chem-text-green">加入 30 cm³ 飽和 NaCl(aq)</text>
+          <text x="366" y="128" class="chem-annotation">鹽析：降低肥皂在水中溶解度</text>
+          <text x="366" y="210" class="chem-text-blue">肥皂分子開始凝結析出</text>
+        ` : ''}
+
+        <!-- Soap floating solid (Step 3) -->
+        ${hasSoapTop ? `
+          <path d="M 195 148 Q 225 138 265 144 Q 305 150 335 142 L 335 170 L 195 170 Z" style="fill: var(--tint-1); stroke: var(--data-1); stroke-width: 2;" />
+          <text x="265" y="162" class="chem-text-orange" text-anchor="middle">肥皂固體</text>
+          <text x="366" y="154" class="chem-text-orange">← 白色奶油狀肥皂浮於表面</text>
+          <text x="366" y="218" class="chem-text-blue">← 水層含甘油及 NaCl(aq)</text>
+        ` : ''}
+
+        <text x="265" y="232" class="chem-text-sm" text-anchor="middle">${hasOilLayer ? '30 cm³ 3.0 M NaOH(aq)' : (hasSoapTop ? '下層水溶液' : '反應混合物')}</text>
+      `;
+    }
+
+    /* ============================================================
+       SECTION 2: CONDENSATION POLYMERIZATION STUDIO
+       ============================================================ */
+    function selectPolymer(key) {
+      selectedPoly = key;
+      polyChainN = 1;
+      condAnimActive = false;
+
+      const mapIds = {
+        nylonAcid: 'poly-nylon-acid',
+        nylonCl: 'poly-nylon-cl',
+        terylene: 'poly-terylene'
+      };
+      Object.keys(mapIds).forEach(function (k) {
+        const el = document.getElementById(mapIds[k]);
+        if (el) el.setAttribute('aria-pressed', k === key ? 'true' : 'false');
+      });
+
+      renderCondensation();
+    }
+
+    function triggerCondensationAnim() {
+      condAnimActive = true;
+      renderCondensation();
+    }
+
+    function extendPolymerChain() {
+      if (polyChainN < 3) {
+        polyChainN += 1;
+      } else {
+        polyChainN = 1;
+      }
+      condAnimActive = true;
+      renderCondensation();
+    }
+
+    function resetPolymerChain() {
+      polyChainN = 1;
+      condAnimActive = false;
+      renderCondensation();
+    }
+
+    function toggleRepeatingUnit() {
+      showRU = !showRU;
+      const btn = document.getElementById('btn-toggle-ru');
+      if (btn) btn.setAttribute('aria-pressed', showRU ? 'true' : 'false');
+      renderCondensation();
+    }
+
+    function toggleInterfaceLab() {
+      showInterfaceLab = !showInterfaceLab;
+      const btn = document.getElementById('btn-toggle-beaker');
+      if (btn) btn.setAttribute('aria-pressed', showInterfaceLab ? 'true' : 'false');
+      renderCondensation();
+    }
+
+    function renderCondensation() {
+      const p = POLY_DATA[selectedPoly];
+      const subEl = document.getElementById('cond-subtitle');
+      const typeTag = document.getElementById('cond-type-tag');
+      const linkTag = document.getElementById('cond-linkage-tag');
+      const titleEl = document.getElementById('cond-title');
+      const descEl = document.getElementById('cond-desc');
+      const eqEl = document.getElementById('cond-eq');
+      const usesEl = document.getElementById('cond-uses');
+
+      const numLinks = 2 * polyChainN - 1;
+      const numSmall = 2 * polyChainN - 1;
+
+      if (subEl) subEl.textContent = p.subtitle;
+      if (typeTag) typeTag.textContent = p.typeTag;
+      if (linkTag) linkTag.textContent = p.linkageTag;
+      if (titleEl) titleEl.textContent = p.title;
+      if (descEl) descEl.textContent = p.desc;
+      if (eqEl) eqEl.textContent = p.eq;
+      if (usesEl) usesEl.innerHTML = p.uses;
+
+      const mN = document.getElementById('metric-n');
+      const mB = document.getElementById('metric-bonds');
+      const mS = document.getElementById('metric-small');
+      const mF = document.getElementById('metric-formula');
+
+      if (mN) mN.textContent = `n = ${polyChainN} (${polyChainN} 對單體)`;
+      if (mB) mB.textContent = `${numLinks} 個 ${p.linkageShort}`;
+      if (mS) mS.textContent = `${numSmall} 個 ${p.smallMol}`;
+      if (mF) mF.textContent = `n 對單體釋出 (2n−1) ≈ 2n 個 ${p.smallMol}`;
+
+      const svg = document.getElementById('cond-svg');
+      if (!svg) return;
+
+      if (showInterfaceLab) {
+        svg.innerHTML = buildInterfaceLabSvg(selectedPoly);
+      } else {
+        svg.innerHTML = buildCondensationSvg(selectedPoly, polyChainN, condAnimActive, showRU);
+      }
+    }
+
+    function buildCondensationSvg(polyKey, n, animated, showBrackets) {
+      const p = POLY_DATA[polyKey];
+      const isNylon = polyKey !== 'terylene';
+      const leaveA = polyKey === 'nylonCl' ? 'Cl' : 'OH';
+      const coreA = isNylon ? '(CH₂)₄' : 'C₆H₄';
+      const coreB = isNylon ? '(CH₂)₆' : 'CH₂CH₂';
+      const linkHead = isNylon ? 'NH' : 'O';
+      const endLeft = polyKey === 'nylonCl' ? 'Cl–CO' : 'HO–CO';
+      const endRight = isNylon ? 'NH₂' : 'OH';
+
+      // Mode n === 1: detailed monomer-approach & small-molecule elimination diagram
+      if (n === 1) {
+        const approachOffset = animated ? 14 : 0;
+        return `
+          <rect x="14" y="14" width="632" height="322" class="chem-box-bg" rx="4" />
+          <text x="32" y="42" class="chem-annotation">
+            ${animated ? `縮合進行中：消去 1 個 ${p.smallMol} 分子，形成 ${p.linkageTag}` : `反應前：單體 A (${p.monomerAName}) 與單體 B (${p.monomerBName})`}
+          </text>
+
+          <!-- Monomer A -->
+          <g transform="translate(${approachOffset}, 0)">
+            <rect x="44" y="128" width="218" height="62" rx="4" class="chem-highlight-pill" />
+            <text x="128" y="164" class="chem-text-orange" text-anchor="middle">${endLeft}–${coreA}–CO</text>
+            <text x="153" y="212" class="chem-text-sm" text-anchor="middle">單體 A：${p.monomerAName}</text>
+
+            ${!animated ? `
+              <rect x="206" y="136" width="44" height="44" rx="4" style="fill: var(--tint-3); stroke: var(--data-3); stroke-width: 1.5;" />
+              <text x="228" y="164" class="chem-text-green" text-anchor="middle">–${leaveA}</text>
+            ` : ''}
+          </g>
+
+          <!-- Monomer B -->
+          <g transform="translate(${-approachOffset}, 0)">
+            <rect x="388" y="128" width="222" height="62" rx="4" class="chem-highlight-pill-blue" />
+            ${!animated ? `
+              <rect x="398" y="136" width="38" height="44" rx="4" style="fill: var(--tint-3); stroke: var(--data-3); stroke-width: 1.5;" />
+              <text x="417" y="164" class="chem-text-green" text-anchor="middle">H–</text>
+              <text x="518" y="164" class="chem-text-blue" text-anchor="middle">${linkHead}–${coreB}–${endRight}</text>
+            ` : `
+              <text x="498" y="164" class="chem-text-blue" text-anchor="middle">${linkHead}–${coreB}–${endRight}</text>
+            `}
+            <text x="498" y="212" class="chem-text-sm" text-anchor="middle">單體 B：${p.monomerBName}</text>
+          </g>
+
+          <!-- Elimination / Newly formed bond -->
+          ${!animated ? `
+            <text x="325" y="164" class="chem-text" text-anchor="middle">+</text>
+            <path d="M 242 136 Q 325 84 408 136" style="stroke: var(--data-3); stroke-width: 2; stroke-dasharray: 5 4; fill: none;" />
+            <text x="325" y="96" class="chem-text-green" text-anchor="middle">將消去 ${p.smallMol}（${leaveA} + H）</text>
+          ` : `
+            <!-- Newly formed amide/ester linkage -->
+            <line x1="274" y1="159" x2="376" y2="159" class="chem-bond-green" />
+            <rect x="282" y="138" width="88" height="38" rx="4" class="chem-highlight-pill-green" />
+            <text x="326" y="162" class="chem-text-green" text-anchor="middle">${p.linkageShort}</text>
+
+            <!-- Eliminated small molecule floating upward -->
+            <g class="leaving-anim">
+              <rect x="276" y="88" width="100" height="34" rx="16" class="chem-highlight-pill-green" />
+              <text x="326" y="110" class="chem-text-green" text-anchor="middle">+ ${p.smallMol} ↑</text>
+            </g>
+
+            <!-- Remaining active ends callout -->
+            <text x="64" y="264" class="chem-text-orange">← 未反應官能基（可繼續延長）</text>
+            <text x="594" y="264" class="chem-text-blue" text-anchor="end">未反應官能基（可繼續延長） →</text>
+          `}
+
+          ${showBrackets ? `
+            <path d="M 102 108 L 88 108 L 88 232 L 102 232" style="stroke: var(--on-surface); stroke-width: 2.5; fill: none;" />
+            <path d="M 548 108 L 562 108 L 562 232 L 548 232" style="stroke: var(--on-surface); stroke-width: 2.5; fill: none;" />
+            <text x="572" y="232" class="chem-text">n</text>
+            <text x="330" y="308" class="chem-text" text-anchor="middle">重複單位：–[ CO–${coreA}–CO–${linkHead}–${coreB}–${linkHead} ]–</text>
+          ` : `
+            <text x="330" y="308" class="chem-annotation" text-anchor="middle">提示：點擊「延長鏈段」觀察雙端如何繼續縮合，或點擊「顯示重複單位括號」。</text>
+          `}
+        `;
+      }
+
+      // Mode n === 2 or 3: Multi-unit growing polymer chain view
+      const units = [];
+      const unitWidth = n === 2 ? 268 : 186;
+      const startX = n === 2 ? 60 : 48;
+      for (let i = 0; i < n; i++) {
+        const x = startX + i * unitWidth;
+        units.push(`
+          <rect x="${x}" y="132" width="${unitWidth * 0.46}" height="52" rx="4" class="chem-highlight-pill" />
+          <text x="${x + unitWidth * 0.23}" y="163" class="chem-text-orange" text-anchor="middle">${n === 3 ? (isNylon ? 'CO(CH₂)₄CO' : 'CO·Ar·CO') : `CO–${coreA}–CO`}</text>
+          <line x1="${x + unitWidth * 0.46}" y1="158" x2="${x + unitWidth * 0.54}" y2="158" class="chem-bond-green" />
+          <rect x="${x + unitWidth * 0.54}" y="132" width="${unitWidth * 0.42}" height="52" rx="4" class="chem-highlight-pill-blue" />
+          <text x="${x + unitWidth * 0.75}" y="163" class="chem-text-blue" text-anchor="middle">${n === 3 ? `${linkHead}·R·${linkHead}` : `${linkHead}–${coreB}–${linkHead}`}</text>
+          ${i < n - 1 ? `<line x1="${x + unitWidth * 0.96}" y1="158" x2="${x + unitWidth}" y2="158" class="chem-bond-green" />` : ''}
+        `);
+      }
+
+      const endX = startX + n * unitWidth;
+      const smallBadges = [];
+      const totalSmall = 2 * n - 1;
+      for (let s = 0; s < totalSmall; s++) {
+        const bx = 120 + s * (420 / totalSmall);
+        smallBadges.push(`
+          <g class="leaving-anim">
+            <rect x="${bx}" y="78" width="66" height="28" rx="14" class="chem-highlight-pill-green" />
+            <text x="${bx + 33}" y="97" class="chem-text-green" text-anchor="middle">${p.smallMol} ↑</text>
+          </g>
+        `);
+      }
+
+      return `
+        <rect x="14" y="14" width="632" height="322" class="chem-box-bg" rx="4" />
+        <text x="32" y="42" class="chem-annotation">聚合物鏈延伸中（n = ${n} 個重複單位）：已形成 ${2 * n - 1} 個 ${p.linkageShort} 鍵合</text>
+
+        ${smallBadges.join('')}
+
+        <!-- Left & Right open polymer ends -->
+        <line x1="26" y1="158" x2="${startX}" y2="158" class="chem-bond" />
+        ${units.join('')}
+        <line x1="${endX - 8}" y1="158" x2="${endX + 16}" y2="158" class="chem-bond" />
+
+        ${showBrackets ? `
+          <path d="M ${startX + 6} 118 L ${startX - 4} 118 L ${startX - 4} 200 L ${startX + 6} 200" style="stroke: var(--on-surface); stroke-width: 2.5; fill: none;" />
+          <path d="M ${startX + unitWidth - 16} 118 L ${startX + unitWidth - 6} 118 L ${startX + unitWidth - 6} 200 L ${startX + unitWidth - 16} 200" style="stroke: var(--on-surface); stroke-width: 2.5; fill: none;" />
+          <text x="${startX + unitWidth + 2}" y="200" class="chem-text">n</text>
+        ` : ''}
+
+        <rect x="44" y="232" width="572" height="72" rx="4" style="fill: var(--background); stroke: var(--outline-variant);" />
+        <text x="64" y="260" class="chem-text">重複單位結構：–[ CO–${coreA}–CO–${linkHead}–${coreB}–${linkHead} ]–</text>
+        <text x="64" y="286" class="chem-annotation">共消耗 ${n} 個單體 A + ${n} 個單體 B（總計 ${2 * n} 個分子），產生 ${2 * n - 1} 個新鍵合與 ${2 * n - 1} 個 ${p.smallMol}。</text>
+      `;
+    }
+
+    function buildInterfaceLabSvg(polyKey) {
+      return `
+        <rect x="14" y="14" width="632" height="322" class="chem-box-bg" rx="4" />
+        <text x="32" y="42" class="chem-annotation">實驗 46.5 ／ 例題 57.3：尼龍-6,6 界面縮合聚合裝置</text>
+
+        <!-- Beaker -->
+        <path d="M 160 118 L 160 286 Q 160 296 170 296 L 320 296 Q 330 296 330 286 L 330 118" style="fill: var(--background); stroke: var(--on-surface); stroke-width: 2.2;" />
+
+        <!-- Bottom layer Q (aqueous NaOH + hexane-1,6-diamine) -->
+        <rect x="163" y="208" width="164" height="85" style="fill: var(--tint-2);" />
+        <text x="245" y="256" class="chem-text-blue" text-anchor="middle">液層 Q（較高密度）</text>
+
+        <!-- Top layer P (cyclohexane + hexanedioyl dichloride) -->
+        <rect x="163" y="144" width="164" height="62" style="fill: var(--tint-1);" />
+        <text x="245" y="180" class="chem-text-orange" text-anchor="middle">液層 P（較低密度）</text>
+
+        <!-- Nylon film at interface -->
+        <line x1="163" y1="207" x2="327" y2="207" style="stroke: var(--on-surface); stroke-width: 4;" />
+        <!-- Drawn up thread by forceps -->
+        <path d="M 245 207 Q 242 150 245 78" style="stroke: var(--on-surface); stroke-width: 3; fill: none;" />
+        <line x1="234" y1="54" x2="245" y2="78" class="chem-bond" />
+        <line x1="256" y1="54" x2="245" y2="78" class="chem-bond" />
+        <text x="270" y="76" class="chem-text">鑷子抽走尼龍薄膜</text>
+
+        <!-- Right-side labels -->
+        <text x="356" y="168" class="chem-text-orange">液層 P：己二酰氯（溶於環己烷）</text>
+        <text x="356" y="188" class="chem-annotation">環己烷密度較水低，浮於上層</text>
+
+        <text x="356" y="220" class="chem-text">界面處迅速縮合生成尼龍-6,6 薄膜</text>
+
+        <text x="356" y="254" class="chem-text-blue">液層 Q：己-1,6-二胺（溶於 NaOH(aq)）</text>
+        <text x="356" y="274" class="chem-annotation">水與環己烷不互溶；NaOH 中和副產物 HCl</text>
+
+        ${polyKey === 'terylene' ? `
+          <text x="356" y="308" class="chem-text-sm">（註：此界面裝置主要用於二酰氯製備尼龍-6,6）</text>
+        ` : ''}
+      `;
+    }
+
+    /* ============================================================
+       SECTION 3: ADDITION VS CONDENSATION SIDE-BY-SIDE ANIMATOR
+       ============================================================ */
+    let compAnimated = false;
+
+    function playComparisonAnim() {
+      compAnimated = true;
+      renderComparison();
+    }
+
+    function resetComparisonAnim() {
+      compAnimated = false;
+      renderComparison();
+    }
+
+    function renderComparison() {
+      const addSvg = document.getElementById('comp-svg-add');
+      const condSvg = document.getElementById('comp-svg-cond');
+      const addStatus = document.getElementById('comp-status-add');
+      const condStatus = document.getElementById('comp-status-cond');
+
+      if (addStatus) {
+        addStatus.textContent = compAnimated ? `已聚合：原子保留 100%（無失重）` : `原子保留：100%`;
+      }
+      if (condStatus) {
+        condStatus.textContent = compAnimated ? `已聚合：釋出 2 H₂O（質量減少）` : `副產物：等待反應`;
+      }
+
+      if (addSvg) {
+        addSvg.innerHTML = compAnimated
+          ? `
+            <rect x="8" y="8" width="444" height="204" class="chem-box-bg" rx="4" />
+            <text x="24" y="34" class="chem-annotation">反應後：π 鍵打開形成飽和 –C–C– 主鏈，全部 C、H 原子保留</text>
+
+            <line x1="36" y1="114" x2="424" y2="114" class="chem-bond-orange" />
+            ${[80, 152, 232, 304, 376].map(function (x, idx) {
+              if (idx === 4) return '';
+              return `
+                <rect x="${x - 22}" y="94" width="44" height="38" rx="4" class="chem-highlight-pill" />
+                <text x="${x}" y="118" class="chem-text-orange" text-anchor="middle">CH₂</text>
+              `;
+            }).join('')}
+
+            <!-- Repeating unit bracket -->
+            <path d="M 62 74 L 50 74 L 50 152 L 62 152" style="stroke: var(--on-surface); stroke-width: 2; fill: none;" />
+            <path d="M 170 74 L 182 74 L 182 152 L 170 152" style="stroke: var(--on-surface); stroke-width: 2; fill: none;" />
+            <text x="188" y="152" class="chem-text">n</text>
+
+            <text x="230" y="186" class="chem-text-green" text-anchor="middle">✓ 無小分子副產物｜聚合物實驗式 = CH₂（與乙烯相同）</text>
+          `
+          : `
+            <rect x="8" y="8" width="444" height="204" class="chem-box-bg" rx="4" />
+            <text x="24" y="34" class="chem-annotation">反應前：多個乙烯分子 (CH₂=CH₂) 各自帶有 C=C 雙鍵</text>
+
+            <!-- Ethene 1 -->
+            <rect x="34" y="84" width="166" height="58" rx="4" class="chem-highlight-pill" />
+            <text x="72" y="118" class="chem-text" text-anchor="middle">CH₂</text>
+            <line x1="94" y1="108" x2="140" y2="108" class="chem-bond-orange" />
+            <line x1="94" y1="118" x2="140" y2="118" class="chem-bond-orange" />
+            <text x="164" y="118" class="chem-text" text-anchor="middle">CH₂</text>
+
+            <text x="230" y="118" class="chem-text" text-anchor="middle">+</text>
+
+            <!-- Ethene 2 -->
+            <rect x="260" y="84" width="166" height="58" rx="4" class="chem-highlight-pill" />
+            <text x="298" y="118" class="chem-text" text-anchor="middle">CH₂</text>
+            <line x1="320" y1="108" x2="366" y2="108" class="chem-bond-orange" />
+            <line x1="320" y1="118" x2="366" y2="118" class="chem-bond-orange" />
+            <text x="390" y="118" class="chem-text" text-anchor="middle">CH₂</text>
+
+            <text x="230" y="180" class="chem-annotation" text-anchor="middle">準備進行加成聚合：雙鍵電子向外連結鄰近單體</text>
+          `;
+      }
+
+      if (condSvg) {
+        condSvg.innerHTML = compAnimated
+          ? `
+            <rect x="8" y="8" width="444" height="204" class="chem-box-bg" rx="4" />
+            <text x="24" y="34" class="chem-annotation">反應後：形成 –CONH– 酰胺鍵合，同時釋出細小水分子</text>
+
+            <rect x="34" y="102" width="150" height="44" rx="4" class="chem-highlight-pill" />
+            <text x="109" y="129" class="chem-text-orange" text-anchor="middle">–CO–(CH₂)₄–CO–</text>
+
+            <line x1="184" y1="124" x2="224" y2="124" class="chem-bond-green" />
+
+            <rect x="224" y="102" width="194" height="44" rx="4" class="chem-highlight-pill-blue" />
+            <text x="321" y="129" class="chem-text-blue" text-anchor="middle">NH–(CH₂)₆–NH–</text>
+
+            <g class="leaving-anim">
+              <rect x="156" y="64" width="106" height="26" rx="13" class="chem-highlight-pill-green" />
+              <text x="209" y="82" class="chem-text-green" text-anchor="middle">+ H₂O ↑</text>
+            </g>
+
+            <text x="230" y="186" class="chem-text-blue" text-anchor="middle">主鏈含雜原子 (N, O)｜聚合物質量 &lt; 單體總質量</text>
+          `
+          : `
+            <rect x="8" y="8" width="444" height="204" class="chem-box-bg" rx="4" />
+            <text x="24" y="34" class="chem-annotation">反應前：二酸 (–COOH) 與二胺 (–NH₂) 兩端皆具官能基</text>
+
+            <rect x="28" y="84" width="176" height="58" rx="4" class="chem-highlight-pill" />
+            <text x="116" y="118" class="chem-text-orange" text-anchor="middle">HOOC–(CH₂)₄–CO·OH</text>
+
+            <text x="230" y="118" class="chem-text" text-anchor="middle">+</text>
+
+            <rect x="256" y="84" width="176" height="58" rx="4" class="chem-highlight-pill-blue" />
+            <text x="344" y="118" class="chem-text-blue" text-anchor="middle">H·HN–(CH₂)₆–NH₂</text>
+
+            <text x="230" y="180" class="chem-annotation" text-anchor="middle">準備進行縮合聚合：末端 –OH 與 –H 結合脫去</text>
+          `;
+      }
+    }
+
+    /* ============================================================
+       SECTION 4: INTERACTIVE HKDSE STRUCTURE DEDUCTION PRACTICE
+       ============================================================ */
+    const QUIZ_ITEMS = [
+      {
+        id: 0,
+        title: `題 1｜四氟乙烯 (CF₂=CF₂)（第57章 特氟綸）`,
+        svg: `
+          <text x="64" y="64" class="chem-text" text-anchor="middle">F₂C</text>
+          <line x1="88" y1="54" x2="148" y2="54" class="chem-bond-orange" />
+          <line x1="88" y1="64" x2="148" y2="64" class="chem-bond-orange" />
+          <text x="176" y="64" class="chem-text" text-anchor="middle">CF₂</text>
+          <text x="120" y="96" class="chem-text-sm" text-anchor="middle">特氟綸 (PTFE) 單體</text>
+        `,
+        options: [
+          `加成聚合：含 C=C 雙鍵，重複單位 –[CF₂–CF₂]–`,
+          `縮合聚合：消去 HF 小分子形成聚合物`,
+          `無法聚合：氟原子電負性過高無法鍵合`
+        ],
+        answer: 0,
+        explain: `正確！四氟乙烯含有碳-碳雙鍵 (C=C)，經加成聚合生成聚四氟乙烯 (PTFE／特氟綸)，過程中沒有失去任何原子。`
+      },
+      {
+        id: 1,
+        title: `題 2｜聚羥基丁酸酯 PHB 部分結構（例題 57.5）`,
+        svg: `
+          <text x="140" y="42" class="chem-text" text-anchor="middle">–[ O–CH(CH₃)–CH₂–CO ]–</text>
+          <line x1="176" y1="50" x2="210" y2="50" class="chem-bond-blue" />
+          <text x="140" y="84" class="chem-text-sm" text-anchor="middle">注意重複單位兩端的鍵合特徵</text>
+        `,
+        options: [
+          `加成聚合：由含 C=C 的丁烯酸單體製成`,
+          `縮合聚合：主鏈含酯鍵合，由單一羥基酸單體消去 H₂O 製成`,
+          `皂化反應：屬三酯在 NaOH 中斷裂產物`
+        ],
+        answer: 1,
+        explain: `正確！主鏈出現酯鍵合 (–COO–)，屬於聚酯縮合聚合物。它的單一單體為 3-羥基丁酸 (HO–CH(CH₃)–CH₂–COOH)，分子兩端同時含 –OH 與 –COOH，縮合時消去 H₂O。`
+      },
+      {
+        id: 2,
+        title: `題 3｜對苯二甲酰氯 + 1,4-二氨基苯（凱庫勒 Kevlar）`,
+        svg: `
+          <text x="140" y="44" class="chem-text-orange" text-anchor="middle">ClOC–C₆H₄–COCl</text>
+          <text x="140" y="66" class="chem-text-sm" text-anchor="middle">+</text>
+          <text x="140" y="88" class="chem-text-blue" text-anchor="middle">H₂N–C₆H₄–NH₂</text>
+        `,
+        options: [
+          `加成聚合：苯環中的雙鍵打開互相連結`,
+          `縮合聚合：形成酰胺鍵合 (–CONH–)，消去 HCl 分子`,
+          `加鹼水解：生成對苯二甲酸鈉`
+        ],
+        answer: 1,
+        explain: `正確！苯-1,4-二酰氯與 1,4-二氨基苯兩端分別帶有 –COCl 與 –NH₂，透過消去細小的 HCl 分子縮合成聚酰胺（凱庫勒 Kevlar），主鏈以 –CONH– 連結。`
+      },
+      {
+        id: 3,
+        title: `題 4｜丙烷-1,3-二醇 與 己烷（例題 23.1 概念延伸）`,
+        svg: `
+          <text x="140" y="44" class="chem-text-blue" text-anchor="middle">HO–CH₂CH₂CH₂–OH</text>
+          <text x="140" y="66" class="chem-text-sm" text-anchor="middle">+</text>
+          <text x="140" y="88" class="chem-text" text-anchor="middle">CH₃CH₂CH₂CH₂CH₂CH₃</text>
+        `,
+        options: [
+          `縮合聚合：消去 H₂O 生成聚醚鏈`,
+          `加成聚合：烷烴鏈互相連結延長`,
+          `不能進行聚合：己烷不含雙鍵亦不具縮合官能基`
+        ],
+        answer: 2,
+        explain: `正確！雖然丙烷-1,3-二醇兩端有 –OH，但己烷是飽和烷烴，既無 C=C 雙鍵進行加成，也缺乏羧基 (–COOH) 或醯氯 (–COCl) 與 –OH 縮合，因此兩者不能發生聚合反應。`
+      }
+    ];
+
+    let quizState = [null, null, null, null];
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      let answered = 0;
+      let correct = 0;
+
+      container.innerHTML = QUIZ_ITEMS.map(function (q, idx) {
+        const chosen = quizState[idx];
+        if (chosen !== null) {
+          answered += 1;
+          if (chosen === q.answer) correct += 1;
+        }
+
+        const optsHtml = q.options.map(function (opt, oIdx) {
+          let cls = 'quiz-opt';
+          if (chosen !== null) {
+            if (oIdx === q.answer) cls += ' is-correct';
+            else if (oIdx === chosen) cls += ' is-wrong';
+          }
+          return `<button type="button" class="${cls}" ${chosen !== null ? 'disabled' : ''} onclick="answerQuiz(${idx}, ${oIdx})">${opt}</button>`;
+        }).join('');
+
+        const fbCls = chosen === null
+          ? 'quiz-feedback'
+          : (chosen === q.answer ? 'quiz-feedback visible ok' : 'quiz-feedback visible bad');
+
+        return `
+          <article class="quiz-card">
+            <h3>${q.title}</h3>
+            <div class="quiz-svg-box">
+              <svg viewBox="0 0 280 110" role="img" aria-label="${q.title}">${q.svg}</svg>
+            </div>
+            <div class="quiz-options">${optsHtml}</div>
+            <div class="${fbCls}" aria-live="polite">${chosen !== null ? q.explain : ''}</div>
+          </article>
+        `;
+      }).join('');
+
+      const scoreEl = document.getElementById('quiz-score-readout');
+      if (scoreEl) {
+        scoreEl.textContent = `作答進度：${answered} / ${QUIZ_ITEMS.length} 題｜正確：${correct}`;
+      }
+    }
+
+    function answerQuiz(qIdx, optIdx) {
+      if (quizState[qIdx] !== null) return;
+      quizState[qIdx] = optIdx;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      quizState = [null, null, null, null];
+      renderQuiz();
+    }
+
+    /* ============================================================
+       INITIALIZE ON LOAD
+       ============================================================ */
+    document.addEventListener('DOMContentLoaded', function () {
+      renderSap();
+      renderCondensation();
+      renderComparison();
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>
