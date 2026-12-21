@@ -1,0 +1,2720 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>HKDSE 化學 Topic III：金屬重點溫習手冊（第10–13章）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+HK:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Semantic & Extended Palette Tokens */
+      --positive: #1f6b48;
+      --positive-bg: #e7f4ed;
+      --warning: #925600;
+      --warning-bg: #fdf2da;
+      --error-bg: #fbeae8;
+      --tag-bg: #f5e6c4;
+      --focus: #1f4e5f;
+      --metal-silver: #d4d7dc;
+      --metal-copper: #c66d46;
+      --metal-zinc: #8fa3b0;
+      --metal-iron: #6d737a;
+      --metal-gold: #e0a82e;
+      --water-tint: #dceef7;
+      --acid-tint: #f8e5d8;
+      --oil-tint: #e8cf7a;
+      --rust-color: #a64424;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans HK', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans HK', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.1rem, 1.4rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+    p { margin: 0 0 var(--space-md) 0; }
+    p:last-child { margin-bottom: 0; }
+
+    .prose-col {
+      max-width: 68ch;
+    }
+
+    .chem {
+      font-family: var(--font-label);
+      font-weight: 500;
+      letter-spacing: 0;
+      background: var(--surface-container);
+      padding: 0.08rem 0.35rem;
+      border-radius: var(--badge-radius);
+      font-size: 0.92em;
+    }
+    .eq-block {
+      font-family: var(--font-label);
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      margin: var(--space-sm) 0 var(--space-md) 0;
+      font-size: 0.95rem;
+      overflow-x: auto;
+      line-height: 1.6;
+    }
+
+    /* Briefing Dossier Header & Pills */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--badge-radius);
+      white-space: nowrap;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+    }
+
+    .hero-title {
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: var(--heading-tracking);
+      margin-bottom: var(--space-sm);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      line-height: 1.45;
+      max-width: 65ch;
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Quick Chapter Navigation Strip */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-decoration: none;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Progress Bar & Mastery Controls */
+    .mastery-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .progress-track {
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Overview Card Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .chapter-summary-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .chapter-summary-card .value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin-top: var(--space-xs);
+    }
+    .tag-chip {
+      display: inline-block;
+      background: var(--tag-bg);
+      color: var(--tertiary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.92rem;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-secondary.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-mastery {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-mastery.is-done {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    /* Section Architecture */
+    .chapter-section {
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin-bottom: var(--space-xs);
+    }
+    .section-deck {
+      font-weight: 600;
+      color: var(--secondary);
+      font-size: 1.05rem;
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Two-column editorial split (content + interactive/diagram) */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      white-space: nowrap;
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Worked Examples & Pitfall Callouts */
+    .two-col-blocks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .example-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .example-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .example-solution {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-top: var(--space-xs);
+      display: none;
+    }
+    .example-solution.open {
+      display: block;
+    }
+
+    /* Common Pitfalls Sidebar Box (Briefing treatment #5) */
+    .pitfall-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .pitfall-list {
+      list-style: none;
+      margin: var(--space-sm) 0 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .pitfall-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: start;
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .pitfall-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .pitfall-badge {
+      background: var(--error-bg);
+      color: var(--error);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.78rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      white-space: nowrap;
+      margin-top: 0.15rem;
+    }
+    .correct-note {
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    /* Interactive Tool Controls */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--on-surface);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .input-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 96px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 44px;
+    }
+    input[type="number"], select {
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    select {
+      padding-right: var(--space-lg);
+    }
+
+    /* SVG & Chart Containers */
+    .svg-stage {
+      width: 100%;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 240px;
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      max-height: 330px;
+      display: block;
+    }
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 280px;
+    }
+
+    /* Diagnostic Quiz */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .quiz-opt {
+      text-align: left;
+      justify-content: flex-start;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .quiz-opt.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      font-size: 0.9rem;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      display: none;
+    }
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    /* Concept Map Filter Strip */
+    .concept-detail-bar {
+      background: var(--surface-container);
+      border-left: 4px solid var(--primary-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      margin-top: var(--space-sm);
+    }
+
+    /* Mobile Breakpoint */
+    @media (max-width: 780px) {
+      .editorial-split {
+        grid-template-columns: 1fr;
+      }
+      .mastery-panel {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .figure-card, .example-card, .pitfall-box, .quiz-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- HEADER / BRIEFING MASTHEAD -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">HKDSE CHEMISTRY · TOPIC III</span>
+          <span class="dossier-meta">CH.10 – CH.13 · 金屬全面溫習手冊</span>
+        </div>
+        <span class="dossier-meta" id="header-score-badge">自測進度：0 / 8 題 · 溫習單元：0 / 4</span>
+      </div>
+      <h1 class="hero-title">金屬的存在、活性、摩爾計量與腐蝕保護</h1>
+      <p class="standfirst">貫通 HKDSE 化學科 Topic III（第10至13章）核心概念：從礦石提取與金屬活性序，到反應質量計算及鐵的銹蝕防護與陽極電鍍，配合互動模擬實驗、圖表剖析、精選例題與 DSE 常犯錯誤提醒。</p>
+
+      <nav class="toc-strip" aria-label="章節快速導覽">
+        <div class="toc-links">
+          <a class="toc-link" href="#ch10"><span class="index-num">01</span> 第10章 礦石與提取</a>
+          <a class="toc-link" href="#ch11"><span class="index-num">02</span> 第11章 活性與置換</a>
+          <a class="toc-link" href="#ch12"><span class="index-num">03</span> 第12章 摩爾計算</a>
+          <a class="toc-link" href="#ch13"><span class="index-num">04</span> 第13章 腐蝕與陽極電鍍</a>
+          <a class="toc-link" href="#quiz-zone"><span class="index-num">05</span> DSE 診斷練習</a>
+        </div>
+        <button type="button" class="btn btn-secondary" id="reset-progress-btn" onclick="handleResetProgress(this)">重設溫習記錄</button>
+      </nav>
+    </header>
+
+    <!-- PROGRESS & TOPIC ARCHITECTURE -->
+    <section aria-labelledby="overview-heading">
+      <div class="mastery-panel">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; gap:var(--space-sm);">
+            <strong id="overview-heading">Topic III 整體溫習進度</strong>
+            <span class="dossier-meta" id="mastery-percent-label">0% 已完成</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="mastery-progress-fill"></div>
+          </div>
+          <p class="dossier-meta" style="margin-top:var(--space-xs); margin-bottom:0;" id="mastery-status-hint">提示：點擊各章節的「標記本章已溫習」或完成文末診斷測驗，系統會自動保存你的進度。</p>
+        </div>
+        <div class="dossier-left">
+          <span class="tag-chip" id="quiz-summary-chip">診斷得分：尚未作答</span>
+        </div>
+      </div>
+
+      <div class="card-grid" style="margin-top:var(--space-md);">
+        <article class="figure-card chapter-summary-card">
+          <div>
+            <span class="index-num">CHAPTER 10</span>
+            <h2 class="value">金屬的存在和提取</h2>
+            <p style="margin-top:var(--space-xs); color:var(--on-surface-variant); font-size:0.92rem;">常見礦石成分、三類化學提取法、鼓風爐煉鐵、發現歷史與 3R 資源保育。</p>
+          </div>
+          <span class="tag-chip">高頻考點：礦石成分與提取方式對應</span>
+        </article>
+        <article class="figure-card chapter-summary-card">
+          <div>
+            <span class="index-num">CHAPTER 11</span>
+            <h2 class="value">金屬的活性</h2>
+            <p style="margin-top:var(--space-xs); color:var(--on-surface-variant); font-size:0.92rem;">對氧、冷水/水蒸氣、稀酸的反應差異、金屬活性序、離子方程式與置換反應。</p>
+          </div>
+          <span class="tag-chip">高頻考點：氣體產物及溶液變色觀察</span>
+        </article>
+        <article class="figure-card chapter-summary-card">
+          <div>
+            <span class="index-num">CHAPTER 12</span>
+            <h2 class="value">摩爾與化學計算</h2>
+            <p style="margin-top:var(--space-xs); color:var(--on-surface-variant); font-size:0.92rem;">摩爾概念、實驗式與分子式測定、結晶水計算、限量反應物及百分比產率。</p>
+          </div>
+          <span class="tag-chip">高頻考點：計量係數與限量反應物判定</span>
+        </article>
+        <article class="figure-card chapter-summary-card">
+          <div>
+            <span class="index-num">CHAPTER 13</span>
+            <h2 class="value">腐蝕與保護</h2>
+            <p style="margin-top:var(--space-xs); color:var(--on-surface-variant); font-size:0.92rem;">鐵銹蝕機理與指示劑顯色、鍍鋅鐵與鍍錫鐵對比、犧牲性保護及鋁的陽極電鍍。</p>
+          </div>
+          <span class="tag-chip">高頻考點：受損塗層電子流向與陽極電鍍</span>
+        </article>
+      </div>
+
+      <!-- INTERACTIVE CONCEPT MAP -->
+      <div class="figure-card" style="margin-top:var(--space-md);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+          <div>
+            <span class="index-num">TOPIC III 核心脈絡圖</span>
+            <h3 style="font-size:1.15rem;">金屬活性如何主導提取方法、置換能力與防銹原理？</h3>
+          </div>
+          <div class="btn-row" role="group" aria-label="篩選核心脈絡節點">
+            <button type="button" class="btn btn-secondary active" onclick="selectConceptNode('all', this)">總覽</button>
+            <button type="button" class="btn btn-secondary" onclick="selectConceptNode('extract', this)">活性 → 提取難度</button>
+            <button type="button" class="btn btn-secondary" onclick="selectConceptNode('react', this)">活性 → 化學反應</button>
+            <button type="button" class="btn btn-secondary" onclick="selectConceptNode('protect', this)">活性 → 犧牲性保護</button>
+          </div>
+        </div>
+        <div class="svg-stage" style="min-height:190px;">
+          <svg viewBox="0 0 820 200" role="img" aria-label="Topic III 金屬核心概念連動圖">
+            <defs>
+              <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--outline)"/>
+              </marker>
+              <marker id="arrow-sec" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--secondary)"/>
+              </marker>
+            </defs>
+            <!-- Central Node -->
+            <rect x="20" y="55" width="170" height="90" rx="6" fill="var(--primary)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="105" y="92" text-anchor="middle" fill="var(--on-primary)" font-size="16" font-weight="700">金屬活性序</text>
+            <text x="105" y="116" text-anchor="middle" fill="var(--primary-container)" font-size="12" font-weight="600">失電子變成陽離子的傾向</text>
+
+            <!-- Connectors -->
+            <line x1="190" y1="75" x2="262" y2="38" stroke="var(--secondary)" stroke-width="2" marker-end="url(#arrow-sec)"/>
+            <line x1="190" y1="100" x2="262" y2="100" stroke="var(--secondary)" stroke-width="2" marker-end="url(#arrow-sec)"/>
+            <line x1="190" y1="125" x2="262" y2="162" stroke="var(--secondary)" stroke-width="2" marker-end="url(#arrow-sec)"/>
+
+            <!-- Branch 1: Ch 10 -->
+            <g id="node-extract">
+              <rect x="270" y="12" width="235" height="52" rx="5" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.8"/>
+              <text x="285" y="34" fill="var(--secondary)" font-size="13" font-weight="700">Ch.10 化合物穩定性與提取</text>
+              <text x="285" y="53" fill="var(--on-surface-variant)" font-size="11.5">越活潑 → 化合物越穩 → 須電解法</text>
+              <line x1="505" y1="38" x2="555" y2="38" stroke="var(--outline)" stroke-width="1.5" marker-end="url(#arrow-ink)"/>
+              <rect x="562" y="12" width="238" height="52" rx="5" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.2"/>
+              <text x="577" y="34" fill="var(--on-surface)" font-size="12.5" font-weight="700">發現年份與資源保育</text>
+              <text x="577" y="53" fill="var(--on-surface-variant)" font-size="11.5">Au/Cu 最早，Al/Na 最遲；推動 3R</text>
+            </g>
+
+            <!-- Branch 2: Ch 11 & 12 -->
+            <g id="node-react">
+              <rect x="270" y="74" width="235" height="52" rx="5" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.8"/>
+              <text x="285" y="96" fill="var(--secondary)" font-size="13" font-weight="700">Ch.11 置換反應與離子方程式</text>
+              <text x="285" y="115" fill="var(--on-surface-variant)" font-size="11.5">高活性金屬置換低活性金屬離子</text>
+              <line x1="505" y1="100" x2="555" y2="100" stroke="var(--outline)" stroke-width="1.5" marker-end="url(#arrow-ink)"/>
+              <rect x="562" y="74" width="238" height="52" rx="5" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.2"/>
+              <text x="577" y="96" fill="var(--on-surface)" font-size="12.5" font-weight="700">Ch.12 摩爾比與產物質量計算</text>
+              <text x="577" y="115" fill="var(--on-surface-variant)" font-size="11.5">實驗式測定、限量反應物與產率</text>
+            </g>
+
+            <!-- Branch 3: Ch 13 -->
+            <g id="node-protect">
+              <rect x="270" y="136" width="235" height="52" rx="5" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.8"/>
+              <text x="285" y="158" fill="var(--secondary)" font-size="13" font-weight="700">Ch.13 腐蝕速率與犧牲性保護</text>
+              <text x="285" y="177" fill="var(--on-surface-variant)" font-size="11.5">Zn 較 Fe 活潑 → 優先氧化保護鐵</text>
+              <line x1="505" y1="162" x2="555" y2="162" stroke="var(--outline)" stroke-width="1.5" marker-end="url(#arrow-ink)"/>
+              <rect x="562" y="136" width="238" height="52" rx="5" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.2"/>
+              <text x="577" y="158" fill="var(--on-surface)" font-size="12.5" font-weight="700">鋁表面氧化層與陽極電鍍</text>
+              <text x="577" y="177" fill="var(--on-surface-variant)" font-size="11.5">雖活潑但具致密 Al₂O₃ 膜抗腐蝕</text>
+            </g>
+          </svg>
+        </div>
+        <div class="concept-detail-bar" id="concept-detail-text">
+          <strong>核心總結：</strong>整個 Topic III 的靈魂在於「金屬原子失去外層電子變成陽離子的傾向」。越容易失電子，金屬越活潑、其礦石化合物越難還原提取，亦越適合充當犧牲性陽極保護較不活潑的鐵。
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 10 -->
+    <section id="ch10" class="chapter-section" aria-labelledby="ch10-heading">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">CHAPTER 10</span>
+          <span class="dossier-meta">OCCURRENCE &amp; EXTRACTION OF METALS</span>
+        </div>
+        <button type="button" class="btn btn-mastery" id="mastery-btn-ch10" onclick="toggleChapterMastery('ch10')">標記第10章已溫習</button>
+      </div>
+
+      <div>
+        <h2 id="ch10-heading" class="section-title">第10章：金屬的存在、提取與資源保育</h2>
+        <p class="section-deck">化合物越不穩定，提取越容易，該金屬在人類歷史上便越早被發現。</p>
+      </div>
+
+      <div class="editorial-split">
+        <div class="prose-col">
+          <h3 style="font-size:1.15rem; margin-bottom:var(--space-sm);">10.1 自然界存在形式與常見礦石</h3>
+          <p>地殼中只有極少數極不活潑的金屬（例如金 <span class="chem">Au</span>、鉑 <span class="chem">Pt</span>）以<strong>自由態（元素形式）</strong>存在；大多數金屬因活性較高，主要以化合物形式存在於礦石（含有用礦物的岩石）中。</p>
+
+          <div class="table-wrap" style="margin-bottom:var(--space-md);">
+            <table>
+              <thead>
+                <tr>
+                  <th>金屬</th>
+                  <th>常見礦石</th>
+                  <th>主要金屬化合物</th>
+                  <th>主要提取方法</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>鋁 (Al)</strong></td>
+                  <td>鋁土礦 Bauxite</td>
+                  <td>氧化鋁 <span class="chem">Al₂O₃</span></td>
+                  <td>電解熔融提純礦石（加冰晶石助熔）</td>
+                </tr>
+                <tr>
+                  <td><strong>鋅 (Zn)</strong></td>
+                  <td>閃鋅礦 Zinc blende</td>
+                  <td>硫化鋅 <span class="chem">ZnS</span></td>
+                  <td>先空氣中焙燒成 <span class="chem">ZnO</span>，再碳還原</td>
+                </tr>
+                <tr>
+                  <td><strong>鐵 (Fe)</strong></td>
+                  <td>赤鐵礦 Haematite</td>
+                  <td>氧化鐵(III) <span class="chem">Fe₂O₃</span></td>
+                  <td>鼓風爐內以焦炭生成的一氧化碳還原</td>
+                </tr>
+                <tr>
+                  <td><strong>鉛 (Pb)</strong></td>
+                  <td>方鉛礦 Galena</td>
+                  <td>硫化鉛(II) <span class="chem">PbS</span></td>
+                  <td>先焙燒成 <span class="chem">PbO</span>，再與碳加熱還原</td>
+                </tr>
+                <tr>
+                  <td><strong>銅 (Cu)</strong></td>
+                  <td>黃銅礦 Copper pyrite</td>
+                  <td>二硫化鐵銅 <span class="chem">CuFeS₂</span></td>
+                  <td>焙燒及還原反應／碳還原氧化銅(II)</td>
+                </tr>
+                <tr>
+                  <td><strong>汞 (Hg)</strong></td>
+                  <td>硃砂 Cinnabar</td>
+                  <td>硫化汞(II) <span class="chem">HgS</span></td>
+                  <td>在空氣中單獨強烈加熱</td>
+                </tr>
+                <tr>
+                  <td><strong>銀 (Ag)</strong></td>
+                  <td>輝銀礦 Argentite</td>
+                  <td>硫化銀 <span class="chem">Ag₂S</span></td>
+                  <td>礦石（或 <span class="chem">Ag₂O</span>）單獨強烈加熱</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 style="font-size:1.15rem; margin-bottom:var(--space-sm);">10.2–10.4 四大提取法及資源保育</h3>
+          <p><strong>1. 物理分離法：</strong>淘金法分離砂石中的金粒。<br>
+          <strong>2. 單獨加熱金屬礦石：</strong>適用於極不活潑金屬，例如：<span class="chem">2Ag₂O(s) → 4Ag(s) + O₂(g)</span> 或 <span class="chem">HgS(s) + O₂(g) → Hg(l) + SO₂(g)</span>。<br>
+          <strong>3. 碳還原（與碳或焦炭一起加熱）：</strong>適用於中等活性金屬（Zn 至 Cu）。提取閃鋅礦需兩步法：<span class="chem">2ZnS + 3O₂ → 2ZnO + 2SO₂</span>，再 <span class="chem">2ZnO + C → 2Zn + CO₂</span>。鼓風爐煉鐵則加入赤鐵礦、焦炭及石灰石（除走泥沙雜質成爐渣），熱空氣與焦炭反應生成一氧化碳還原赤鐵礦。<br>
+          <strong>4. 電解熔融礦石：</strong>適用於活性高於鋅的金屬（K, Na, Ca, Mg, Al）。因它們的氧化物非常穩定，碳無法將其還原。<br>
+          <strong>保護金屬資源：</strong>礦石屬不可再生資源，必須實踐 <strong>3R 原則</strong>——重用（Reuse）、減少使用（Reduce）及循環再造（Recycle，包括把廢金屬熔化及淨化以再製新產品）。</p>
+        </div>
+
+        <!-- INTERACTIVE EXTRACTION FURNACE SCHEMATIC + DISCOVERY CHART -->
+        <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+          <div class="figure-card">
+            <span class="index-num">互動工業裝置圖解</span>
+            <h3 style="font-size:1.1rem; margin-bottom:var(--space-sm);">三大化學提取方法比較</h3>
+            <div class="btn-row" role="group" aria-label="選擇金屬提取方法" style="margin-bottom:var(--space-sm);">
+              <button type="button" class="btn btn-secondary active" id="btn-ext-heat" onclick="setExtractionMode('heat', this)">單獨加熱 (Hg/Ag)</button>
+              <button type="button" class="btn btn-secondary" id="btn-ext-blast" onclick="setExtractionMode('blast', this)">鼓風爐煉鐵 (Fe)</button>
+              <button type="button" class="btn btn-secondary" id="btn-ext-electrolysis" onclick="setExtractionMode('electrolysis', this)">電解熔融法 (Al)</button>
+            </div>
+            <div class="svg-stage" id="extraction-svg-container" style="min-height:250px;"></div>
+            <div id="extraction-caption" style="margin-top:var(--space-sm); font-size:0.92rem;"></div>
+          </div>
+
+          <div class="figure-card">
+            <span class="index-num">數據圖表 · CH.10.3</span>
+            <h3 style="font-size:1.1rem;">金屬發現年代與提取難度的逆向關係</h3>
+            <p class="dossier-meta" style="margin-bottom:var(--space-sm);">提取門檻越高（需高溫碳還原或電解電能），金屬越遲被人類發現</p>
+            <div class="chart-box" style="min-height:250px;">
+              <canvas id="discoveryChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CH 10 WORKED EXAMPLES & PITFALLS -->
+      <div class="two-col-blocks">
+        <article class="example-card">
+          <div class="example-header">
+            <span class="index-num">精選例題 10.1</span>
+            <span class="tag-chip">提取法與發現次序</span>
+          </div>
+          <p><strong>題目：</strong><em>X</em>、<em>Y</em> 和 <em>Z</em> 是三種不同的金屬。<em>X</em> 在自然界以自由態形式存在；<em>Z</em> 可透過把它的氧化物礦石與焦炭一起加熱來提取；而 <em>Y</em> 則必須透過電解它的熔融礦石來提取。<br>(a) 寫出這三種金屬被發現的先後次序（由先至後）。<br>(b) 比較 <em>X</em>、<em>Y</em> 和 <em>Z</em> 的活性，並解釋為何 <em>Y</em> 不能用焦炭還原提取。</p>
+          <button type="button" class="btn btn-secondary" onclick="toggleSolution('sol-10-1', this)">顯示 / 隱藏分步題解</button>
+          <div class="example-solution" id="sol-10-1">
+            <p><strong>(a) 發現次序（由先至後）：</strong><span class="chem">X → Z → Y</span>。</p>
+            <p><strong>(b) 活性排序：</strong><span class="chem">Y &gt; Z &gt; X</span>。<br>
+            <strong>解說：</strong><em>X</em> 以自由態存在，只需物理分離，最易取得故最早發現；<em>Z</em> 的礦石可用碳還原，難度中等；<em>Y</em> 的礦石化合物非常穩定，碳的還原力不足以從 <em>Y</em> 的熔融氧化物中奪走氧，必須使用較強的電解法提供能量還原，因此最遲才被發現。</p>
+          </div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-header">
+            <span class="index-num">精選例題 10.2</span>
+            <span class="tag-chip">煉鐵與提鋅反應式</span>
+          </div>
+          <p><strong>題目：</strong>(a) 在鼓風爐內從赤鐵礦提取鐵時，需同時從頂部加入赤鐵礦、焦炭和石灰石，並從底部吹入熱空氣。寫出焦炭生成主要還原劑的兩步化學方程式，以及還原赤鐵礦的化學方程式。<br>(b) 寫出從閃鋅礦提取鋅時涉及的兩條化學方程式。</p>
+          <button type="button" class="btn btn-secondary" onclick="toggleSolution('sol-10-2', this)">顯示 / 隱藏分步題解</button>
+          <div class="example-solution" id="sol-10-2">
+            <p><strong>(a) 鼓風爐煉鐵：</strong></p>
+            <div class="eq-block">
+              1. C(s) + O₂(g) → CO₂(g) （焦炭燃燒放熱）<br>
+              2. CO₂(g) + C(s) → 2CO(g) （生成主要還原劑一氧化碳）<br>
+              3. Fe₂O₃(s) + 3CO(g) → 2Fe(l) + 3CO₂(g)
+            </div>
+            <p><strong>(b) 閃鋅礦提鋅（先焙燒後碳還原）：</strong></p>
+            <div class="eq-block">
+              1. 2ZnS(s) + 3O₂(g) → 2ZnO(s) + 2SO₂(g)<br>
+              2. 2ZnO(s) + C(s) → 2Zn(l/g) + CO₂(g)
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <aside class="pitfall-box" aria-label="第10章常規錯處提醒">
+        <span class="index-num">DSE 常規錯處提醒 · CHAPTER 10</span>
+        <ul class="pitfall-list">
+          <li class="pitfall-item">
+            <span class="pitfall-badge">錯處 01</span>
+            <div><strong>忘記電解鋁土礦時必須「熔融」：</strong>寫出提取鋁的方法時，只寫「電解氧化鋁」會扣分。<span class="correct-note">正確答法：</span>必須寫「電解<strong>熔融</strong>的氧化鋁」（因固態離子化合物的離子不能自由移動，無法導電；工業上會加入冰晶石以降低熔點）。</div>
+          </li>
+          <li class="pitfall-item">
+            <span class="pitfall-badge">錯處 02</span>
+            <div><strong>鼓風爐煉鐵誤寫成碳直接還原為唯一反應：</strong>考試問「把氧化鐵(III)還原成鐵的主要試劑」時，學生常誤答「碳」。<span class="correct-note">正確答法：</span>高爐內實際上主要由氣態的<strong>一氧化碳 (<span class="chem">CO</span>)</strong> 把 <span class="chem">Fe₂O₃</span> 還原成鐵（因氣固接觸面積遠大於固固接觸）。</div>
+          </li>
+          <li class="pitfall-item">
+            <span class="pitfall-badge">錯處 03</span>
+            <div><strong>硫化物礦石未經焙燒便直接用碳還原：</strong>閃鋅礦（<span class="chem">ZnS</span>）或方鉛礦（<span class="chem">PbS</span>）不能直接與碳加熱提煉金屬。<span class="correct-note">正確答法：</span>必須先在空氣中強烈加熱（焙燒）轉化為金屬氧化物（釋出 <span class="chem">SO₂</span>），再用碳還原金屬氧化物。</div>
+          </li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- CHAPTER 11 -->
+    <section id="ch11" class="chapter-section" aria-labelledby="ch11-heading">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">CHAPTER 11</span>
+          <span class="dossier-meta">REACTIVITY OF METALS &amp; DISPLACEMENT</span>
+        </div>
+        <button type="button" class="btn btn-mastery" id="mastery-btn-ch11" onclick="toggleChapterMastery('ch11')">標記第11章已溫習</button>
+      </div>
+
+      <div>
+        <h2 id="ch11-heading" class="section-title">第11章：金屬的活性序、反應現象與離子方程式</h2>
+        <p class="section-deck">從與氧氣、水、稀酸及鹽溶液的反應劇烈程度，準確定位金屬在活性序中的位置。</p>
+      </div>
+
+      <!-- INTERACTIVE LAB SIMULATOR -->
+      <div class="figure-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <div>
+            <span class="index-num">互動實驗室模擬器 · CH.11</span>
+            <h3 style="font-size:1.2rem;">金屬與不同試劑的反應現象及方程式推演</h3>
+          </div>
+          <span class="tag-chip" id="lab-reactivity-rank">活性地位：高活性鹼金屬</span>
+        </div>
+
+        <div class="editorial-split">
+          <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <div class="control-group">
+              <label class="control-label" for="lab-metal-select">1. 選擇金屬（依活性序由高至低排列）</label>
+              <select id="lab-metal-select" onchange="updateMetalLab()">
+                <option value="K">鉀 K（極活潑，火油貯存）</option>
+                <option value="Na">鈉 Na（極活潑，火油貯存）</option>
+                <option value="Ca">鈣 Ca（活潑鹼土金屬）</option>
+                <option value="Mg" selected>鎂 Mg（中等偏高活性）</option>
+                <option value="Zn">鋅 Zn（中等活性）</option>
+                <option value="Fe">鐵 Fe（中等活性）</option>
+                <option value="Cu">銅 Cu（低活性，低於氫）</option>
+                <option value="Ag">銀 Ag（極低活性）</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="lab-reagent-select">2. 選擇反應環境／試劑</label>
+              <select id="lab-reagent-select" onchange="updateMetalLab()">
+                <option value="oxygen">在空氣中加熱／燃燒 (O₂)</option>
+                <option value="cold_water">冷水 (H₂O(l))</option>
+                <option value="steam">水蒸氣 (H₂O(g))（高溫）</option>
+                <option value="acid" selected>稀氫氯酸 HCl(aq)</option>
+                <option value="cuso4">硫酸銅(II)溶液 CuSO₄(aq)</option>
+                <option value="agno3">硝酸銀溶液 AgNO₃(aq)</option>
+              </select>
+            </div>
+            <div style="background:var(--surface-container); padding:var(--space-md); border-radius:var(--rounded);">
+              <div class="index-num" style="margin-bottom:var(--space-xs);">實驗現象觀察（DSE 必寫要點）</div>
+              <p id="lab-observation" style="margin-bottom:var(--space-sm); font-weight:500;"></p>
+              <div class="index-num" style="margin-bottom:var(--space-xs);">化學／離子方程式</div>
+              <div class="eq-block" id="lab-equation" style="margin-bottom:0;"></div>
+            </div>
+          </div>
+
+          <div class="svg-stage" id="lab-svg-stage" style="min-height:290px;"></div>
+        </div>
+      </div>
+
+      <!-- SUMMARY TABLE OF REACTIONS -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>金屬活性序 (由高至低)</th>
+              <th>在空氣中加熱</th>
+              <th>與水／水蒸氣反應</th>
+              <th>與稀酸反應</th>
+              <th>碳酸鹽受熱穩定性</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>鉀 K、鈉 Na</strong></td>
+              <td>劇烈燃燒（K 紫焰；Na 金黃焰），生成氧化物</td>
+              <td>與冷水劇烈反應，熔成銀色小球並遊走，釋出 <span class="chem">H₂</span>（K 自燃紫焰）</td>
+              <td>爆炸性反應，實驗室嚴禁進行</td>
+              <td>熱穩定，不分解</td>
+            </tr>
+            <tr>
+              <td><strong>鈣 Ca</strong></td>
+              <td>磚紅焰，生成白色 <span class="chem">CaO</span></td>
+              <td>沉於水底穩定釋出 <span class="chem">H₂</span>，溶液呈微白乳濁（<span class="chem">Ca(OH)₂</span> 微溶）</td>
+              <td>劇烈反應釋出 <span class="chem">H₂</span></td>
+              <td>加熱分解成金屬氧化物 + <span class="chem">CO₂</span></td>
+            </tr>
+            <tr>
+              <td><strong>鎂 Mg、鋁 Al、鋅 Zn、鐵 Fe</strong></td>
+              <td>Mg 耀眼白光；Fe 火星四射生成黑色 <span class="chem">Fe₃O₄</span></td>
+              <td>與冷水無反應（Mg 與熱水極慢）；與<strong>水蒸氣</strong>反應生成<strong>金屬氧化物 + <span class="chem">H₂</span></strong></td>
+              <td>釋出 <span class="chem">H₂</span> 及相應鹽（鐵生成淺綠色 <span class="chem">Fe²⁺(aq)</span>）</td>
+              <td>加熱分解成金屬氧化物 + <span class="chem">CO₂</span></td>
+            </tr>
+            <tr>
+              <td><strong>鉛 Pb</strong></td>
+              <td>表面氧化成黃色 <span class="chem">PbO</span></td>
+              <td>與水及水蒸氣均無反應</td>
+              <td>與稀 <span class="chem">HCl</span>/<span class="chem">H₂SO₄</span> 表面生成不溶的 <span class="chem">PbCl₂</span>/<span class="chem">PbSO₄</span>，反應很快停止</td>
+              <td>加熱分解成 <span class="chem">PbO</span> + <span class="chem">CO₂</span></td>
+            </tr>
+            <tr>
+              <td><strong>銅 Cu、汞 Hg、銀 Ag、金 Au</strong></td>
+              <td>Cu 變黑 (<span class="chem">CuO</span>)；Ag/Au 無反應</td>
+              <td>完全無反應</td>
+              <td>活性低於氫，不與稀氫氯酸或稀硫酸反應</td>
+              <td>HgCO₃/Ag₂CO₃ 受熱分解成<strong>金屬</strong> + <span class="chem">O₂</span> + <span class="chem">CO₂</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- CH 11 WORKED EXAMPLES & PITFALLS -->
+      <div class="two-col-blocks">
+        <article class="example-card">
+          <div class="example-header">
+            <span class="index-num">精選例題 11.1</span>
+            <span class="tag-chip">推斷活性序與置換反應</span>
+          </div>
+          <p><strong>題目：</strong>進行實驗研究三種金屬 <em>P</em>、<em>Q</em>、<em>R</em> 的活性，結果如下：<br>
+          (1) 只有 <em>P</em> 能與冷水反應釋出無色氣體；<br>
+          (2) 把 <em>Q</em> 放入稀氫氯酸中無氣泡釋出；<br>
+          (3) 把 <em>R</em> 放入硫酸銅(II)溶液中，表面有紅棕色固體析出，溶液藍色變淡。<br>
+          把 <em>P</em>、<em>Q</em>、<em>R</em> 與銅按活性由低至高排列，並寫出若 <em>R</em> 為鋅時實驗 (3) 的離子方程式。</p>
+          <button type="button" class="btn btn-secondary" onclick="toggleSolution('sol-11-1', this)">顯示 / 隱藏分步題解</button>
+          <div class="example-solution" id="sol-11-1">
+            <p><strong>推論：</strong><br>
+            由 (1)，<em>P</em> 活性最高（相當於 K/Na/Ca 級別）；<br>
+            由 (2)，<em>Q</em> 不與稀酸反應，故 <em>Q</em> 活性低於氫（即低於與稀酸反應的金屬，或等於/低於銅）；<br>
+            由 (3)，<em>R</em> 能置換 <span class="chem">Cu²⁺</span>，故活性 <span class="chem">R &gt; Cu</span>，且 <em>R</em> 不與冷水反應故 <span class="chem">P &gt; R</span>。<br>
+            <strong>活性由低至高：</strong><span class="chem">Q ≤ Cu &lt; R &lt; P</span>。</p>
+            <div class="eq-block">Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)</div>
+          </div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-header">
+            <span class="index-num">精選例題 11.2</span>
+            <span class="tag-chip">離子方程式配平訓練</span>
+          </div>
+          <p><strong>題目：</strong>把少量銅片放進硝酸銀水溶液中。<br>(a) 寫出兩項可觀察變化。<br>(b) 寫出此反應的化學方程式及離子方程式（必須包含物態符號）。</p>
+          <button type="button" class="btn btn-secondary" onclick="toggleSolution('sol-11-2', this)">顯示 / 隱藏分步題解</button>
+          <div class="example-solution" id="sol-11-2">
+            <p><strong>(a) 可觀察變化：</strong><br>
+            1. 銅片表面有銀白色固體析出；<br>
+            2. 溶液由無色逐漸變為藍色（因生成了 <span class="chem">Cu²⁺(aq)</span> 離子）。</p>
+            <p><strong>(b) 化學方程式：</strong></p>
+            <div class="eq-block">Cu(s) + 2AgNO₃(aq) → Cu(NO₃)₂(aq) + 2Ag(s)</div>
+            <p><strong>離子方程式（刪去旁觀離子 <span class="chem">NO₃⁻</span>，注意電荷須守恒）：</strong></p>
+            <div class="eq-block">Cu(s) + 2Ag⁺(aq) → Cu²⁺(aq) + 2Ag(s)</div>
+          </div>
+        </article>
+      </div>
+
+      <aside class="pitfall-box" aria-label="第11章常規錯處提醒">
+        <span class="index-num">DSE 常規錯處提醒 · CHAPTER 11</span>
+        <ul class="pitfall-list">
+          <li class="pitfall-item">
+            <span class="pitfall-badge">錯處 01</span>
+            <div><strong>誤寫鎂/鋅/鐵與水蒸氣反應生成「氫氧化物」：</strong>與冷水反應（K, Na, Ca）才生成氫氧化物；<span class="correct-note">正確答法：</span>Mg、Zn、Fe 與<strong>水蒸氣</strong>在高溫下反應，生成的是<strong>金屬氧化物</strong>（如 <span class="chem">MgO</span>、<span class="chem">ZnO</span>、<span class="chem">Fe₃O₄</span>）和氫氣！</div>
+          </li>
+          <li class="pitfall-item">
+            <span class="pitfall-badge">錯處 02</span>
+            <div><strong>寫觀察現象時寫了「生成物名稱」：</strong>例如答「生成硫酸鋅和銅」，這屬於推論而非肉眼觀察。<span class="correct-note">正確答法：</span>必須描寫顏色、狀態或氣泡變化，例如「金屬表面有紅棕色固體析出，藍色溶液變為無色／變淡」。</div>
+          </li>
+          <li class="pitfall-item">
+            <span class="pitfall-badge">錯處 03</span>
+            <div><strong>鐵與稀酸或 <span class="chem">CuSO₄</span> 反應誤寫生成 <span class="chem">Fe³⁺</span>：</strong>稀氫氯酸或銅(II)離子氧化力不足以把鐵氧化至 +3 態。<span class="correct-note">正確答法：</span>必生成淺綠色的<strong>鐵(II)離子 <span class="chem">Fe²⁺(aq)</span></strong>，方程式為 <span class="chem">Fe(s) + 2H⁺(aq) → Fe²⁺(aq) + H₂(g)</span>。</div>
+          </li>
+          <li class="pitfall-item">
+            <span class="pitfall-badge">錯處 04</span>
+            <div><strong>離子方程式未配平電荷：</strong>常見錯例是寫成 <span class="chem">Cu(s) + Ag⁺(aq) → Cu²⁺(aq) + Ag(s)</span>。<span class="correct-note">正確答法：</span>左邊 +1、右邊 +2 並不守恒，必須寫成 <span class="chem">Cu(s) + 2Ag⁺(aq) → Cu²⁺(aq) + 2Ag(s)</span>。</div>
+          </li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- CHAPTER 12 -->
+    <section id="ch12" class="chapter-section" aria-labelledby="ch12-heading">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">CHAPTER 12</span>
+          <span class="dossier-meta">REACTING MASSES &amp; MOLE CALCULATIONS</span>
+        </div>
+        <button type="button" class="btn btn-mastery" id="mastery-btn-ch12" onclick="toggleChapterMastery('ch12')">標記第12章已溫習</button>
+      </div>
+
+      <div>
+        <h2 id="ch12-heading" class="section-title">第12章：摩爾、實驗式與限量反應物計算</h2>
+        <p class="section-deck">所有化學計量必須先換算為「摩爾數」，再依照配平化學方程式的計量係數比進行運算。</p>
+      </div>
+
+      <!-- INTERACTIVE MOLE & LIMITING REACTANT SIMULATOR -->
+      <div class="figure-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <div>
+            <span class="index-num">互動計量模擬器 · CH.12.5–12.6</span>
+            <h3 style="font-size:1.2rem;">限量反應物 (Limiting Reactant) 與理論產量即時演算</h3>
+          </div>
+          <span class="tag-chip" id="stoich-limiting-badge">限量反應物：待演算</span>
+        </div>
+
+        <div class="editorial-split">
+          <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <div class="control-group">
+              <label class="control-label" for="stoich-reaction-select">選擇典型金屬反應方程式</label>
+              <select id="stoich-reaction-select" onchange="changeStoichReaction()">
+                <option value="mg_o2">2Mg(s) + O₂(g) → 2MgO(s) （鎂燃燒）</option>
+                <option value="fe_hcl">Fe(s) + 2HCl(aq) → FeCl₂(aq) + H₂(g) （鐵與酸）</option>
+                <option value="fe2o3_co">Fe₂O₃(s) + 3CO(g) → 2Fe(l) + 3CO₂(g) （高爐煉鐵）</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="slider-r1" id="label-r1">反應物 A 質量 (g)</label>
+              <div class="input-pair">
+                <input type="range" id="slider-r1" min="0.5" max="100" step="0.5" value="12" oninput="syncStoichSlider('r1', this.value)">
+                <input type="number" id="input-r1" min="0.5" max="100" step="0.5" value="12" oninput="syncStoichNumber('r1', this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="slider-r2" id="label-r2">反應物 B 質量 (g)</label>
+              <div class="input-pair">
+                <input type="range" id="slider-r2" min="0.5" max="100" step="0.5" value="16" oninput="syncStoichSlider('r2', this.value)">
+                <input type="number" id="input-r2" min="0.5" max="100" step="0.5" value="16" oninput="syncStoichNumber('r2', this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="slider-yield">假設實驗實際產率 Percentage Yield (%)</label>
+              <div class="input-pair">
+                <input type="range" id="slider-yield" min="20" max="100" step="5" value="85" oninput="syncStoichSlider('yield', this.value)">
+                <input type="number" id="input-yield" min="20" max="100" step="5" value="85" oninput="syncStoichNumber('yield', this.value)">
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <div class="chart-box" style="min-height:220px;">
+              <canvas id="stoichChart"></canvas>
+            </div>
+            <div id="stoich-breakdown" style="background:var(--surface-container); padding:var(--space-md); border-radius:var(--rounded); font-size:0.92rem;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CORE FORMULAS & EXPERIMENTAL SETUP SVG -->
+      <div class="editorial-split">
+        <div class="prose-col">
+          <h3 style="font-size:1.15rem; margin-bottom:var(--space-sm);">12.1–12.4 核心換算關係與實驗式測定步驟</h3>
+          <div class="table-wrap" style="margin-bottom:var(--space-md);">
+            <table>
+              <thead>
+                <tr>
+                  <th>計算項目</th>
+                  <th>核心公式</th>
+                  <th>關鍵注意事項</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>摩爾數 (Mole)</strong></td>
+                  <td><span class="chem">n = 質量(g) ÷ 摩爾質量(g mol⁻¹)</span></td>
+                  <td><span class="chem">1 mol</span> 含 <span class="chem">6.02 × 10²³</span> 粒粒子（<span class="chem">L</span>）</td>
+                </tr>
+                <tr>
+                  <td><strong>元素質量百分比</strong></td>
+                  <td><span class="chem">(目標原子總相對質量 ÷ 式量) × 100%</span></td>
+                  <td>用於計算肥料含氮量、礦石含鐵量</td>
+                </tr>
+                <tr>
+                  <td><strong>實驗式 (Empirical)</strong></td>
+                  <td>質量(或%) → 除 <span class="chem">Aᵣ</span> 得摩爾數 → 除以最小摩爾數 → 化最簡整數比</td>
+                  <td>若出現 <span class="chem">1 : 1.5</span> 或 <span class="chem">1 : 1.33</span>，須整組同乘 2 或 3</td>
+                </tr>
+                <tr>
+                  <td><strong>分子式 (Molecular)</strong></td>
+                  <td><span class="chem">分子式 = (實驗式)ₙ</span>，其中 <span class="chem">n = Mᵣ ÷ 實驗式量</span></td>
+                  <td>先求實驗式量，再比對題目所給相對分子質量</td>
+                </tr>
+                <tr>
+                  <td><strong>百分比產率</strong></td>
+                  <td><span class="chem">(實際產量 ÷ 理論產量) × 100%</span></td>
+                  <td>理論產量必須由<strong>限量反應物</strong>決定</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>測定實驗式之標準實驗（鎂在坩堝內燃燒）：</strong><br>
+          1. 稱量空坩堝連蓋質量（<span class="chem">m₁</span>）及放入鎂帶後總質量（<span class="chem">m₂</span>）。<br>
+          2. 強烈加熱，期間<strong>間中用坩堝鉗輕微揭起蓋子少許</strong>讓空氣進入與鎂反應，並隨即蓋上防止白色氧化鎂固體煙霧逸失。<br>
+          3. 反應完結後在乾燥器內冷卻再稱重，重複「加熱—冷卻—稱量」直至<strong>質量恆定</strong>（確保所有鎂完全反應）。</p>
+        </div>
+
+        <div class="figure-card">
+          <span class="index-num">實驗裝置圖解 · CH.12.4</span>
+          <h3 style="font-size:1.1rem; margin-bottom:var(--space-sm);">坩堝加熱法測定氧化鎂實驗式</h3>
+          <div class="svg-stage" style="min-height:260px;">
+            <svg viewBox="0 0 420 260" role="img" aria-label="坩堝加熱鎂帶測定氧化鎂實驗式裝置圖">
+              <!-- Tripod stand -->
+              <line x1="125" y1="150" x2="295" y2="150" stroke="var(--outline)" stroke-width="4"/>
+              <line x1="145" y1="150" x2="115" y2="235" stroke="var(--outline)" stroke-width="4"/>
+              <line x1="275" y1="150" x2="305" y2="235" stroke="var(--outline)" stroke-width="4"/>
+              <!-- Pipeclay triangle -->
+              <line x1="155" y1="146" x2="265" y2="146" stroke="var(--tertiary)" stroke-width="3"/>
+              <!-- Crucible -->
+              <polygon points="168,95 252,95 236,145 184,145" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+              <!-- Mg ribbon coil inside -->
+              <path d="M 192 135 Q 205 122 215 135 T 228 130" fill="none" stroke="var(--secondary)" stroke-width="3.5"/>
+              <!-- Slightly lifted lid -->
+              <path d="M 162 86 L 254 78" stroke="var(--outline)" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="208" cy="76" r="4" fill="var(--outline)"/>
+              <!-- Air entering arrow -->
+              <path d="M 285 68 Q 262 72 248 87" fill="none" stroke="var(--secondary)" stroke-width="1.8" stroke-dasharray="3 2"/>
+              <text x="292" y="65" fill="var(--secondary)" font-size="11.5" font-weight="700">間中輕微揭蓋</text>
+              <text x="292" y="80" fill="var(--on-surface-variant)" font-size="10.5">讓空氣進入並防白煙逸失</text>
+
+              <!-- Bunsen burner -->
+              <rect x="190" y="218" width="40" height="16" fill="var(--outline)"/>
+              <rect x="204" y="178" width="12" height="40" fill="var(--on-surface-variant)"/>
+              <!-- Flame -->
+              <path d="M 210 148 C 198 164 202 178 210 178 C 218 178 222 164 210 148 Z" fill="var(--data-2)"/>
+              <path d="M 210 158 C 204 168 206 178 210 178 C 214 178 216 168 210 158 Z" fill="var(--data-1)"/>
+
+              <!-- Labels -->
+              <text x="45" y="112" fill="var(--on-surface)" font-size="12" font-weight="700">陶瓷坩堝及蓋</text>
+              <line x1="125" y1="108" x2="168" y2="108" stroke="var(--outline)" stroke-width="1"/>
+              <text x="45" y="142" fill="var(--on-surface)" font-size="12" font-weight="700">泥三角與三腳架</text>
+              <line x1="132" y1="138" x2="160" y2="146" stroke="var(--outline)" stroke-width="1"/>
+              <text x="45" y="200" fill="var(--on-surface)" font-size="12" font-weight="700">本生燈強熱</text>
+              <line x1="115" y1="196" x2="202" y2="196" stroke="var(--outline)" stroke-width="1"/>
+              <text x="292" y="142" fill="var(--tertiary)" font-size="11.5" font-weight="700">鎂帶 → 白色 MgO</text>
+              <text x="292" y="158" fill="var(--on-surface-variant)" font-size="10.5">須加熱至質量恆定</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- CH 12 WORKED EXAMPLES & PITFALLS -->
+      <div class="two-col-blocks">
+        <article class="example-card">
+          <div class="example-header">
+            <span class="index-num">精選例題 12.1</span>
+            <span class="tag-chip">求金屬原子量／實驗式</span>
+          </div>
+          <p><strong>題目：</strong>將 <span class="chem">4.60 g</span> 某金屬 <em>M</em> 在氧氣中完全燃燒，生成 <span class="chem">7.80 g</span> 金屬氧化物，其化學式為 <span class="chem">M₂O₃</span>。計算金屬 <em>M</em> 的相對原子質量。（已知相對原子質量：<span class="chem">O = 16.0</span>）</p>
+          <button type="button" class="btn btn-secondary" onclick="toggleSolution('sol-12-1', this)">顯示 / 隱藏分步題解</button>
+          <div class="example-solution" id="sol-12-1">
+            <div class="eq-block">
+              1. 氧化物中氧的質量 = 7.80 g − 4.60 g = 3.20 g<br>
+              2. 氧原子的摩爾數 = 3.20 ÷ 16.0 = 0.200 mol<br>
+              3. 由化學式 M₂O₃，摩爾比 M : O = 2 : 3<br>
+              4. 金屬 M 的摩爾數 = 0.200 × (2 ÷ 3) = 0.1333 mol<br>
+              5. M 的相對原子質量 = 4.60 ÷ 0.1333 = 34.5（此處按數值比例示範，若金屬質量為 7.47 g 則對應 56.0 鐵）
+            </div>
+            <p><strong>另一快速比例法：</strong>設 <em>M</em> 的相對原子質量為 <span class="chem">Aᵣ</span>，則 <span class="chem">(2 × Aᵣ) ÷ (3 × 16.0) = 4.60 ÷ 3.20 ⇒ Aᵣ = 34.5</span>。</p>
+          </div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-header">
+            <span class="index-num">精選例題 12.2</span>
+            <span class="tag-chip">限量反應物與結晶水</span>
+          </div>
+          <p><strong>題目：</strong>加熱 <span class="chem">6.25 g</span> 水合硫酸銅(II)晶體（<span class="chem">CuSO₄ · xH₂O</span>）至質量恆定，冷卻後剩餘 <span class="chem">4.00 g</span> 白色無水 <span class="chem">CuSO₄</span> 固體。計算結晶水數值 <em>x</em>。（相對原子質量：<span class="chem">Cu = 63.5, S = 32.1, O = 16.0, H = 1.0</span>）</p>
+          <button type="button" class="btn btn-secondary" onclick="toggleSolution('sol-12-2', this)">顯示 / 隱藏分步題解</button>
+          <div class="example-solution" id="sol-12-2">
+            <div class="eq-block">
+              1. 無水 CuSO₄ 摩爾質量 = 63.5 + 32.1 + 4(16.0) = 159.6 g mol⁻¹<br>
+              2. CuSO₄ 摩爾數 = 4.00 ÷ 159.6 = 0.02506 mol<br>
+              3. 失去水蒸氣質量 = 6.25 − 4.00 = 2.25 g<br>
+              4. H₂O 摩爾數 = 2.25 ÷ 18.0 = 0.125 mol<br>
+              5. x = n(H₂O) ÷ n(CuSO₄) = 0.125 ÷ 0.02506 = 4.99 ≈ 5
+            </div>
+            <p><strong>結論：</strong>晶體化學式為 <span class="chem">CuSO₄ · 5H₂O</span>。</p>
+          </div>
+        </article>
+      </div>
+
+      <aside class="pitfall-box" aria-label="第12章常規錯處提醒">
+        <span class="index-num">DSE 常規錯處提醒 · CHAPTER 12</span>
+        <ul class="pitfall-list">
+          <li class="pitfall-item">
+            <span class="pitfall-badge">錯處 01</span>
+            <div><strong>判定限量反應物時「只比質量或只比摩爾數」：</strong>例如 <span class="chem">2Mg + O₂ → 2MgO</span> 中，若 <span class="chem">Mg</span> 有 <span class="chem">1 mol</span> 而 <span class="chem">O₂</span> 有 <span class="chem">0.6 mol</span>，不可誤以為 <span class="chem">O₂</span> 較少就是限量！<span class="correct-note">正確做法：</span>必須將各反應物的摩爾數<strong>除以對應化學計量係數</strong>再比較（<span class="chem">Mg: 1 ÷ 2 = 0.5 &lt; O₂: 0.6 ÷ 1 = 0.6</span>，故 <span class="chem">Mg</span> 才是限量反應物）。</div>
+          </li>
+          <li class="pitfall-item">
+            <span class="pitfall-badge">錯處 02</span>
+            <div><strong>雙原子分子質量計算忘記乘 2：</strong>計算氧氣 <span class="chem">O₂</span> 或氫氣 <span class="chem">H₂</span> 摩爾數時，錯用 <span class="chem">16.0</span> 或 <span class="chem">1.0</span> 作摩爾質量。<span class="correct-note">正確做法：</span>區分「氧原子 (<span class="chem">O, 16.0</span>)」與「氧分子 (<span class="chem">O₂, 32.0</span>)」；測實驗式表格求原子比時才除以原子量 <span class="chem">16.0</span>，化學反應計算氣體摩爾數必須用 <span class="chem">32.0</span>。</div>
+          </li>
+          <li class="pitfall-item">
+            <span class="pitfall-badge">錯處 03</span>
+            <div><strong>實驗步驟漏寫「冷卻至室溫才稱重」或「加熱至質量恆定」：</strong>直接稱量高溫坩堝會受熱空氣對流影響讀數準確度；未加熱至質量恆定則反應可能未完全。</div>
+          </li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- CHAPTER 13 -->
+    <section id="ch13" class="chapter-section" aria-labelledby="ch13-heading">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">CHAPTER 13</span>
+          <span class="dossier-meta">CORROSION OF METALS &amp; PROTECTION</span>
+        </div>
+        <button type="button" class="btn btn-mastery" id="mastery-btn-ch13" onclick="toggleChapterMastery('ch13')">標記第13章已溫習</button>
+      </div>
+
+      <div>
+        <h2 id="ch13-heading" class="section-title">第13章：鐵的銹蝕機理、防銹法與鋁的陽極電鍍</h2>
+        <p class="section-deck">銹蝕需要氧與水同時存在；受損塗層加快還是減慢銹蝕，取決於保護層金屬與鐵的活性高低。</p>
+      </div>
+
+      <!-- INTERACTIVE RUSTING & COATING COMPARISON -->
+      <div class="editorial-split">
+        <div class="prose-col">
+          <h3 style="font-size:1.15rem; margin-bottom:var(--space-sm);">13.1–13.4 鐵銹蝕條件、機理及加速因素</h3>
+          <p><strong>必要條件：</strong>氧氣（空氣）及水必須<strong>同時存在</strong>。鐵失去電子被氧化，生成含水的紅棕色氧化鐵(III)——即鐵銹（<span class="chem">Fe₂O₃ · xH₂O</span>）：</p>
+          <div class="eq-block">
+            陽極（失電子）：Fe(s) → Fe²⁺(aq) + 2e⁻<br>
+            陰極（得電子）：O₂(g) + 2H₂O(l) + 4e⁻ → 4OH⁻(aq)<br>
+            總反應：4Fe(s) + 3O₂(g) + 2xH₂O(l) → 2Fe₂O₃·xH₂O(s)
+          </div>
+          <p><strong>鐵銹指示劑顯色：</strong>在洋菜凝膠中加入<strong>鐵氰化鉀</strong> <span class="chem">K₃[Fe(CN)₆]</span>（遇 <span class="chem">Fe²⁺</span> 呈<strong>藍色</strong>）及<strong>酚酞</strong>（遇 <span class="chem">OH⁻</span> 呈<strong>粉紅色</strong>），可在肉眼看到鐵銹前率先偵測銹蝕發生。</p>
+          <p><strong>加速鐵銹蝕的五大因素：</strong><br>
+          1. 存在離子化合物（如海水／<span class="chem">NaCl(aq)</span>，增加導電性促進離子遷移）；<br>
+          2. 存在酸性物質（如酸雨、工業廢氣）；<br>
+          3. 溫度較高；<br>
+          4. 鐵釘曾被彎曲、刮花或處於尖銳端頭（較易失去電子）；<br>
+          5. 與<strong>較不活潑金屬</strong>（如銅、錫）接觸。</p>
+        </div>
+
+        <!-- INTERACTIVE GALVANISED VS TIN-PLATED SVG + TEST TUBES -->
+        <div class="figure-card">
+          <span class="index-num">互動機理對照 · CH.13.5–13.6</span>
+          <h3 style="font-size:1.1rem; margin-bottom:var(--space-sm);">塗層刮花後的命運：鍍鋅鐵 vs 鍍錫鐵</h3>
+          <div class="btn-row" role="group" aria-label="切換鍍層受損對比" style="margin-bottom:var(--space-sm);">
+            <button type="button" class="btn btn-secondary active" id="btn-galv" onclick="setCoatingMode('galvanised', this)">鍍鋅鐵 (Zn) 受損</button>
+            <button type="button" class="btn btn-secondary" id="btn-tin" onclick="setCoatingMode('tin', this)">鍍錫鐵 (Sn) 受損</button>
+            <button type="button" class="btn btn-secondary" id="btn-tubes" onclick="setCoatingMode('tubes', this)">四支試管對照實驗</button>
+          </div>
+          <div class="svg-stage" id="corrosion-svg-container" style="min-height:240px;"></div>
+          <div id="corrosion-caption" style="margin-top:var(--space-sm); font-size:0.92rem;"></div>
+        </div>
+      </div>
+
+      <!-- ALUMINIUM ANODISING SECTION -->
+      <div class="editorial-split">
+        <div class="figure-card">
+          <span class="index-num">實驗裝置圖解 · CH.13.7</span>
+          <h3 style="font-size:1.1rem; margin-bottom:var(--space-sm);">鋁的陽極電鍍 (Anodising of Aluminium)</h3>
+          <div class="svg-stage" style="min-height:250px;">
+            <svg viewBox="0 0 460 250" role="img" aria-label="鋁的陽極電鍍實驗裝置圖">
+              <!-- DC Power supply -->
+              <rect x="175" y="12" width="110" height="42" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="230" y="31" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">直流電源 (DC)</text>
+              <text x="195" y="48" text-anchor="middle" fill="var(--error)" font-size="13" font-weight="700">+ 正極</text>
+              <text x="265" y="48" text-anchor="middle" fill="var(--secondary)" font-size="13" font-weight="700">− 負極</text>
+
+              <!-- Wires -->
+              <polyline points="195,54 195,70 135,70 135,105" fill="none" stroke="var(--error)" stroke-width="2.2"/>
+              <polyline points="265,54 265,70 325,70 325,105" fill="none" stroke="var(--secondary)" stroke-width="2.2"/>
+
+              <!-- Beaker & Electrolyte -->
+              <path d="M 85 95 L 85 225 L 375 225 L 375 95" fill="none" stroke="var(--outline)" stroke-width="2"/>
+              <rect x="87" y="125" width="286" height="98" fill="var(--water-tint)"/>
+              <text x="230" y="213" text-anchor="middle" fill="var(--secondary)" font-size="12" font-weight="700">稀硫酸 H₂SO₄(aq) 電解質</text>
+
+              <!-- Anode: Aluminium object with thickened Al2O3 layer -->
+              <rect x="115" y="105" width="40" height="90" fill="var(--metal-silver)" stroke="var(--data-2)" stroke-width="4.5"/>
+              <text x="135" y="155" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700">鋁製品</text>
+              <text x="135" y="170" text-anchor="middle" fill="var(--tertiary)" font-size="10" font-weight="700">(陽極)</text>
+
+              <!-- Cathode: Aluminium sheet -->
+              <rect x="313" y="105" width="24" height="90" fill="var(--metal-silver)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="325" y="155" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700">鋁片</text>
+              <text x="325" y="170" text-anchor="middle" fill="var(--secondary)" font-size="10" font-weight="700">(陰極)</text>
+
+              <!-- Annotations -->
+              <text x="18" y="140" fill="var(--tertiary)" font-size="11" font-weight="700">表面形成</text>
+              <text x="18" y="155" fill="var(--tertiary)" font-size="11" font-weight="700">加厚 Al₂O₃</text>
+              <line x1="76" y1="148" x2="112" y2="148" stroke="var(--tertiary)" stroke-width="1.5"/>
+
+              <text x="385" y="140" fill="var(--secondary)" font-size="11" font-weight="700">放出</text>
+              <text x="385" y="155" fill="var(--secondary)" font-size="11" font-weight="700">H₂(g)</text>
+              <circle cx="344" cy="140" r="3" fill="var(--surface-container-low)" stroke="var(--secondary)"/>
+              <circle cx="346" cy="128" r="2.5" fill="var(--surface-container-low)" stroke="var(--secondary)"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="prose-col">
+          <h3 style="font-size:1.15rem; margin-bottom:var(--space-sm);">13.7 為何鋁比鐵活潑卻更抗腐蝕？</h3>
+          <p>雖然鋁在活性序中高於鐵，但鋁與空氣中的氧氣反應時，會在表面迅速形成一層<strong>極為緻密、不透氣且緊貼金屬表面的氧化鋁（<span class="chem">Al₂O₃</span>）保護層</strong>，阻止內層的鋁繼續接觸氧氣和水。相反，鐵銹（<span class="chem">Fe₂O₃ · xH₂O</span>）結構疏鬆易剝落，容許空氣和水不斷滲入令整塊鐵銹穿。</p>
+          <p><strong>鋁的陽極電鍍原理及優點：</strong><br>
+          1. <strong>連接方式：</strong>需加厚的鋁製品連接至電源<strong>正極（陽極）</strong>，另一鋁片或石墨連接至<strong>負極（陰極）</strong>，浸於稀硫酸電解質中。<br>
+          2. <strong>化學變化：</strong>陽極釋出的氧氣立即把鋁表面氧化，使原有的氧化鋁保護層大幅<strong>加厚</strong>（並非鍍上其他金屬）。<br>
+          3. <strong>三大優點：</strong>（i）顯著增強<strong>抗腐蝕能力</strong>；（ii）提升表面<strong>硬度</strong>及耐磨度（適合手機外殼、鋁窗框）；（iii）加厚的多孔氧化層<strong>更易於染色</strong>，呈多樣美觀色彩。</p>
+        </div>
+      </div>
+
+      <!-- CH 13 WORKED EXAMPLES & PITFALLS -->
+      <div class="two-col-blocks">
+        <article class="example-card">
+          <div class="example-header">
+            <span class="index-num">精選例題 13.1</span>
+            <span class="tag-chip">改編自 cbte13 第15–16題</span>
+          </div>
+          <p><strong>題目：</strong>網球場圍網常由「鍍鋅鐵」製成。<br>(a) 解釋為何「鍍鋅鐵」即使鋅層表面受損刮花，內層的鐵仍不易銹蝕。<br>(b) 若改用「鍍錫鐵」製造上述圍網，一旦錫層受損，結果會有何不同？解釋原因。</p>
+          <button type="button" class="btn btn-secondary" onclick="toggleSolution('sol-13-1', this)">顯示 / 隱藏分步題解</button>
+          <div class="example-solution" id="sol-13-1">
+            <p><strong>(a) 鍍鋅鐵受損：</strong>不容易銹蝕。因為鋅的活性比鐵高，當鋅層受損令鐵暴露於空氣與水中時，<strong>鋅會比鐵優先失去電子（被氧化）</strong>，提供<strong>犧牲性保護</strong>，從而阻止鐵失去電子生成 <span class="chem">Fe²⁺</span>。</p>
+            <p><strong>(b) 鍍錫鐵受損：</strong>鐵會銹蝕得<strong>比單純鐵絲更快</strong>。因為鐵的活性比錫高，一旦錫層刮花暴露出鐵，<strong>鐵會比錫優先失去電子（被氧化）</strong>，反而加速鐵的銹蝕。</p>
+          </div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-header">
+            <span class="index-num">精選例題 13.2</span>
+            <span class="tag-chip">改編自 cbte13 第17題</span>
+          </div>
+          <p><strong>題目：</strong>許多手提電話的外殼均由經陽極電鍍的鋁製成。<br>(a) 陽極電鍍時，(i) 手機外殼（鋁製品）和 (ii) 一片鋁金屬應分別與直流電源的哪個端鈕連接？<br>(b) 除提升抗腐蝕能力外，提出利用陽極電鍍鋁製造手機外殼的另外兩項優點。</p>
+          <button type="button" class="btn btn-secondary" onclick="toggleSolution('sol-13-2', this)">顯示 / 隱藏分步題解</button>
+          <div class="example-solution" id="sol-13-2">
+            <p><strong>(a) 端鈕連接：</strong><br>
+            (i) 接受陽極電鍍的鋁製品外殼 → 連接至電源的<strong>正極（陽極）</strong>；<br>
+            (ii) 另一片鋁金屬 → 連接至電源的<strong>負極（陰極）</strong>。</p>
+            <p><strong>(b) 另外兩項優點：</strong><br>
+            1. 表面硬度增加，更耐磨耐刮；<br>
+            2. 氧化鋁層更容易吸收染料而著色，令手機外殼外觀美觀。</p>
+          </div>
+        </article>
+      </div>
+
+      <aside class="pitfall-box" aria-label="第13章常規錯處提醒">
+        <span class="index-num">DSE 常規錯處提醒 · CHAPTER 13</span>
+        <ul class="pitfall-list">
+          <li class="pitfall-item">
+            <span class="pitfall-badge">錯處 01</span>
+            <div><strong>誤以為「氧」可用「空氣」取代或漏寫水：</strong>說明鐵釘在無水氯化鈣試管不銹蝕時，必須點明「無水氯化鈣吸收管內水氣，缺少<strong>水</strong>」。<span class="correct-note">正確重點：</span>經煮沸蒸餾水配油層則是同時趕走水中溶解的<strong>氧氣</strong>，並以油層阻止空氣中的氧重新溶入。</div>
+          </li>
+          <li class="pitfall-item">
+            <span class="pitfall-badge">錯處 02</span>
+            <div><strong>解釋犧牲性保護時漏寫「優先失去電子」：</strong>只寫「鋅比鐵活潑所以代替鐵生銹」常失關鍵 1 分。<span class="correct-note">標準評分語：</span>「鋅比鐵活潑，因此<strong>鋅會比鐵優先失去電子</strong>（或鋅保護鐵不被氧化）」。</div>
+          </li>
+          <li class="pitfall-item">
+            <span class="pitfall-badge">錯處 03</span>
+            <div><strong>把「陽極電鍍」誤當作「電鍍上別種金屬」：</strong>切勿寫成在鋁表面鍍上氧化鋁粉或鍍鉻。<span class="correct-note">正確概念：</span>鋁陽極電鍍只是透過電解稀硫酸，把鋁表面原有的天然<strong>氧化鋁保護層加厚</strong>，並無引入另一種金屬離子。</div>
+          </li>
+          <li class="pitfall-item">
+            <span class="pitfall-badge">錯處 04</span>
+            <div><strong>解釋防銹塗層原理時混淆方法與目的：</strong>例如油漆／塗油／塑膠層的作用是「隔絕空氣及水」，<strong>並不是</strong>犧牲性保護；鍍鋅鐵則同時具備隔絕層及受損後的犧牲性保護雙重作用。</div>
+          </li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- INTEGRATED DIAGNOSTIC QUIZ -->
+    <section id="quiz-zone" class="chapter-section" aria-labelledby="quiz-heading">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">DIAGNOSTIC CHECK</span>
+          <span class="dossier-meta">CH.10 – CH.13 綜合高頻錯題實戰（8題）</span>
+        </div>
+        <span class="dossier-meta" id="quiz-live-score">目前得分：0 / 8</span>
+      </div>
+
+      <div>
+        <h2 id="quiz-heading" class="section-title">實戰診斷測驗：專攻 DSE 高失分陷阱</h2>
+        <p class="section-deck">每題作答後即時顯示正確答案與失分剖析，幫你徹底排除第10至13章的盲點。</p>
+      </div>
+
+      <div class="quiz-grid" id="quiz-container"></div>
+    </section>
+
+    <!-- FOOTER / SOURCES NOTE -->
+    <footer style="border-top:var(--section-rule); padding-top:var(--space-md); padding-bottom:var(--space-xl); color:var(--on-surface-variant); font-size:0.88rem;">
+      <p>資料依據與參考：HKDSE 化學課程 Topic III（第10至13章：金屬的存在和提取、金屬的活性、摩爾與反應質量、金屬的腐蝕和保護）教材重點、礦石成分表及結構題評分準則編修。</p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // ---- STATE MANAGEMENT ----
+    const DEFAULT_STATE = {
+      masteredChapters: [],
+      quizAnswers: {},
+      lastExtractionMode: 'heat',
+      lastCoatingMode: 'galvanised'
+    };
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let discoveryChartInstance = null;
+    let stoichChartInstance = null;
+
+    function getThemeToken(varName) {
+      return getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore persistence errors outside host
+        }
+      }
+    }
+
+    function updateProgressUI() {
+      const doneCount = Array.isArray(appState.masteredChapters) ? appState.masteredChapters.length : 0;
+      const answeredCount = appState.quizAnswers ? Object.keys(appState.quizAnswers).length : 0;
+      let correctCount = 0;
+      if (appState.quizAnswers) {
+        Object.keys(appState.quizAnswers).forEach((qid) => {
+          const qObj = QUIZ_DATA.find((item) => item.id === qid);
+          if (qObj && appState.quizAnswers[qid] === qObj.ans) correctCount += 1;
+        });
+      }
+
+      const totalSteps = 4 + QUIZ_DATA.length;
+      const completedSteps = doneCount + answeredCount;
+      const pct = Math.round((completedSteps / totalSteps) * 100);
+
+      const headerBadge = document.getElementById('header-score-badge');
+      if (headerBadge) {
+        headerBadge.textContent = `自測進度：${answeredCount} / ${QUIZ_DATA.length} 題 · 溫習單元：${doneCount} / 4`;
+      }
+
+      const pctLabel = document.getElementById('mastery-percent-label');
+      if (pctLabel) pctLabel.textContent = `${pct}% 已完成`;
+
+      const fill = document.getElementById('mastery-progress-fill');
+      if (fill) fill.style.width = `${pct}%`;
+
+      const quizChip = document.getElementById('quiz-summary-chip');
+      if (quizChip) {
+        quizChip.textContent = answeredCount === 0
+          ? `診斷得分：尚未作答`
+          : `診斷得分：${correctCount} / ${answeredCount} 正確`;
+      }
+
+      const quizLive = document.getElementById('quiz-live-score');
+      if (quizLive) {
+        quizLive.textContent = `目前得分：${correctCount} / ${QUIZ_DATA.length}（已答 ${answeredCount} 題）`;
+      }
+
+      const hint = document.getElementById('mastery-status-hint');
+      if (hint) {
+        if (completedSteps === 0) {
+          hint.textContent = `提示：點擊各章節的「標記本章已溫習」或完成文末診斷測驗，系統會自動保存你的進度。`;
+        } else if (completedSteps === totalSteps) {
+          hint.textContent = `恭喜完成 Topic III 全部 4 章溫習與 8 題實戰診斷！可隨時重溫常規錯處提醒。`;
+        } else {
+          hint.textContent = `已完成 ${doneCount} 個章節溫習與 ${answeredCount} 題診斷練習，繼續加油。`;
+        }
+      }
+
+      ['ch10', 'ch11', 'ch12', 'ch13'].forEach((chId) => {
+        const btn = document.getElementById(`mastery-btn-${chId}`);
+        if (!btn) return;
+        const isDone = appState.masteredChapters.includes(chId);
+        if (isDone) {
+          btn.classList.add('is-done');
+          btn.textContent = `已完成第${chId.replace('ch', '')}章溫習`;
+        } else {
+          btn.classList.remove('is-done');
+          btn.textContent = `標記第${chId.replace('ch', '')}章已溫習`;
+        }
+      });
+    }
+
+    // ---- CONCEPT MAP INTERACTION ----
+    function selectConceptNode(mode, btnEl) {
+      const group = btnEl ? btnEl.parentElement : null;
+      if (group) {
+        group.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
+      }
+      if (btnEl) btnEl.classList.add('active');
+
+      const nExtract = document.getElementById('node-extract');
+      const nReact = document.getElementById('node-react');
+      const nProtect = document.getElementById('node-protect');
+      const detail = document.getElementById('concept-detail-text');
+
+      if (nExtract) nExtract.style.opacity = (mode === 'all' || mode === 'extract') ? '1' : '0.25';
+      if (nReact) nReact.style.opacity = (mode === 'all' || mode === 'react') ? '1' : '0.25';
+      if (nProtect) nProtect.style.opacity = (mode === 'all' || mode === 'protect') ? '1' : '0.25';
+
+      if (!detail) return;
+      if (mode === 'extract') {
+        detail.innerHTML = `<strong>Ch.10 提取難度：</strong>越活潑的金屬越易形成穩定的氧化物或硫化物，必須用能量更高的<strong>電解法</strong>（如鋁、鈉）；不活潑的汞與銀則只需加熱便可分解還原。`;
+      } else if (mode === 'react') {
+        detail.innerHTML = `<strong>Ch.11 &amp; Ch.12 反應與計量：</strong>活性較高的金屬能把活性較低的金屬從其水溶液中置換出來；撰寫反應方程式後，必須運用<strong>摩爾比與限量反應物</strong>計量。`;
+      } else if (mode === 'protect') {
+        detail.innerHTML = `<strong>Ch.13 防銹原理：</strong>把活性比鐵高的鋅或鎂連接到鐵上，它們會<strong>優先失去電子</strong>保護鐵（犧牲性保護）；相反若與錫或銅接觸，鐵會加速腐蝕。`;
+      } else {
+        detail.innerHTML = `<strong>核心總結：</strong>整個 Topic III 的靈魂在於「金屬原子失去外層電子變成陽離子的傾向」。越容易失電子，金屬越活潑、其礦石化合物越難還原提取，亦越適合充當犧牲性陽極保護較不活潑的鐵。`;
+      }
+    }
+
+    // ---- MASTERY TOGGLE & RESET ----
+    async function toggleChapterMastery(chId) {
+      if (!Array.isArray(appState.masteredChapters)) appState.masteredChapters = [];
+      const idx = appState.masteredChapters.indexOf(chId);
+      if (idx === -1) {
+        appState.masteredChapters.push(chId);
+      } else {
+        appState.masteredChapters.splice(idx, 1);
+      }
+      updateProgressUI();
+      await persistState();
+    }
+
+    async function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `再次點擊確認重設`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `重設溫習記錄`;
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      renderQuiz();
+      updateProgressUI();
+      await persistState();
+    }
+
+    // ---- SOLUTION ACCORDION ----
+    function toggleSolution(solId, btn) {
+      const box = document.getElementById(solId);
+      if (!box) return;
+      const isOpen = box.classList.toggle('open');
+      if (btn) {
+        btn.textContent = isOpen ? `隱藏分步題解` : `顯示 / 隱藏分步題解`;
+      }
+    }
+
+    // ---- CH.10 EXTRACTION SCHEMATIC ----
+    function setExtractionMode(mode, btnEl) {
+      ['heat', 'blast', 'electrolysis'].forEach((m) => {
+        const b = document.getElementById(`btn-ext-${m}`);
+        if (b) b.classList.toggle('active', m === mode);
+      });
+      if (btnEl) {
+        appState.lastExtractionMode = mode;
+        persistState();
+      }
+
+      const svgBox = document.getElementById('extraction-svg-container');
+      const caption = document.getElementById('extraction-caption');
+      if (!svgBox || !caption) return;
+
+      if (mode === 'heat') {
+        svgBox.innerHTML = `
+          <svg viewBox="0 0 420 240" role="img" aria-label="單獨加熱金屬氧化物提取示意圖">
+            <line x1="80" y1="165" x2="220" y2="95" stroke="var(--outline)" stroke-width="22" stroke-linecap="round"/>
+            <line x1="80" y1="165" x2="220" y2="95" stroke="var(--surface-container-low)" stroke-width="18" stroke-linecap="round"/>
+            <ellipse cx="105" cy="152" rx="14" ry="8" fill="var(--rust-color)"/>
+            <path d="M 100 175 C 90 192 94 205 102 205 C 110 205 114 192 100 175 Z" fill="var(--data-2)"/>
+            <rect x="94" y="205" width="16" height="24" fill="var(--on-surface-variant)"/>
+            <path d="M 220 95 Q 255 85 270 120" fill="none" stroke="var(--outline)" stroke-width="3"/>
+            <rect x="270" y="95" width="95" height="90" rx="4" fill="var(--water-tint)" stroke="var(--outline)" stroke-width="1.5"/>
+            <rect x="295" y="65" width="36" height="75" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="313" y="88" text-anchor="middle" fill="var(--secondary)" font-size="11" font-weight="700">O₂(g)</text>
+            <text x="85" y="55" fill="var(--on-surface)" font-size="12.5" font-weight="700">單獨強烈加熱</text>
+            <text x="85" y="74" fill="var(--tertiary)" font-size="11.5">例：Ag₂O(s) 或 HgS(s)（空氣中）</text>
+            <text x="313" y="205" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">排水集氣法收集氧氣</text>
+          </svg>
+        `;
+        caption.innerHTML = `<strong>適用金屬（Hg, Ag）：</strong>不需碳或電力，加熱即可把不穩定的金屬化合物分解：<span class="chem">2Ag₂O(s) → 4Ag(s) + O₂(g)</span>；<span class="chem">HgS(s) + O₂(g) → Hg(l) + SO₂(g)</span>。`;
+      } else if (mode === 'blast') {
+        svgBox.innerHTML = `
+          <svg viewBox="0 0 420 240" role="img" aria-label="鼓風爐煉鐵截面圖">
+            <polygon points="145,25 235,25 260,180 240,215 140,215 120,180" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2"/>
+            <text x="190" y="18" text-anchor="middle" fill="var(--on-surface)" font-size="11.5" font-weight="700">頂部加入：赤鐵礦 + 焦炭 + 石灰石</text>
+            <line x1="190" y1="22" x2="190" y2="45" stroke="var(--secondary)" stroke-width="2"/>
+            <rect x="148" y="65" width="84" height="34" fill="var(--warning-bg)" stroke="var(--outline-variant)"/>
+            <text x="190" y="86" text-anchor="middle" fill="var(--tertiary)" font-size="11" font-weight="700">~600°C: Fe₂O₃ + 3CO → 2Fe + 3CO₂</text>
+            <rect x="135" y="112" width="110" height="36" fill="var(--acid-tint)" stroke="var(--outline-variant)"/>
+            <text x="190" y="134" text-anchor="middle" fill="var(--error)" font-size="11" font-weight="700">~1500°C: C + CO₂ → 2CO</text>
+            <rect x="142" y="168" width="96" height="22" fill="var(--metal-silver)"/>
+            <text x="190" y="183" text-anchor="middle" fill="var(--on-surface)" font-size="10.5" font-weight="700">熔融爐渣 (CaSiO₃)</text>
+            <rect x="142" y="190" width="96" height="23" fill="var(--metal-iron)"/>
+            <text x="190" y="206" text-anchor="middle" fill="var(--on-primary)" font-size="10.5" font-weight="700">熔融鐵水 Fe(l)</text>
+            <text x="46" y="165" fill="var(--error)" font-size="11" font-weight="700">熱空氣吹入 →</text>
+            <text x="332" y="165" fill="var(--error)" font-size="11" font-weight="700">← 熱空氣吹入</text>
+          </svg>
+        `;
+        caption.innerHTML = `<strong>鼓風爐碳還原法（Fe, Zn, Pb, Cu）：</strong>石灰石分解成 <span class="chem">CaO</span> 並與泥沙（<span class="chem">SiO₂</span>）結合成爐渣浮於鐵水上層；主要還原劑為一氧化碳 <span class="chem">CO</span>。`;
+      } else {
+        svgBox.innerHTML = `
+          <svg viewBox="0 0 420 240" role="img" aria-label="電解熔融氧化鋁示意圖">
+            <rect x="75" y="75" width="270" height="135" fill="var(--metal-iron)" stroke="var(--outline)" stroke-width="2"/>
+            <rect x="92" y="85" width="236" height="110" fill="var(--surface-container-low)"/>
+            <rect x="92" y="105" width="236" height="65" fill="var(--acid-tint)"/>
+            <rect x="92" y="170" width="236" height="25" fill="var(--metal-silver)"/>
+            <rect x="130" y="42" width="32" height="82" fill="var(--on-surface)"/>
+            <rect x="195" y="42" width="32" height="82" fill="var(--on-surface)"/>
+            <rect x="260" y="42" width="32" height="82" fill="var(--on-surface)"/>
+            <text x="210" y="28" text-anchor="middle" fill="var(--error)" font-size="12" font-weight="700">石墨陽極 (+) ：釋出 O₂（消耗石墨）</text>
+            <text x="210" y="138" text-anchor="middle" fill="var(--tertiary)" font-size="11.5" font-weight="700">熔融氧化鋁 (Al₂O₃) + 冰晶石 (~950°C)</text>
+            <text x="210" y="187" text-anchor="middle" fill="var(--on-surface)" font-size="11.5" font-weight="700">熔融鋁 Al(l) 沉於底部（陰極槽壁 −）</text>
+            <text x="210" y="228" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">陰極還原：Al³⁺ + 3e⁻ → Al(l)</text>
+          </svg>
+        `;
+        caption.innerHTML = `<strong>電解熔融礦石法（K, Na, Ca, Mg, Al）：</strong>氧化鋁熔點逾 2000°C，加入<strong>冰晶石</strong>（<span class="chem">Na₃AlF₆</span>）可降熔點至約 950°C 以節省電能；總反應 <span class="chem">2Al₂O₃(l) → 4Al(l) + 3O₂(g)</span>。`;
+      }
+    }
+
+    // ---- CH.10 DISCOVERY CHART ----
+    function initDiscoveryChart() {
+      const canvas = document.getElementById('discoveryChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      if (discoveryChartInstance) discoveryChartInstance.destroy();
+
+      const cPrimary = getThemeToken('--data-1');
+      const cGold = getThemeToken('--data-2');
+      const cGreen = getThemeToken('--data-3');
+      const cRed = getThemeToken('--data-4');
+      const cGrid = getThemeToken('--outline-variant');
+      const cInk = getThemeToken('--on-surface-variant');
+
+      // Years represented as approximate historical milestone years (negative = BCE)
+      discoveryChartInstance = new Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels: ['金 Au (自由態)', '銅 Cu (碳還原)', '鐵 Fe (高爐)', '鋅 Zn (高溫蒸餾)', '鈉 Na (電解)', '鋁 Al (電解)'],
+          datasets: [{
+            label: '人類普遍提取／發現年代',
+            data: [-5000, -3500, -1200, 1500, 1807, 1825],
+            backgroundColor: [cGold, cGreen, cGreen, cPrimary, cRed, cRed],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          indexAxis: 'y',
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const v = ctx.parsed.x;
+                  return v < 0 ? `約公元前 ${Math.abs(v)} 年` : `約公元 ${v} 年`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              min: -6000,
+              max: 2000,
+              grid: { color: cGrid },
+              ticks: {
+                color: cInk,
+                callback: (val) => (val < 0 ? `公元前${Math.abs(val)}` : `${val}年`)
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: cInk }
+            }
+          }
+        }
+      });
+    }
+
+    // ---- CH.11 INTERACTIVE METAL LAB ----
+    const LAB_DATA = {
+      K: {
+        rank: '極高活性（第I族鹼金屬）',
+        oxygen: {
+          obs: `劇烈燃燒並發出淡紫色火焰，生成白色固體氧化物／過氧化物。`,
+          eq: `4K(s) + O₂(g) → 2K₂O(s)`,
+          visual: 'flame-lilac'
+        },
+        cold_water: {
+          obs: `極劇烈反應：鉀熔成銀色小球在水面急速遊走，釋出氫氣並立即着火燃燒（淡紫色火焰），伴隨輕微爆鳴聲，溶液變為強鹼性（可使酚酞變粉紅）。`,
+          eq: `2K(s) + 2H₂O(l) → 2KOH(aq) + H₂(g)\n離子：2K(s) + 2H₂O(l) → 2K⁺(aq) + 2OH⁻(aq) + H₂(g)`,
+          visual: 'water-violent'
+        },
+        steam: {
+          obs: `反應過於劇烈並會引起爆炸，實驗室絕對禁止把鉀與水蒸氣接觸！`,
+          eq: `（極危險爆炸性反應，禁止實驗）`,
+          visual: 'danger'
+        },
+        acid: {
+          obs: `發生爆炸性極劇烈反應，氫氣瞬間被高熱點燃引爆，實驗室嚴禁進行！`,
+          eq: `（極危險爆炸性反應，實驗室禁止進行）`,
+          visual: 'danger'
+        },
+        cuso4: {
+          obs: `鉀不會單純置換銅！鉀會優先與溶液中的水劇烈反應生成氫氧化鉀與氫氣，接著生成的氫氧根離子與銅(II)離子沉澱出藍色氫氧化銅(II)。`,
+          eq: `2K(s) + 2H₂O(l) → 2KOH(aq) + H₂(g)\nCu²⁺(aq) + 2OH⁻(aq) → Cu(OH)₂(s) (藍色沉澱)`,
+          visual: 'blue-ppt'
+        },
+        agno3: {
+          obs: `鉀優先與水劇烈反應並釋出氫氣（冒淡紫火光），繼而生成棕黑色氧化銀沉澱而非純置換銀片。`,
+          eq: `2K(s) + 2H₂O(l) → 2KOH(aq) + H₂(g)`,
+          visual: 'water-violent'
+        }
+      },
+      Na: {
+        rank: '極高活性（第I族鹼金屬）',
+        oxygen: {
+          obs: `劇烈燃燒並發出耀眼金黃色火焰，生成白色／淡黃色固體粉末。`,
+          eq: `4Na(s) + O₂(g) → 2Na₂O(s)（過量氧生成 Na₂O₂）`,
+          visual: 'flame-yellow'
+        },
+        cold_water: {
+          obs: `劇烈反應：鈉熔成銀色小球在水面急速遊走並發出「嘶嘶」聲，迅速溶解並釋出無色氣體（氫氣），使水變成鹼性。`,
+          eq: `2Na(s) + 2H₂O(l) → 2NaOH(aq) + H₂(g)\n離子：2Na(s) + 2H₂O(l) → 2Na⁺(aq) + 2OH⁻(aq) + H₂(g)`,
+          visual: 'water-violent'
+        },
+        steam: {
+          obs: `反應過於劇烈有爆炸危險，實驗室禁止進行。`,
+          eq: `（極危險，禁止實驗）`,
+          visual: 'danger'
+        },
+        acid: {
+          obs: `發生爆炸性反應，濺出腐蝕性酸液並引發燃燒，實驗室嚴禁進行！`,
+          eq: `（極危險爆炸性反應，禁止實驗）`,
+          visual: 'danger'
+        },
+        cuso4: {
+          obs: `鈉先與水劇烈反應釋出氫氣，同時生成藍色氫氧化銅(II)沉澱，而非紅棕色銅固體。`,
+          eq: `2Na(s) + 2H₂O(l) → 2NaOH(aq) + H₂(g)\nCu²⁺(aq) + 2OH⁻(aq) → Cu(OH)₂(s)`,
+          visual: 'blue-ppt'
+        },
+        agno3: {
+          obs: `鈉先與水劇烈反應釋出氫氣，並與銀離子反應生成暗棕色氧化銀沉澱。`,
+          eq: `2Na(s) + 2H₂O(l) → 2NaOH(aq) + H₂(g)`,
+          visual: 'water-violent'
+        }
+      },
+      Ca: {
+        rank: '高活性（第II族鹼土金屬）',
+        oxygen: {
+          obs: `發出磚紅色火焰燃燒，生成白色氧化鈣粉末。`,
+          eq: `2Ca(s) + O₂(g) → 2CaO(s)`,
+          visual: 'flame-brick'
+        },
+        cold_water: {
+          obs: `鈣沉於水底，穩定並頗快地釋出大量無色氣泡（氫氣），水變成白色乳濁狀（因 Ca(OH)₂ 微溶於水），燒杯微熱。`,
+          eq: `Ca(s) + 2H₂O(l) → Ca(OH)₂(s/aq) + H₂(g)`,
+          visual: 'water-cloudy'
+        },
+        steam: {
+          obs: `劇烈反應，迅速生成氧化鈣與氫氣。`,
+          eq: `Ca(s) + H₂O(g) → CaO(s) + H₂(g)`,
+          visual: 'steam-fast'
+        },
+        acid: {
+          obs: `劇烈冒泡釋出無色氫氣，鈣金屬迅速溶解，試管明顯變熱。`,
+          eq: `Ca(s) + 2HCl(aq) → CaCl₂(aq) + H₂(g)\n離子：Ca(s) + 2H⁺(aq) → Ca²⁺(aq) + H₂(g)`,
+          visual: 'acid-fast'
+        },
+        cuso4: {
+          obs: `鈣會同時與水及銅(II)離子反應，產生氣泡並出現藍色氫氧化銅(II)混濁沉澱及少量銅。`,
+          eq: `Ca(s) + 2H₂O(l) → Ca(OH)₂(s) + H₂(g)`,
+          visual: 'blue-ppt'
+        },
+        agno3: {
+          obs: `釋出氣泡並有固體析出，反應較複雜。`,
+          eq: `主要與水反應釋出氫氣並生成鹼性懸浮液`,
+          visual: 'water-cloudy'
+        }
+      },
+      Mg: {
+        rank: '中等偏高活性（典型試管反應金屬）',
+        oxygen: {
+          obs: `發出極耀眼的白色強光燃燒，生成白色固體粉末（氧化鎂）。`,
+          eq: `2Mg(s) + O₂(g) → 2MgO(s)`,
+          visual: 'flame-white'
+        },
+        cold_water: {
+          obs: `與冷水幾乎沒有明顯反應（僅見極少量微小氣泡附於表面）；與熱水則反應緩慢。`,
+          eq: `Mg(s) + 2H₂O(l) → Mg(OH)₂(s) + H₂(g)（熱水極緩慢）`,
+          visual: 'no-reaction'
+        },
+        steam: {
+          obs: `加熱濕棉花產生水蒸氣通過灼熱鎂帶時，鎂發出強烈白光反應，生成白色氧化鎂粉末及大量可燃氫氣。`,
+          eq: `Mg(s) + H₂O(g) → MgO(s) + H₂(g)`,
+          visual: 'steam-fast'
+        },
+        acid: {
+          obs: `劇烈釋出無色氣泡（氫氣），鎂帶迅速溶解，反應放熱，形成無色氯化鎂溶液。`,
+          eq: `Mg(s) + 2HCl(aq) → MgCl₂(aq) + H₂(g)\n離子：Mg(s) + 2H⁺(aq) → Mg²⁺(aq) + H₂(g)`,
+          visual: 'acid-fast'
+        },
+        cuso4: {
+          obs: `鎂表面迅速析出紅棕色固體（銅），原本藍色的硫酸銅(II)溶液逐漸變淺至無色。`,
+          eq: `Mg(s) + CuSO₄(aq) → MgSO₄(aq) + Cu(s)\n離子：Mg(s) + Cu²⁺(aq) → Mg²⁺(aq) + Cu(s)`,
+          visual: 'disp-cu'
+        },
+        agno3: {
+          obs: `鎂表面析出閃亮銀白色晶體固體（銀），溶液保持無色。`,
+          eq: `Mg(s) + 2AgNO₃(aq) → Mg(NO₃)₂(aq) + 2Ag(s)\n離子：Mg(s) + 2Ag⁺(aq) → Mg²⁺(aq) + 2Ag(s)`,
+          visual: 'disp-ag'
+        }
+      },
+      Zn: {
+        rank: '中等活性',
+        oxygen: {
+          obs: `發出藍綠色火焰燃燒，生成熱時呈黃色、冷卻後變白色的氧化鋅粉末。`,
+          eq: `2Zn(s) + O₂(g) → 2ZnO(s)`,
+          visual: 'flame-white'
+        },
+        cold_water: {
+          obs: `與冷水沒有任何反應。`,
+          eq: `沒有反應`,
+          visual: 'no-reaction'
+        },
+        steam: {
+          obs: `與水蒸氣在高溫下穩定反應，生成熱時黃、冷時白的氧化鋅及無色氫氣。`,
+          eq: `Zn(s) + H₂O(g) → ZnO(s) + H₂(g)`,
+          visual: 'steam-med'
+        },
+        acid: {
+          obs: `穩定且中等速率地釋出無色氣泡（氫氣），鋅粒逐漸溶解，生成無色氯化鋅溶液。`,
+          eq: `Zn(s) + 2HCl(aq) → ZnCl₂(aq) + H₂(g)\n離子：Zn(s) + 2H⁺(aq) → Zn²⁺(aq) + H₂(g)`,
+          visual: 'acid-med'
+        },
+        cuso4: {
+          obs: `鋅表面有紅棕色固體（銅）析出，溶液由藍色逐漸褪為無色。`,
+          eq: `Zn(s) + CuSO₄(aq) → ZnSO₄(aq) + Cu(s)\n離子：Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)`,
+          visual: 'disp-cu'
+        },
+        agno3: {
+          obs: `鋅表面析出銀白色固體（銀），溶液維持無色。`,
+          eq: `Zn(s) + 2AgNO₃(aq) → Zn(NO₃)₂(aq) + 2Ag(s)\n離子：Zn(s) + 2Ag⁺(aq) → Zn²⁺(aq) + 2Ag(s)`,
+          visual: 'disp-ag'
+        }
+      },
+      Fe: {
+        rank: '中等活性',
+        oxygen: {
+          obs: `鐵粉或鐵絲在純氧中強烈加熱不會明顯產生火焰，但會迸發黃色火花，生成黑色固體四氧化三鐵。`,
+          eq: `3Fe(s) + 2O₂(g) → Fe₃O₄(s)`,
+          visual: 'flame-spark'
+        },
+        cold_water: {
+          obs: `短時間內沒有明顯快速反應（若同時有氧氣存在，數日內會緩慢生銹）。`,
+          eq: `沒有快速化學置換反應`,
+          visual: 'no-reaction'
+        },
+        steam: {
+          obs: `高溫水蒸氣通過灼熱鐵粉時，慢速生成黑色四氧化三鐵及無色氫氣。`,
+          eq: `3Fe(s) + 4H₂O(g) → Fe₃O₄(s) + 4H₂(g)`,
+          visual: 'steam-med'
+        },
+        acid: {
+          obs: `緩慢釋出無色氣泡（氫氣），鐵粉逐漸溶解，溶液由無色逐漸變為淺綠色（含 Fe²⁺）。`,
+          eq: `Fe(s) + 2HCl(aq) → FeCl₂(aq) + H₂(g)\n離子：Fe(s) + 2H⁺(aq) → Fe²⁺(aq) + H₂(g)`,
+          visual: 'acid-fe'
+        },
+        cuso4: {
+          obs: `鐵釘表面漸覆蓋一層紅棕色固體（銅），溶液由藍色逐漸變為淺綠色！`,
+          eq: `Fe(s) + CuSO₄(aq) → FeSO₄(aq) + Cu(s)\n離子：Fe(s) + Cu²⁺(aq) → Fe²⁺(aq) + Cu(s)`,
+          visual: 'disp-fe-cu'
+        },
+        agno3: {
+          obs: `鐵表面析出銀白色固體（銀），無色溶液變為淺綠色。`,
+          eq: `Fe(s) + 2AgNO₃(aq) → Fe(NO₃)₂(aq) + 2Ag(s)\n離子：Fe(s) + 2Ag⁺(aq) → Fe²⁺(aq) + 2Ag(s)`,
+          visual: 'disp-fe-ag'
+        }
+      },
+      Cu: {
+        rank: '低活性（低於氫 H）',
+        oxygen: {
+          obs: `銅不燃燒，但強烈加熱後紅棕色表面會生成一層黑色固體（氧化銅(II)）。`,
+          eq: `2Cu(s) + O₂(g) → 2CuO(s)`,
+          visual: 'copper-black'
+        },
+        cold_water: {
+          obs: `完全沒有反應，沒有任何可觀察變化。`,
+          eq: `沒有反應`,
+          visual: 'no-reaction'
+        },
+        steam: {
+          obs: `完全沒有反應。`,
+          eq: `沒有反應`,
+          visual: 'no-reaction'
+        },
+        acid: {
+          obs: `銅的活性低於氫，不能從稀氫氯酸中置換出氫氣，完全沒有可觀察變化。`,
+          eq: `沒有反應`,
+          visual: 'no-reaction'
+        },
+        cuso4: {
+          obs: `同種金屬與其離子不發生淨置換反應，沒有可觀察變化。`,
+          eq: `沒有淨反應`,
+          visual: 'no-reaction'
+        },
+        agno3: {
+          obs: `銅活性高於銀！銅表面漸析出閃亮銀白色固體（銀），無色溶液逐漸變為藍色（因生成 Cu²⁺）。`,
+          eq: `Cu(s) + 2AgNO₃(aq) → Cu(NO₃)₂(aq) + 2Ag(s)\n離子：Cu(s) + 2Ag⁺(aq) → Cu²⁺(aq) + 2Ag(s)`,
+          visual: 'disp-cu-ag'
+        }
+      },
+      Ag: {
+        rank: '極低活性（貴金屬）',
+        oxygen: {
+          obs: `即使在空氣中強烈加熱亦不發生反應，表面仍保持銀白色光澤。`,
+          eq: `沒有反應`,
+          visual: 'no-reaction'
+        },
+        cold_water: {
+          obs: `完全沒有反應。`,
+          eq: `沒有反應`,
+          visual: 'no-reaction'
+        },
+        steam: {
+          obs: `完全沒有反應。`,
+          eq: `沒有反應`,
+          visual: 'no-reaction'
+        },
+        acid: {
+          obs: `沒有任何反應（不會釋出氫氣）。`,
+          eq: `沒有反應`,
+          visual: 'no-reaction'
+        },
+        cuso4: {
+          obs: `銀活性低於銅，不能從硫酸銅(II)溶液中置換出銅，沒有可觀察變化。`,
+          eq: `沒有反應`,
+          visual: 'no-reaction'
+        },
+        agno3: {
+          obs: `沒有淨反應，沒有可觀察變化。`,
+          eq: `沒有淨反應`,
+          visual: 'no-reaction'
+        }
+      }
+    };
+
+    function updateMetalLab() {
+      const mSel = document.getElementById('lab-metal-select');
+      const rSel = document.getElementById('lab-reagent-select');
+      const rankBadge = document.getElementById('lab-reactivity-rank');
+      const obsBox = document.getElementById('lab-observation');
+      const eqBox = document.getElementById('lab-equation');
+      const stage = document.getElementById('lab-svg-stage');
+
+      if (!mSel || !rSel || !obsBox || !eqBox || !stage) return;
+      const mKey = mSel.value;
+      const rKey = rSel.value;
+      const metalInfo = LAB_DATA[mKey];
+      if (!metalInfo || !metalInfo[rKey]) return;
+
+      const entry = metalInfo[rKey];
+      if (rankBadge) rankBadge.textContent = `活性地位：${metalInfo.rank}`;
+      obsBox.textContent = entry.obs;
+      eqBox.innerHTML = entry.eq.replace(/\n/g, '<br>');
+
+      // Render visual test-tube SVG based on visual type
+      let liquidColor = 'var(--surface-container-low)';
+      let metalColor = 'var(--metal-silver)';
+      let coatingColor = 'none';
+      let bubbleCount = 0;
+      let badgeText = '反應穩定進行';
+      let badgeFill = 'var(--secondary)';
+
+      if (mKey === 'Cu') metalColor = 'var(--metal-copper)';
+      if (mKey === 'Fe') metalColor = 'var(--metal-iron)';
+      if (mKey === 'Zn') metalColor = 'var(--metal-zinc)';
+
+      if (rKey === 'cold_water' || rKey === 'acid') liquidColor = 'var(--water-tint)';
+      if (rKey === 'cuso4') liquidColor = 'var(--water-tint)';
+      if (rKey === 'agno3') liquidColor = 'var(--surface-container)';
+
+      const v = entry.visual;
+      if (v === 'danger') {
+        liquidColor = 'var(--error-bg)';
+        badgeText = '危險：禁止實驗';
+        badgeFill = 'var(--error)';
+      } else if (v === 'no-reaction') {
+        badgeText = '無明顯變化';
+        badgeFill = 'var(--on-surface-variant)';
+      } else if (v === 'acid-fast' || v === 'water-violent') {
+        bubbleCount = 8;
+        badgeText = '劇烈釋出 H₂(g)';
+      } else if (v === 'acid-med') {
+        bubbleCount = 5;
+        badgeText = '穩定釋出 H₂(g)';
+      } else if (v === 'acid-fe') {
+        bubbleCount = 3;
+        liquidColor = 'var(--positive-bg)';
+        badgeText = '溶液轉為淺綠色';
+        badgeFill = 'var(--positive)';
+      } else if (v === 'water-cloudy') {
+        bubbleCount = 6;
+        liquidColor = 'var(--surface-container-high)';
+        badgeText = '溶液呈微白乳濁';
+      } else if (v === 'disp-cu') {
+        coatingColor = 'var(--metal-copper)';
+        liquidColor = 'var(--surface-container-low)';
+        badgeText = '藍色褪去 · 析出紅棕 Cu';
+        badgeFill = 'var(--tertiary)';
+      } else if (v === 'disp-fe-cu') {
+        coatingColor = 'var(--metal-copper)';
+        liquidColor = 'var(--positive-bg)';
+        badgeText = '藍轉淺綠 · 析出紅棕 Cu';
+        badgeFill = 'var(--positive)';
+      } else if (v === 'disp-ag') {
+        coatingColor = 'var(--metal-silver)';
+        badgeText = '析出銀白色 Ag 固體';
+      } else if (v === 'disp-fe-ag') {
+        coatingColor = 'var(--metal-silver)';
+        liquidColor = 'var(--positive-bg)';
+        badgeText = '無色轉淺綠 · 析出 Ag';
+        badgeFill = 'var(--positive)';
+      } else if (v === 'disp-cu-ag') {
+        coatingColor = 'var(--metal-silver)';
+        liquidColor = 'var(--water-tint)';
+        badgeText = '無色轉藍 · 析出 Ag';
+      } else if (v === 'blue-ppt') {
+        bubbleCount = 6;
+        liquidColor = 'var(--water-tint)';
+        coatingColor = 'var(--secondary)';
+        badgeText = '優先與水反應 + 藍色沉澱';
+      } else if (v.startsWith('flame') || v === 'copper-black' || v.startsWith('steam')) {
+        badgeText = rKey === 'oxygen' ? '空氣加熱反應' : '高溫水蒸氣反應';
+        if (v === 'copper-black') coatingColor = 'var(--on-surface)';
+      }
+
+      let bubblesSvg = '';
+      for (let i = 0; i < bubbleCount; i++) {
+        const cx = 148 + ((i * 13) % 34);
+        const cy = 175 - ((i * 14) % 60);
+        bubblesSvg += `<circle cx="${cx}" cy="${cy}" r="3.2" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.2"/>`;
+      }
+
+      let flameSvg = '';
+      if (v.startsWith('flame')) {
+        let fColor = 'var(--data-2)';
+        if (v === 'flame-lilac') fColor = 'var(--secondary)';
+        if (v === 'flame-white') fColor = 'var(--primary-container)';
+        if (v === 'flame-brick') fColor = 'var(--data-4)';
+        flameSvg = `<path d="M 165 110 C 145 140 150 170 165 170 C 180 170 185 140 165 110 Z" fill="${fColor}"/>`;
+      }
+
+      stage.innerHTML = `
+        <svg viewBox="0 0 330 260" role="img" aria-label="金屬與試劑反應即時模擬圖">
+          <!-- Status badge -->
+          <rect x="18" y="14" width="294" height="30" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+          <circle cx="34" cy="29" r="5" fill="${badgeFill}"/>
+          <text x="48" y="34" fill="var(--on-surface)" font-size="13" font-weight="700">${mKey} + ${rSel.options[rSel.selectedIndex].text.split(' ')[0]} ：${badgeText}</text>
+
+          <!-- Test tube outline -->
+          <path d="M 125 75 L 125 205 A 40 40 0 0 0 205 205 L 205 75" fill="none" stroke="var(--outline)" stroke-width="2.5"/>
+          <line x1="118" y1="75" x2="212" y2="75" stroke="var(--outline)" stroke-width="3" stroke-linecap="round"/>
+
+          <!-- Liquid inside tube (unless oxygen heating) -->
+          ${rKey !== 'oxygen' && rKey !== 'steam'
+            ? `<path d="M 127 115 L 127 204 A 38 38 0 0 0 203 204 L 203 115 Z" fill="${liquidColor}"/>`
+            : `<text x="165" y="98" text-anchor="middle" fill="var(--tertiary)" font-size="11" font-weight="700">強熱反應環境</text>`
+          }
+
+          ${flameSvg}
+
+          <!-- Metal strip / piece -->
+          <rect x="147" y="165" width="36" height="44" rx="4" fill="${metalColor}" stroke="${coatingColor !== 'none' ? coatingColor : 'var(--outline)'}" stroke-width="${coatingColor !== 'none' ? '4.5' : '1.5'}"/>
+          <text x="165" y="191" text-anchor="middle" fill="var(--on-primary)" font-size="13" font-weight="700">${mKey}</text>
+
+          ${bubblesSvg}
+        </svg>
+      `;
+    }
+
+    // ---- CH.12 STOICHIOMETRY & LIMITING REACTANT ----
+    const STOICH_CONFIG = {
+      mg_o2: {
+        eq: `2Mg(s) + O₂(g) → 2MgO(s)`,
+        r1Name: `鎂 Mg`, r1M: 24.3, r1Coeff: 2,
+        r2Name: `氧氣 O₂`, r2M: 32.0, r2Coeff: 1,
+        pName: `氧化鎂 MgO`, pM: 40.3, pCoeff: 2
+      },
+      fe_hcl: {
+        eq: `Fe(s) + 2HCl(aq) → FeCl₂(aq) + H₂(g)`,
+        r1Name: `鐵 Fe`, r1M: 55.8, r1Coeff: 1,
+        r2Name: `氯化氫 HCl`, r2M: 36.5, r2Coeff: 2,
+        pName: `氯化亞鐵 FeCl₂`, pM: 126.8, pCoeff: 1
+      },
+      fe2o3_co: {
+        eq: `Fe₂O₃(s) + 3CO(g) → 2Fe(l) + 3CO₂(g)`,
+        r1Name: `氧化鐵(III) Fe₂O₃`, r1M: 159.6, r1Coeff: 1,
+        r2Name: `一氧化碳 CO`, r2M: 28.0, r2Coeff: 3,
+        pName: `鐵 Fe`, pM: 55.8, pCoeff: 2
+      }
+    };
+
+    function changeStoichReaction() {
+      const sel = document.getElementById('stoich-reaction-select');
+      if (!sel) return;
+      const cfg = STOICH_CONFIG[sel.value];
+      if (!cfg) return;
+
+      const l1 = document.getElementById('label-r1');
+      const l2 = document.getElementById('label-r2');
+      if (l1) l1.textContent = `${cfg.r1Name} 質量 (g) — 摩爾質量 ${cfg.r1M} g mol⁻¹`;
+      if (l2) l2.textContent = `${cfg.r2Name} 質量 (g) — 摩爾質量 ${cfg.r2M} g mol⁻¹`;
+      updateStoichiometry();
+    }
+
+    function syncStoichSlider(key, val) {
+      const numEl = document.getElementById(`input-${key}`);
+      if (numEl) numEl.value = val;
+      updateStoichiometry();
+    }
+
+    function syncStoichNumber(key, val) {
+      const sliderEl = document.getElementById(`slider-${key}`);
+      if (sliderEl) sliderEl.value = val;
+      updateStoichiometry();
+    }
+
+    function updateStoichiometry() {
+      const sel = document.getElementById('stoich-reaction-select');
+      const r1El = document.getElementById('input-r1');
+      const r2El = document.getElementById('input-r2');
+      const yEl = document.getElementById('input-yield');
+      if (!sel || !r1El || !r2El || !yEl) return;
+
+      const cfg = STOICH_CONFIG[sel.value];
+      const m1 = Math.max(0.1, parseFloat(r1El.value) || 1);
+      const m2 = Math.max(0.1, parseFloat(r2El.value) || 1);
+      const yieldPct = Math.min(100, Math.max(1, parseFloat(yEl.value) || 85));
+
+      const n1 = m1 / cfg.r1M;
+      const n2 = m2 / cfg.r2M;
+
+      const eqUnits1 = n1 / cfg.r1Coeff;
+      const eqUnits2 = n2 / cfg.r2Coeff;
+
+      let limiting = '';
+      let reactionExtent = 0;
+      let excessText = '';
+
+      if (Math.abs(eqUnits1 - eqUnits2) < 0.0005) {
+        limiting = `兩者恰好完全反應（無過量）`;
+        reactionExtent = eqUnits1;
+        excessText = `剩餘反應物：0.00 g`;
+      } else if (eqUnits1 < eqUnits2) {
+        limiting = `${cfg.r1Name} 是限量反應物`;
+        reactionExtent = eqUnits1;
+        const usedN2 = reactionExtent * cfg.r2Coeff;
+        const leftM2 = (n2 - usedN2) * cfg.r2M;
+        excessText = `過量剩餘：${cfg.r2Name} 剩 ${leftM2.toFixed(2)} g`;
+      } else {
+        limiting = `${cfg.r2Name} 是限量反應物`;
+        reactionExtent = eqUnits2;
+        const usedN1 = reactionExtent * cfg.r1Coeff;
+        const leftM1 = (n1 - usedN1) * cfg.r1M;
+        excessText = `過量剩餘：${cfg.r1Name} 剩 ${leftM1.toFixed(2)} g`;
+      }
+
+      const nProd = reactionExtent * cfg.pCoeff;
+      const theoMass = nProd * cfg.pM;
+      const actualMass = theoMass * (yieldPct / 100);
+
+      const badge = document.getElementById('stoich-limiting-badge');
+      if (badge) badge.textContent = limiting;
+
+      const breakdown = document.getElementById('stoich-breakdown');
+      if (breakdown) {
+        breakdown.innerHTML = `
+          <div><strong>反應式：</strong><span class="chem">${cfg.eq}</span></div>
+          <div style="margin-top:var(--space-xs);">
+            1. 摩爾數換算：n(${cfg.r1Name}) = <strong>${n1.toFixed(3)} mol</strong>（除以係數 ${cfg.r1Coeff} 得 <strong>${eqUnits1.toFixed(3)}</strong>）；n(${cfg.r2Name}) = <strong>${n2.toFixed(3)} mol</strong>（除以係數 ${cfg.r2Coeff} 得 <strong>${eqUnits2.toFixed(3)}</strong>）。<br>
+            2. 判定結果：<strong>${limiting}</strong>；${excessText}。<br>
+            3. 生成物 ${cfg.pName} 理論產量：<strong>${nProd.toFixed(3)} mol = ${theoMass.toFixed(2)} g</strong>。<br>
+            4. 按 ${yieldPct}% 實際產率計算：實際可得 <strong>${actualMass.toFixed(2)} g</strong>。
+          </div>
+        `;
+      }
+
+      const canvas = document.getElementById('stoichChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      const c1 = getThemeToken('--data-1');
+      const c2 = getThemeToken('--data-2');
+      const c3 = getThemeToken('--data-3');
+      const cGrid = getThemeToken('--outline-variant');
+      const cInk = getThemeToken('--on-surface-variant');
+
+      if (stoichChartInstance) {
+        stoichChartInstance.data.labels = [
+          `${cfg.r1Name} (÷${cfg.r1Coeff})`,
+          `${cfg.r2Name} (÷${cfg.r2Coeff})`,
+          `${cfg.pName} 產物 (÷${cfg.pCoeff})`
+        ];
+        stoichChartInstance.data.datasets[0].data = [
+          Number(eqUnits1.toFixed(3)),
+          Number(eqUnits2.toFixed(3)),
+          Number((nProd / cfg.pCoeff).toFixed(3))
+        ];
+        stoichChartInstance.update();
+      } else {
+        stoichChartInstance = new Chart(canvas, {
+          type: 'bar',
+          data: {
+            labels: [
+              `${cfg.r1Name} (÷${cfg.r1Coeff})`,
+              `${cfg.r2Name} (÷${cfg.r2Coeff})`,
+              `${cfg.pName} 產物 (÷${cfg.pCoeff})`
+            ],
+            datasets: [{
+              label: '標準化摩爾份數 (mol ÷ 計量係數)',
+              data: [
+                Number(eqUnits1.toFixed(3)),
+                Number(eqUnits2.toFixed(3)),
+                Number((nProd / cfg.pCoeff).toFixed(3))
+              ],
+              backgroundColor: [c1, c2, c3],
+              borderWidth: 0
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                grid: { color: cGrid },
+                ticks: { color: cInk }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { color: cInk }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    // ---- CH.13 CORROSION & COATING MODE ----
+    function setCoatingMode(mode, btnEl) {
+      const idMap = { galvanised: 'btn-galv', tin: 'btn-tin', tubes: 'btn-tubes' };
+      Object.keys(idMap).forEach((k) => {
+        const b = document.getElementById(idMap[k]);
+        if (b) b.classList.toggle('active', k === mode);
+      });
+      if (btnEl) {
+        appState.lastCoatingMode = mode;
+        persistState();
+      }
+
+      const box = document.getElementById('corrosion-svg-container');
+      const cap = document.getElementById('corrosion-caption');
+      if (!box || !cap) return;
+
+      if (mode === 'galvanised') {
+        box.innerHTML = `
+          <svg viewBox="0 0 420 220" role="img" aria-label="鍍鋅鐵受損電子流向圖">
+            <!-- Water film -->
+            <path d="M 40 95 Q 210 60 380 95 L 380 120 L 40 120 Z" fill="var(--water-tint)"/>
+            <!-- Iron base -->
+            <rect x="40" y="120" width="340" height="75" fill="var(--metal-iron)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="210" y="166" text-anchor="middle" fill="var(--on-primary)" font-size="14" font-weight="700">鐵底層 Fe（受到保護，不失去電子）</text>
+            <!-- Zinc layer with scratch in middle -->
+            <rect x="40" y="102" width="135" height="18" fill="var(--metal-zinc)" stroke="var(--outline)"/>
+            <rect x="245" y="102" width="135" height="18" fill="var(--metal-zinc)" stroke="var(--outline)"/>
+            <text x="107" y="115" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700">鋅層 Zn</text>
+            <text x="312" y="115" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700">鋅層 Zn</text>
+            <!-- Electron flow arrows Zn -> Fe -->
+            <path d="M 125 102 Q 160 135 195 135" fill="none" stroke="var(--primary-container)" stroke-width="3"/>
+            <text x="155" y="142" fill="var(--primary-container)" font-size="12" font-weight="700">e⁻ 流向鐵</text>
+            <!-- Scratch label -->
+            <text x="210" y="75" text-anchor="middle" fill="var(--positive)" font-size="12" font-weight="700">刮花受損處：Zn → Zn²⁺ + 2e⁻（鋅優先氧化）</text>
+          </svg>
+        `;
+        cap.innerHTML = `<strong>鍍鋅鐵（犧牲性保護）：</strong>鋅較鐵活潑，刮花後在空氣和水中<strong>鋅優先失去電子</strong>，電子流向鐵片抑制鐵氧化，故鐵不會生銹（指示劑呈現無色或酚酞粉紅，無 <span class="chem">Fe²⁺</span> 藍色）。`;
+      } else if (mode === 'tin') {
+        box.innerHTML = `
+          <svg viewBox="0 0 420 220" role="img" aria-label="鍍錫鐵受損電子流向圖">
+            <path d="M 40 95 Q 210 60 380 95 L 380 120 L 40 120 Z" fill="var(--water-tint)"/>
+            <rect x="40" y="120" width="340" height="75" fill="var(--metal-iron)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="210" y="176" text-anchor="middle" fill="var(--on-primary)" font-size="13.5" font-weight="700">鐵底層 Fe（加速失去電子生銹！）</text>
+            <!-- Rust blob at scratch -->
+            <ellipse cx="210" cy="118" rx="34" ry="12" fill="var(--rust-color)"/>
+            <!-- Tin layer with scratch -->
+            <rect x="40" y="102" width="135" height="18" fill="var(--metal-silver)" stroke="var(--outline)"/>
+            <rect x="245" y="102" width="135" height="18" fill="var(--metal-silver)" stroke="var(--outline)"/>
+            <text x="107" y="115" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700">錫層 Sn</text>
+            <text x="312" y="115" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700">錫層 Sn</text>
+            <!-- Electron flow arrows Fe -> Sn -->
+            <path d="M 195 135 Q 160 135 125 118" fill="none" stroke="var(--error)" stroke-width="3"/>
+            <text x="155" y="146" fill="var(--error-bg)" font-size="12" font-weight="700">e⁻ 流向錫</text>
+            <text x="210" y="75" text-anchor="middle" fill="var(--error)" font-size="12" font-weight="700">刮花受損處：Fe → Fe²⁺ + 2e⁻（鐵加速銹蝕）</text>
+          </svg>
+        `;
+        cap.innerHTML = `<strong>鍍錫鐵（罐頭食品常用）：</strong>錫活性比鐵低，未刮花時能隔絕空氣及水；一旦刮花受損，<strong>鐵比錫更易失去電子</strong>，導致鐵銹蝕速度比普通純鐵更快！`;
+      } else {
+        box.innerHTML = `
+          <svg viewBox="0 0 420 220" role="img" aria-label="四支試管鐵釘銹蝕對照實驗圖">
+            <!-- Tube 1: Dry air -->
+            <rect x="25" y="40" width="60" height="145" rx="22" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.8"/>
+            <rect x="27" y="145" width="56" height="35" rx="12" fill="var(--surface-container-high)"/>
+            <rect x="27" y="128" width="56" height="14" fill="var(--surface-container)"/>
+            <line x1="55" y1="65" x2="55" y2="120" stroke="var(--metal-iron)" stroke-width="4.5" stroke-linecap="round"/>
+            <text x="55" y="28" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700">試管 1 (無水)</text>
+            <text x="55" y="205" text-anchor="middle" fill="var(--positive)" font-size="10.5" font-weight="700">不生銹</text>
+
+            <!-- Tube 2: Tap water -->
+            <rect x="125" y="40" width="60" height="145" rx="22" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.8"/>
+            <rect x="127" y="90" width="56" height="90" rx="14" fill="var(--water-tint)"/>
+            <line x1="155" y1="65" x2="155" y2="165" stroke="var(--rust-color)" stroke-width="5" stroke-linecap="round"/>
+            <text x="155" y="28" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700">試管 2 (自來水)</text>
+            <text x="155" y="205" text-anchor="middle" fill="var(--error)" font-size="10.5" font-weight="700">最快生銹</text>
+
+            <!-- Tube 3: Distilled water -->
+            <rect x="225" y="40" width="60" height="145" rx="22" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.8"/>
+            <rect x="227" y="90" width="56" height="90" rx="14" fill="var(--water-tint)"/>
+            <line x1="255" y1="65" x2="255" y2="165" stroke="var(--rust-color)" stroke-width="4.2" stroke-linecap="round"/>
+            <text x="255" y="28" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700">試管 3 (蒸餾水)</text>
+            <text x="255" y="205" text-anchor="middle" fill="var(--tertiary)" font-size="10.5" font-weight="700">生銹(較慢)</text>
+
+            <!-- Tube 4: Boiled distilled water + oil -->
+            <rect x="325" y="40" width="60" height="145" rx="22" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.8"/>
+            <rect x="327" y="95" width="56" height="85" rx="14" fill="var(--water-tint)"/>
+            <rect x="327" y="84" width="56" height="12" fill="var(--oil-tint)"/>
+            <line x1="355" y1="105" x2="355" y2="165" stroke="var(--metal-iron)" stroke-width="4.5" stroke-linecap="round"/>
+            <text x="355" y="28" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700">試管 4 (煮沸+油)</text>
+            <text x="355" y="205" text-anchor="middle" fill="var(--positive)" font-size="10.5" font-weight="700">不生銹</text>
+          </svg>
+        `;
+        cap.innerHTML = `<strong>四支試管對照實驗（cbte13 第15題）：</strong>試管1以無水氯化鈣吸乾水氣、試管4以煮沸趕走水中氧氣並加油層隔絕氧進入，故兩者均不生銹；試管2因自來水含溶解離子雜質，故銹蝕比純蒸餾水的試管3更快。`;
+      }
+    }
+
+    // ---- DIAGNOSTIC QUIZ DATA & ENGINE ----
+    const QUIZ_DATA = [
+      {
+        id: 'q1',
+        chapter: '第10章',
+        q: `下列哪組「礦石名稱 — 主要金屬化合物 — 提取方法」的配對完全正確？`,
+        options: [
+          `閃鋅礦 — ZnO — 直接與碳加熱`,
+          `鋁土礦 — Al₂O₃ — 電解熔融的氧化鋁`,
+          `赤鐵礦 — Fe₃O₄ — 單獨強烈加熱`,
+          `方鉛礦 — PbSO₄ — 電解熔融礦石`
+        ],
+        ans: 1,
+        explain: `鋁土礦含氧化鋁 (Al₂O₃)，鋁活性高須用電解熔融法提取；閃鋅礦主要含 ZnS 需先焙燒；赤鐵礦含 Fe₂O₃ 須碳/CO 還原；方鉛礦含 PbS。`
+      },
+      {
+        id: 'q2',
+        chapter: '第10章',
+        q: `在鼓風爐內把赤鐵礦還原成熔融鐵水的主要還原劑是甚麼？`,
+        options: [
+          `石灰石 (CaCO₃)`,
+          `二氧化碳 (CO₂)`,
+          `一氧化碳 (CO)`,
+          `氮氣 (N₂)`
+        ],
+        ans: 2,
+        explain: `焦炭燃燒生成 CO₂ 後再與熾熱焦炭反應生成一氧化碳 CO(g)，由 CO 氣體還原 Fe₂O₃(s)。石灰石則用於分解成 CaO 以清除酸性泥沙雜質。`
+      },
+      {
+        id: 'q3',
+        chapter: '第11章',
+        q: `把一塊鎂帶放入溫熱的水蒸氣氣流中（高溫加熱），會生成哪種主要產物？`,
+        options: [
+          `氫氧化鎂與氧氣`,
+          `氫氧化鎂與氫氣`,
+          `氧化鎂與氫氣`,
+          `氧化鎂與水`
+        ],
+        ans: 2,
+        explain: `金屬與「水蒸氣」反應時，氫氧化物會在高溫下分解，因此生成金屬氧化物（MgO）及氫氣（H₂）。`
+      },
+      {
+        id: 'q4',
+        chapter: '第11章',
+        q: `把一段潔淨的鐵絲放入過量的硫酸銅(II)溶液中，下列哪項描述為正確的實驗觀察？`,
+        options: [
+          `有無色氣泡冒出，溶液變黃`,
+          `表面有紅棕色固體析出，藍色溶液變為淺綠色`,
+          `表面有銀白色固體析出，溶液變為無色`,
+          `藍色溶液變為深棕色，產生白色沉澱`
+        ],
+        ans: 1,
+        explain: `鐵置換出銅（紅棕色固體析出），同時生成 Fe²⁺(aq) 離子，故溶液由藍色變為淺綠色。`
+      },
+      {
+        id: 'q5',
+        chapter: '第12章',
+        q: `某金屬 X 的相對原子質量為 52.0。若 2.60 g 的 X 與氧氣完全反應生成 3.80 g 氧化物，這氧化物的實驗式是甚麼？（O = 16.0）`,
+        options: [
+          `XO`,
+          `X₂O₃`,
+          `XO₂`,
+          `X₃O₄`
+        ],
+        ans: 1,
+        explain: `n(X) = 2.60 ÷ 52.0 = 0.050 mol；氧質量 = 3.80 − 2.60 = 1.20 g，n(O) = 1.20 ÷ 16.0 = 0.075 mol。摩爾比 X : O = 0.050 : 0.075 = 2 : 3，故為 X₂O₃。`
+      },
+      {
+        id: 'q6',
+        chapter: '第12章',
+        q: `在反應 2Mg(s) + O₂(g) → 2MgO(s) 中，若把 0.40 mol 鎂與 0.30 mol 氧氣混合點燃，理論上最多可生成多少摩爾 MgO？`,
+        options: [
+          `0.30 mol`,
+          `0.40 mol`,
+          `0.60 mol`,
+          `0.70 mol`
+        ],
+        ans: 1,
+        explain: `除以計量係數比較：Mg 為 0.40 ÷ 2 = 0.20；O₂ 為 0.30 ÷ 1 = 0.30。故 Mg 是限量反應物，最多生成 0.40 mol MgO（剩餘 0.10 mol O₂）。`
+      },
+      {
+        id: 'q7',
+        chapter: '第13章',
+        q: `一個鐵製罐頭表面鍍有一層錫，若罐身不慎被刮花露出內層鐵，放置在潮濕空氣中會發生甚麼事？`,
+        options: [
+          `錫優先失去電子，為鐵提供犧牲性保護`,
+          `因錫層仍覆蓋大半面積，鐵完全不會生銹`,
+          `鐵比錫活潑，鐵更易失去電子而加速銹蝕`,
+          `錫與鐵形成不銹鋼合金阻止氧化`
+        ],
+        ans: 2,
+        explain: `鐵的活性高於錫，塗層受損後電子會由鐵流向錫，導致暴露出的鐵加速氧化生銹。`
+      },
+      {
+        id: 'q8',
+        chapter: '第13章',
+        q: `在鋁的陽極電鍍實驗中，待處理的鋁製品應接駁至電源的哪一極，以及此過程的實際作用是甚麼？`,
+        options: [
+          `接駁至負極；把鋁鍍在金屬表面`,
+          `接駁至正極；把鋁表面的氧化鋁層加厚`,
+          `接駁至負極；去除表面的氧化鋁雜質`,
+          `接駁至正極；把鉻金屬電鍍到鋁表面`
+        ],
+        ans: 1,
+        explain: `鋁製品作陽極（連接直流電源正極），電解稀硫酸時陽極產生的氧氣將鋁氧化，加厚表面的天然氧化鋁 (Al₂O₃) 保護層，提升耐蝕性、硬度與著色能力。`
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      container.innerHTML = QUIZ_DATA.map((item, idx) => {
+        const userAns = appState.quizAnswers ? appState.quizAnswers[item.id] : undefined;
+        const isAnswered = userAns !== undefined;
+
+        const optsHtml = item.options.map((optText, oIdx) => {
+          let cls = 'btn quiz-opt';
+          if (isAnswered) {
+            if (oIdx === item.ans) cls += ' is-correct';
+            else if (oIdx === userAns) cls += ' is-wrong';
+          }
+          const disabledAttr = isAnswered ? 'disabled' : '';
+          return `<button type="button" class="${cls}" ${disabledAttr} onclick="submitQuizAnswer('${item.id}', ${oIdx})">${String.fromCharCode(65 + oIdx)}. ${optText}</button>`;
+        }).join('');
+
+        const feedbackCls = isAnswered ? 'quiz-feedback show' : 'quiz-feedback';
+        const feedbackMsg = isAnswered
+          ? (userAns === item.ans
+            ? `<strong style="color:var(--positive);">答對！</strong> ${item.explain}`
+            : `<strong style="color:var(--error);">答錯（正確選項：${String.fromCharCode(65 + item.ans)}）</strong> ${item.explain}`)
+          : '';
+
+        return `
+          <article class="quiz-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="index-num">第 ${idx + 1} 題</span>
+              <span class="tag-chip">${item.chapter}</span>
+            </div>
+            <p style="font-weight:600; margin-bottom:var(--space-xs);">${item.q}</p>
+            <div class="quiz-options">${optsHtml}</div>
+            <div class="${feedbackCls}">${feedbackMsg}</div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function submitQuizAnswer(qId, optIdx) {
+      if (!appState.quizAnswers) appState.quizAnswers = {};
+      if (appState.quizAnswers[qId] !== undefined) return;
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      updateProgressUI();
+      await persistState();
+    }
+
+    // ---- INITIALIZATION ----
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = {
+              masteredChapters: Array.isArray(saved.masteredChapters) ? saved.masteredChapters : [],
+              quizAnswers: (saved.quizAnswers && typeof saved.quizAnswers === 'object') ? saved.quizAnswers : {},
+              lastExtractionMode: saved.lastExtractionMode || 'heat',
+              lastCoatingMode: saved.lastCoatingMode || 'galvanised'
+            };
+          }
+        } catch (err) {
+          // Use default state
+        }
+      }
+
+      setExtractionMode(appState.lastExtractionMode, null);
+      initDiscoveryChart();
+      updateMetalLab();
+      changeStoichReaction();
+      setCoatingMode(appState.lastCoatingMode, null);
+      renderQuiz();
+      updateProgressUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
