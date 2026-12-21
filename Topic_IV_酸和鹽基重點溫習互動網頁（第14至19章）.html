@@ -1,0 +1,2890 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>課題四：酸和鹽基（Ch 14–19）重點溫習互動網頁</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: Briefing warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-subtle: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Semantic & Chemistry palette */
+      --positive: #2b6e52;
+      --warning: #b86e00;
+      --focus: #1f4e5f;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Surface tints for callouts & interactive labs */
+      --tint-gold: #f5e6c4;
+      --tint-amber: #fff8e6;
+      --tint-error: #fdf2f2;
+      --tint-pine: #eef7f2;
+      --tint-slate: #eef4f7;
+      --tint-neutral: #f7f5ef;
+
+      /* Chemistry indicator & precipitate visual tokens */
+      --chem-red: #c92a2a;
+      --chem-orange: #e67700;
+      --chem-yellow: #eab308;
+      --chem-green: #2b8a3e;
+      --chem-dirty-green: #5c7c54;
+      --chem-blue: #1d6fa5;
+      --chem-sky-blue: #74c0fc;
+      --chem-deep-blue: #184e9e;
+      --chem-purple: #6b46c1;
+      --chem-pink: #d6336c;
+      --chem-brown: #8c3b19;
+      --chem-white-ppt: #f3f4f6;
+      --chem-cream-ppt: #efe5c8;
+      --chem-clear: #e9f2f6;
+      --chem-gold-tint: #f2b705;
+
+      /* Fonts (Non-Latin first) */
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.125rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Shape & Style effects */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.08em;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Header & Section Bar */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-pill-dark {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: 0;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+      line-height: 1.5;
+    }
+    .hero-lede {
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin: 0 0 var(--space-lg);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .section-standfirst {
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg);
+      font-size: 1.05rem;
+    }
+    .sub-heading {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: var(--space-lg) 0 var(--space-sm);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+    }
+
+    /* Navigation & Progress Strip */
+    .control-strip {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .progress-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .progress-info {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .progress-stat {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    .progress-track {
+      width: 220px;
+      max-width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--data-3);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(165px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .toc-link {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      color: var(--on-surface);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container-high);
+      border-color: var(--secondary);
+    }
+    .toc-link.done {
+      border-left: 3px solid var(--positive);
+      background: var(--tint-pine);
+    }
+    .toc-code {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+    .toc-name {
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    /* Toolbar buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-done {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+    .btn-sm {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.85rem;
+    }
+
+    /* Cards & Grids */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-wrapper {
+      container-type: inline-size;
+    }
+    .card-inner {
+      display: grid;
+      gap: var(--space-md);
+    }
+    @container (min-width: 560px) {
+      .card-inner.split-cols {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+    @container (max-width: 559px) {
+      .card-inner.split-cols {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Callouts: Formula, Worked Example, Common Mistake */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+    .formula-band {
+      background: var(--tint-slate);
+      border-left: 4px solid var(--secondary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      margin: var(--space-md) 0;
+    }
+    .formula-math {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--secondary);
+      display: block;
+      margin: var(--space-xs) 0;
+      word-break: break-word;
+    }
+    .chem-eq {
+      font-family: var(--font-label);
+      background: var(--tint-neutral);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      display: inline-block;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+
+    .mistake-card {
+      background: var(--tint-error);
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--error);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .mistake-badge {
+      display: inline-block;
+      background: var(--error);
+      color: var(--on-error);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      margin-bottom: var(--space-sm);
+    }
+    .mistake-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .example-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--positive);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .example-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .example-tag {
+      background: var(--tint-pine);
+      color: var(--positive);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .solution-panel {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--tint-pine);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      display: none;
+    }
+    .solution-panel.open {
+      display: block;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      margin: var(--space-md) 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: 1.5px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      white-space: nowrap;
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Form Controls with always-visible label */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .input-box, .select-box {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+    .select-box {
+      padding-right: var(--space-lg);
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    /* Interactive Lab Boxes */
+    .lab-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .lab-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.12rem;
+      color: var(--secondary);
+      margin: 0;
+    }
+    .chip-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .chip-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .chip-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .chip-btn.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Test-tube & swatch visualizers */
+    .tube-stage {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .tube-card {
+      background: var(--tint-neutral);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .swatch-strip {
+      height: 16px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-subtle);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+
+    /* KPI / Readout tiles */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .kpi-tile {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border-top: 2px solid var(--secondary);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .kpi-value {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 1.18rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Flowchart visual node styling */
+    .flow-diagram {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-box {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+
+    /* Filter mode: Mistakes only */
+    body.mistakes-only .non-mistake {
+      display: none;
+    }
+
+    /* Quiz styles */
+    .quiz-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0 var(--space-sm);
+    }
+    .quiz-opt {
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover { background: var(--surface-container-high); }
+    .quiz-opt.correct {
+      background: var(--tint-pine);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .quiz-opt.wrong {
+      background: var(--tint-error);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      font-size: 0.92rem;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--tint-neutral);
+      border-left: 3px solid var(--secondary);
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+
+    /* Chapter section spacing */
+    .chapter-section {
+      padding-top: var(--space-md);
+    }
+    .chapter-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px dashed var(--border-subtle);
+    }
+
+    .tag-chip {
+      display: inline-block;
+      background: var(--tint-gold);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .muted-note {
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+    }
+
+    .site-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .two-col {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .figure-card, .lab-box {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- HERO / DOSSIER OPENING -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">TOPIC IV · CBTE 14–19</span>
+          <span class="dossier-meta">HKDSE CHEMISTRY · 酸和鹽基溫習指南</span>
+        </div>
+        <span class="dossier-meta">共 6 課 · 互動模擬 · 精選例題 · 錯處拆解</span>
+      </div>
+      <h1 class="hero-title">課題四：酸和鹽基重點溫習互動手冊</h1>
+      <p class="standfirst">從離子微觀電離到酸鹼滴定定量分析——全面涵蓋第 14 至 19 章核心概念、圖解流程、精選例題及文憑試常規失分位。</p>
+      <p class="hero-lede">
+        本互動網頁依據 Aristo《香港中學文憑 現代化學》（第 14 至 19 章）及課本練習答案資料編寫。你可以按章節順序逐步溫習，利用內置實驗模擬器測試離子沉澱、pH 指示劑變色、粒子電離度、製鹽路線決策與滴定計算，並隨時標記已掌握的課題。
+      </p>
+
+      <!-- PROGRESS & QUICK JUMP BAR -->
+      <div class="control-strip">
+        <div class="progress-row">
+          <div class="progress-info">
+            <span class="progress-stat" id="progress-label">溫習進度：0 / 6 課已完成</span>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <span class="progress-stat" id="quiz-score-label">綜合小測：未作答</span>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm" id="btn-toggle-solutions" onclick="toggleAllSolutions()">展開全部例題題解</button>
+            <button type="button" class="btn btn-sm" id="btn-toggle-mistakes" onclick="toggleMistakesMode()">只看常規錯處提醒</button>
+            <button type="button" class="btn btn-sm" id="btn-reset-progress" onclick="handleResetProgress(this)">重設溫習記錄</button>
+          </div>
+        </div>
+
+        <nav class="toc-grid" aria-label="章節快速導航">
+          <a class="toc-link" href="#ch14" id="toc-ch14">
+            <span class="toc-code">CH 14</span>
+            <span class="toc-name">酸和鹼的簡介</span>
+          </a>
+          <a class="toc-link" href="#ch15" id="toc-ch15">
+            <span class="toc-code">CH 15</span>
+            <span class="toc-name">摩爾濃度與稀釋</span>
+          </a>
+          <a class="toc-link" href="#ch16" id="toc-ch16">
+            <span class="toc-code">CH 16</span>
+            <span class="toc-name">pH 標度與指示劑</span>
+          </a>
+          <a class="toc-link" href="#ch17" id="toc-ch17">
+            <span class="toc-code">CH 17</span>
+            <span class="toc-name">酸和鹼的強度</span>
+          </a>
+          <a class="toc-link" href="#ch18" id="toc-ch18">
+            <span class="toc-code">CH 18</span>
+            <span class="toc-name">中和作用與鹽</span>
+          </a>
+          <a class="toc-link" href="#ch19" id="toc-ch19">
+            <span class="toc-code">CH 19</span>
+            <span class="toc-name">容量分析與滴定</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ============================================================ -->
+    <!-- CHAPTER 14: 酸和鹼的簡介                                     -->
+    <!-- ============================================================ -->
+    <section class="chapter-section" id="ch14">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">CH 14 · CBTE 14</span>
+          <span class="dossier-meta">ACIDS &amp; ALKALIS FUNDAMENTALS</span>
+        </div>
+        <span class="dossier-meta" id="status-ch14">未標記完成</span>
+      </div>
+      <h2 class="section-title">第 14 章：酸和鹼的簡介</h2>
+      <p class="section-standfirst">酸與鹼只有在「水」存在時，電離或離解出 H⁺(aq) 或 OH⁻(aq) 離子，才展示獨特的化學性質。</p>
+
+      <div class="non-mistake">
+        <h3 class="sub-heading"><span class="index-num">01</span>日常生活與實驗室常見的酸</h3>
+        <div class="card-grid">
+          <div class="figure-card">
+            <span class="tag-chip">生活食品與飲料</span>
+            <ul style="margin: var(--space-sm) 0 0; padding-left: var(--space-lg);">
+              <li><strong>汽水</strong>：含有<strong>碳酸</strong> (H₂CO₃)</li>
+              <li><strong>醋、番茄醬</strong>：含有<strong>乙酸</strong>（又稱醋酸，CH₃COOH）</li>
+              <li><strong>乳酪</strong>：含有<strong>乳酸</strong></li>
+              <li><strong>柑橘類水果</strong>：含有<strong>抗壞血酸</strong>（維生素 C）及<strong>檸檬酸</strong></li>
+              <li><strong>菠菜、紅菜頭</strong>：含有<strong>葉酸</strong>（維他命 B9）</li>
+              <li><strong>茶</strong>：含有<strong>丹寧酸</strong></li>
+            </ul>
+          </div>
+          <div class="figure-card">
+            <span class="tag-chip">實驗室三大礦物酸</span>
+            <ul style="margin: var(--space-sm) 0 0; padding-left: var(--space-lg);">
+              <li><strong>氫氯酸</strong> HCl(aq)：一元強酸，常用於金屬除鏽及一般酸化。</li>
+              <li><strong>硫酸</strong> H₂SO₄(aq)：二元強酸，濃硫酸具強烈<strong>脫水性</strong>及<strong>氧化性</strong>。</li>
+              <li><strong>硝酸</strong> HNO₃(aq)：一元強酸，濃硝酸見光易分解，須貯存於<strong>棕色試劑瓶</strong>內，具強氧化性。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="sub-heading"><span class="index-num">02</span>稀酸的五大化學反應與觀察現象</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>反應類別</th>
+                <th>文字通式</th>
+                <th>典型離子方程式</th>
+                <th>關鍵觀察與備註</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>酸 + 金屬</strong></td>
+                <td>酸 + 金屬 → 鹽 + 氫</td>
+                <td><code>Fe(s) + 2H⁺(aq) → Fe²⁺(aq) + H₂(g)</code></td>
+                <td>只限金屬活性序<strong>高於銅</strong>的金屬；鐵粉反應生成<strong>淺綠色溶液</strong>及無色氣泡。</td>
+              </tr>
+              <tr>
+                <td><strong>酸 + 金屬氫氧化物</strong></td>
+                <td>酸 + 金屬氫氧化物 → 鹽 + 水</td>
+                <td><code>H⁺(aq) + OH⁻(aq) → H₂O(l)</code></td>
+                <td>屬於中和反應；難溶氫氧化物（如 Cu(OH)₂）會逐漸溶解。</td>
+              </tr>
+              <tr>
+                <td><strong>酸 + 金屬氧化物</strong></td>
+                <td>酸 + 金屬氧化物 → 鹽 + 水</td>
+                <td><code>2H⁺(aq) + CuO(s) → Cu²⁺(aq) + H₂O(l)</code></td>
+                <td>黑色 CuO 固體溶解，生成<strong>藍色溶液</strong>。</td>
+              </tr>
+              <tr>
+                <td><strong>酸 + 碳酸鹽</strong></td>
+                <td>酸 + 碳酸鹽 → 鹽 + CO₂ + 水</td>
+                <td><code>CO₃²⁻(aq) + 2H⁺(aq) → CO₂(g) + H₂O(l)</code></td>
+                <td>釋出無色氣泡（二氧化碳可使澄清石灰水變乳濁）。</td>
+              </tr>
+              <tr>
+                <td><strong>酸 + 碳酸氫鹽</strong></td>
+                <td>酸 + 碳酸氫鹽 → 鹽 + CO₂ + 水</td>
+                <td><code>HCO₃⁻(aq) + H⁺(aq) → CO₂(g) + H₂O(l)</code></td>
+                <td>發粉含固態酸和碳酸氫鈉，遇水反應釋出 CO₂ 使麵團膨脹。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-heading"><span class="index-num">03</span>酸的鹽基度（Basicity）與可電離氫原子</h3>
+        <div class="two-col">
+          <div>
+            <p><strong>鹽基度</strong>是指一個酸分子完全電離時所生成氫離子 H⁺(aq) 的數目（又稱「水合氫離子」H₃O⁺(aq)）。</p>
+            <ul>
+              <li><strong>一元酸（鹽基度 = 1）</strong>：HCl、HNO₃、HNO₂、乙酸 (CH₃COOH)、丙酸 (CH₃CH₂COOH)。</li>
+              <li><strong>二元酸（鹽基度 = 2）</strong>：H₂SO₄、H₂SO₃、H₂CO₃、草酸 (H₂C₂O₄)、丁二酸。</li>
+              <li><strong>三元酸（鹽基度 = 3）</strong>：磷酸 (H₃PO₄)、檸檬酸 (C₆H₈O₇)。</li>
+            </ul>
+            <div class="aside-box">
+              <strong>多元酸分步電離註解：</strong><br>
+              硫酸 (H₂SO₄) 分兩步電離：第一步 <code>H₂SO₄(aq) → H⁺(aq) + HSO₄⁻(aq)</code> 幾乎完全進行；第二步 <code>HSO₄⁻(aq) ⇌ H⁺(aq) + SO₄²⁻(aq)</code> 較難進行，因此 1 M H₂SO₄ 的 <code>[H⁺(aq)]</code> 約為 1 M（略大於 1 M），並非 2 M。
+            </div>
+          </div>
+
+          <!-- SVG Diagram: Ionizable Hydrogen in Acetic, Oxalic, Citric Acids -->
+          <div class="svg-box" style="margin: 0;">
+            <div class="dossier-meta" style="margin-bottom: var(--space-xs);">SVG 圖解：辨識酸分子中「可電離的氫原子」</div>
+            <svg viewBox="0 0 420 265" class="flow-diagram" role="img" aria-label="乙酸、草酸及檸檬酸中可電離氫原子結構對比圖">
+              <!-- Acetic acid -->
+              <rect x="8" y="8" width="404" height="74" rx="6" fill="var(--tint-neutral)" stroke="var(--outline-variant)" />
+              <text x="20" y="29" font-size="13" font-weight="700" fill="var(--secondary)">乙酸 CH₃COOH（鹽基度 = 1）</text>
+              <text x="20" y="54" font-family="monospace" font-size="14" fill="var(--on-surface)">H₃C — C(=O) — O — </text>
+              <circle cx="198" cy="49" r="14" fill="var(--tint-amber)" stroke="var(--data-2)" stroke-width="2" stroke-dasharray="3 2" />
+              <text x="193" y="54" font-family="monospace" font-size="15" font-weight="700" fill="var(--error)">H</text>
+              <text x="224" y="53" font-size="12" fill="var(--on-surface-variant)">共 4 個 H，僅連 O 的 1 個可電離</text>
+
+              <!-- Oxalic acid -->
+              <rect x="8" y="94" width="404" height="74" rx="6" fill="var(--tint-neutral)" stroke="var(--outline-variant)" />
+              <text x="20" y="115" font-size="13" font-weight="700" fill="var(--secondary)">草酸 H₂C₂O₄（鹽基度 = 2）</text>
+              <circle cx="28" cy="136" r="13" fill="var(--tint-amber)" stroke="var(--data-2)" stroke-width="2" stroke-dasharray="3 2" />
+              <text x="23" y="141" font-family="monospace" font-size="14" font-weight="700" fill="var(--error)">H</text>
+              <text x="45" y="141" font-family="monospace" font-size="14" fill="var(--on-surface)">— O — C(=O) — C(=O) — O —</text>
+              <circle cx="273" cy="136" r="13" fill="var(--tint-amber)" stroke="var(--data-2)" stroke-width="2" stroke-dasharray="3 2" />
+              <text x="268" y="141" font-family="monospace" font-size="14" font-weight="700" fill="var(--error)">H</text>
+              <text x="295" y="140" font-size="12" fill="var(--on-surface-variant)">2 個 -COOH 氫</text>
+
+              <!-- Citric acid -->
+              <rect x="8" y="180" width="404" height="78" rx="6" fill="var(--tint-neutral)" stroke="var(--outline-variant)" />
+              <text x="20" y="201" font-size="13" font-weight="700" fill="var(--secondary)">檸檬酸 C₆H₈O₇（鹽基度 = 3）</text>
+              <text x="20" y="224" font-family="monospace" font-size="12" fill="var(--on-surface)">HOOC–CH₂–C(OH)(COOH)–CH₂–COOH</text>
+              <text x="20" y="246" font-size="12" fill="var(--tertiary)">註：3 個羧基 (-COOH) 的 H 可電離；中間醇羥基 (-OH) 不可電離！</text>
+            </svg>
+          </div>
+        </div>
+
+        <h3 class="sub-heading"><span class="index-num">04</span>鹼的性質與金屬陽離子沉澱辨別實驗</h3>
+        <p><strong>鹼（Alkali）</strong>是<strong>可溶於水的鹽基</strong>，溶於水時離解或電離生成 <strong>OH⁻(aq)</strong> 作為唯一的陰離子。鹼與銨化合物共熱會釋出具刺鼻氣味的氨氣（能使濕潤紅色石蕊試紙變藍）：<code>NH₄⁺(aq) + OH⁻(aq) → NH₃(g) + H₂O(l)</code>。</p>
+
+        <!-- Interactive Cation Precipitation Lab -->
+        <div class="lab-box">
+          <div class="lab-header">
+            <h4 class="lab-title">互動實驗室：金屬離子與 NaOH(aq) / NH₃(aq) 沉澱測試器</h4>
+            <span class="dossier-meta">點選金屬陽離子檢視現象及過量試劑結果</span>
+          </div>
+          <div class="chip-bar" role="group" aria-label="選擇金屬離子">
+            <button type="button" class="chip-btn active" data-cation="Ca2+" onclick="selectCation('Ca2+', this)">Ca²⁺(aq)</button>
+            <button type="button" class="chip-btn" data-cation="Al3+" onclick="selectCation('Al3+', this)">Al³⁺(aq)</button>
+            <button type="button" class="chip-btn" data-cation="Zn2+" onclick="selectCation('Zn2+', this)">Zn²⁺(aq)</button>
+            <button type="button" class="chip-btn" data-cation="Pb2+" onclick="selectCation('Pb2+', this)">Pb²⁺(aq)</button>
+            <button type="button" class="chip-btn" data-cation="Cu2+" onclick="selectCation('Cu2+', this)">Cu²⁺(aq)</button>
+            <button type="button" class="chip-btn" data-cation="Fe2+" onclick="selectCation('Fe2+', this)">Fe²⁺(aq)</button>
+            <button type="button" class="chip-btn" data-cation="Fe3+" onclick="selectCation('Fe3+', this)">Fe³⁺(aq)</button>
+            <button type="button" class="chip-btn" data-cation="Ag+" onclick="selectCation('Ag+', this)">Ag⁺(aq)</button>
+          </div>
+          <div class="tube-stage" id="cation-display">
+            <div class="tube-card">
+              <span class="dossier-meta">加入數滴／過量 NaOH(aq)</span>
+              <div class="swatch-strip" id="naoh-swatch" style="background-color: var(--chem-white-ppt);"></div>
+              <strong id="naoh-title">生成白色沉澱 Ca(OH)₂(s)</strong>
+              <p id="naoh-desc" style="margin: 0; font-size: 0.9rem;">沉澱不溶於過量 NaOH(aq)。</p>
+              <code class="chem-eq" id="naoh-eq">Ca²⁺(aq) + 2OH⁻(aq) → Ca(OH)₂(s)</code>
+            </div>
+            <div class="tube-card">
+              <span class="dossier-meta">加入數滴／過量 NH₃(aq)</span>
+              <div class="swatch-strip" id="nh3-swatch" style="background-color: var(--chem-clear);"></div>
+              <strong id="nh3-title">沒有沉澱生成</strong>
+              <p id="nh3-desc" style="margin: 0; font-size: 0.9rem;">氨水為弱鹼，OH⁻(aq) 濃度太低，不足以令 Ca(OH)₂ 沉澱。</p>
+              <code class="chem-eq" id="nh3-eq">沒有可觀察變化</code>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sub-heading"><span class="index-num">05</span>濃酸安全稀釋圖解</h3>
+        <div class="svg-box">
+          <svg viewBox="0 0 720 155" class="flow-diagram" role="img" aria-label="正確與錯誤稀釋濃酸方法對比圖">
+            <!-- Correct -->
+            <rect x="8" y="8" width="340" height="138" rx="6" fill="var(--tint-pine)" stroke="var(--positive)" stroke-width="1.5" />
+            <text x="24" y="34" font-size="14" font-weight="700" fill="var(--positive)">正確操作：把小量濃酸緩慢加入大量水中</text>
+            <text x="24" y="60" font-size="13" fill="var(--on-surface)">1. 先在燒杯注入大量蒸餾水（比熱容量大）。</text>
+            <text x="24" y="84" font-size="13" fill="var(--on-surface)">2. 沿玻璃棒將小量濃酸緩慢倒入水中，並不停攪拌。</text>
+            <text x="24" y="108" font-size="13" fill="var(--on-surface)">3. 濃酸密度較高且水合放熱被大量水吸收與散熱。</text>
+            <text x="24" y="132" font-size="12" font-weight="700" fill="var(--positive)">安全防護：配戴安全眼鏡及防護手套。</text>
+
+            <!-- Wrong -->
+            <rect x="372" y="8" width="340" height="138" rx="6" fill="var(--tint-error)" stroke="var(--error)" stroke-width="1.5" />
+            <text x="388" y="34" font-size="14" font-weight="700" fill="var(--error)">危險錯誤：把水倒入濃酸中</text>
+            <text x="388" y="60" font-size="13" fill="var(--on-surface)">1. 水密度低於濃硫酸，浮於濃酸表面。</text>
+            <text x="388" y="84" font-size="13" fill="var(--on-surface)">2. 接觸面瞬間釋出大量熱能，使表層水沸騰。</text>
+            <text x="388" y="108" font-size="13" fill="var(--on-surface)">3. 腐蝕性酸液隨蒸汽劇烈飛濺，灼傷皮膚與眼睛。</text>
+          </svg>
+        </div>
+
+        <!-- Worked Examples Ch 14 -->
+        <div class="example-card">
+          <div class="example-header">
+            <span class="example-tag">精選例題 14.1 · 源自課堂練習 14.4 及練習 8</span>
+            <button type="button" class="btn btn-sm" onclick="toggleSolution('sol-14-1', this)">顯示詳細題解</button>
+          </div>
+          <p style="margin: 0;"><strong>題目：</strong>寫出丙酸（CH₃CH₂COOH）與丁二酸（HOOCCH₂CH₂COOH）的鹽基度；並解釋為何 0.1 M 氫氯酸能與鐵粉反應，但乾燥氯化氫氣體溶於甲基苯（有機溶劑）卻不能使鎂帶釋出氫氣。</p>
+          <div class="solution-panel" id="sol-14-1">
+            <p style="margin: 0 0 var(--space-xs);"><strong>詳細題解：</strong></p>
+            <ol style="margin: 0; padding-left: var(--space-lg);">
+              <li>丙酸分子只有 1 個連着氧原子的羧基氫（-COOH），故其鹽基度是 <strong>1（一元酸）</strong>；丁二酸分子有 2 個羧基氫，故其鹽基度是 <strong>2（二元酸）</strong>。</li>
+              <li>氫氯酸是分子化合物，必須在<strong>水的存在下</strong>才能電離生成自由流動的氫離子 H⁺(aq)。溶於甲基苯的 HCl 仍以共價分子存在，不含 H⁺(aq)，因此無法展示酸性及與鎂反應。</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-header">
+            <span class="example-tag">精選例題 14.2 · 源自第 14 章測試題 18</span>
+            <button type="button" class="btn btn-sm" onclick="toggleSolution('sol-14-2', this)">顯示詳細題解</button>
+          </div>
+          <p style="margin: 0;"><strong>題目：</strong>把過量氨水分別加入 (1) 硝酸鉀溶液、(2) 硝酸鉛(II) 溶液 及 (3) 硝酸銀溶液，哪種溶液最終仍有沉澱存在？</p>
+          <div class="solution-panel" id="sol-14-2">
+            <p style="margin: 0 0 var(--space-xs);"><strong>詳細題解：只有 (2) 硝酸鉛(II) 溶液。</strong></p>
+            <ul style="margin: 0; padding-left: var(--space-lg);">
+              <li>(1) K⁺ 不會與 OH⁻ 生成沉澱。</li>
+              <li>(2) Pb²⁺(aq) 與氨水生成白色沉澱 <code>Pb(OH)₂(s)</code>，且<strong>不溶於過量氨水</strong>（注意：Pb(OH)₂ 會溶於過量 NaOH(aq)，但不溶於過量 NH₃(aq)）。</li>
+              <li>(3) Ag⁺(aq) 先生成棕色氧化銀沉澱 Ag₂O(s)，但會<strong>溶於過量氨水</strong>形成無色二氨合銀(I) 絡離子 <code>[Ag(NH₃)₂]⁺(aq)</code>。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Common Mistakes Ch 14 -->
+      <div class="mistake-card">
+        <span class="mistake-badge">第 14 章常規錯處提醒</span>
+        <ul class="mistake-list">
+          <li><strong>誤以為氫原子總數＝鹽基度</strong>：乙酸 (CH₃COOH) 含 4 個氫原子，但只有羧基上的 H 可電離，故是一元酸而非四元酸。</li>
+          <li><strong>忽略乾燥氨氣不含 OH⁻(aq)</strong>：乾燥的 NH₃(g) 分子不含 OH⁻ 離子，不能令乾燥紅色石蕊試紙變藍；必須先把試紙潤濕。</li>
+          <li><strong>混淆過量 NaOH 與過量 NH₃ 的溶解性</strong>：Al³⁺、Zn²⁺、Pb²⁺ 皆溶於過量 NaOH(aq)；但只有 <strong>Zn²⁺、Cu²⁺、Ag⁺</strong> 溶於過量 NH₃(aq)（形成絡離子），<strong>Al³⁺ 與 Pb²⁺ 不溶於過量 NH₃(aq)</strong>！</li>
+        </ul>
+      </div>
+
+      <div class="chapter-footer">
+        <span class="muted-note">完成溫習第 14 章重點與例題後，可標記進度：</span>
+        <button type="button" class="btn btn-sm" id="mark-ch14" onclick="toggleChapterDone('ch14')">標記第 14 章為已完成</button>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- CHAPTER 15: 摩爾濃度與溶液稀釋                               -->
+    <!-- ============================================================ -->
+    <section class="chapter-section" id="ch15">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">CH 15 · CBTE 15</span>
+          <span class="dossier-meta">MOLARITY &amp; DILUTION</span>
+        </div>
+        <span class="dossier-meta" id="status-ch15">未標記完成</span>
+      </div>
+      <h2 class="section-title">第 15 章：摩爾濃度與溶液的稀釋</h2>
+      <p class="section-standfirst">定量化學的起點：任何溶液體積必須先換算成 dm³，稀釋過程中溶質的摩爾數維持不變。</p>
+
+      <div class="non-mistake">
+        <h3 class="sub-heading"><span class="index-num">01</span>核心濃度公式與換算橋樑</h3>
+        <div class="formula-band">
+          <span class="formula-math">摩爾濃度 (mol dm⁻³ 或 M) = 溶質的摩爾數 (mol) ÷ 溶液的體積 (dm³)</span>
+          <span class="formula-math">質量濃度 (g dm⁻³) = 摩爾濃度 (mol dm⁻³) × 溶質的摩爾質量 (g mol⁻¹)</span>
+          <span class="formula-math">溶液稀釋定律：稀釋前摩爾數 n₁ = 稀釋後摩爾數 n₂  ⇒  M₁ × V₁ = M₂ × V₂</span>
+        </div>
+
+        <div class="svg-box">
+          <div class="dossier-meta" style="margin-bottom: var(--space-xs);">SVG 圖解：溶液化學計量換算路線圖</div>
+          <svg viewBox="0 0 720 120" class="flow-diagram" role="img" aria-label="質量、摩爾數、摩爾濃度與粒子數目換算圖解">
+            <rect x="10" y="25" width="150" height="68" rx="6" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="1.5" />
+            <text x="85" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">溶質質量 (g)</text>
+            <text x="85" y="75" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)">m = n × 摩爾質量</text>
+
+            <line x1="160" y1="59" x2="255" y2="59" stroke="var(--secondary)" stroke-width="2" />
+            <polygon points="255,54 265,59 255,64" fill="var(--secondary)" />
+            <text x="212" y="48" text-anchor="middle" font-size="11" font-weight="600" fill="var(--secondary)">÷ 摩爾質量</text>
+
+            <rect x="268" y="20" width="175" height="78" rx="6" fill="var(--tint-gold)" stroke="var(--data-2)" stroke-width="2" />
+            <text x="355" y="52" text-anchor="middle" font-size="15" font-weight="700" fill="var(--on-surface)">摩爾數 n (mol)</text>
+            <text x="355" y="75" text-anchor="middle" font-size="12" fill="var(--tertiary)">化學計算的核心橋樑</text>
+
+            <line x1="443" y1="59" x2="538" y2="59" stroke="var(--secondary)" stroke-width="2" />
+            <polygon points="538,54 548,59 538,64" fill="var(--secondary)" />
+            <text x="495" y="48" text-anchor="middle" font-size="11" font-weight="600" fill="var(--secondary)">÷ V (dm³)</text>
+
+            <rect x="550" y="25" width="160" height="68" rx="6" fill="var(--tint-slate)" stroke="var(--secondary)" stroke-width="1.5" />
+            <text x="630" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="var(--secondary)">摩爾濃度 M</text>
+            <text x="630" y="75" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)">1 dm³ = 1000 cm³</text>
+          </svg>
+        </div>
+
+        <!-- Interactive Dilution & Ion Molarity Calculator -->
+        <div class="lab-box">
+          <div class="lab-header">
+            <h4 class="lab-title">互動實驗室：溶液稀釋與離子濃度計算機</h4>
+            <span class="dossier-meta">調整溶質及體積，即時驗證 M₁V₁ = M₂V₂ 與離子電離比例</span>
+          </div>
+          <div class="controls-row">
+            <div class="field-group">
+              <label class="field-label" for="dil-solute">選擇溶質</label>
+              <select class="select-box" id="dil-solute" onchange="updateDilutionCalc()">
+                <option value="Na2CO3">Na₂CO₃(aq)（1 Na₂CO₃ → 2 Na⁺ + 1 CO₃²⁻）</option>
+                <option value="HCl">HCl(aq)（1 HCl → 1 H⁺ + 1 Cl⁻）</option>
+                <option value="H2SO4">H₂SO₄(aq)（作完全電離計算參考：2 H⁺ + SO₄²⁻）</option>
+                <option value="Al2(SO4)3">Al₂(SO₄)₃(aq)（2 Al³⁺ + 3 SO₄²⁻）</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="dil-m1">起始濃度 M₁ (mol dm⁻³)</label>
+              <input class="input-box" type="number" id="dil-m1" value="2.0" min="0.01" max="18" step="0.1" oninput="updateDilutionCalc()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="dil-v1">吸取母液體積 V₁ (cm³)</label>
+              <input class="input-box" type="number" id="dil-v1" value="25.0" min="1" max="500" step="1" oninput="updateDilutionCalc()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="dil-v2">稀釋後總體積 V₂ (cm³)</label>
+              <input class="input-box" type="number" id="dil-v2" value="250.0" min="10" max="2000" step="10" oninput="updateDilutionCalc()">
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-tile">
+              <span class="kpi-label">溶質摩爾數 n (mol)</span>
+              <span class="kpi-value" id="dil-out-n">0.0500 mol</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">稀釋後濃度 M₂</span>
+              <span class="kpi-value" id="dil-out-m2">0.200 M</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">約需加入蒸餾水體積</span>
+              <span class="kpi-value" id="dil-out-water">225.0 cm³</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">稀釋後離子摩爾濃度</span>
+              <span class="kpi-value" id="dil-out-ions" style="font-size: 0.95rem;">[Na⁺]=0.400 M, [CO₃²⁻]=0.200 M</span>
+            </div>
+          </div>
+          <p class="muted-note" id="dil-warning" style="margin: 0; color: var(--error); display: none;">提示：稀釋後總體積 V₂ 必須大於或等於吸取體積 V₁。</p>
+        </div>
+
+        <!-- Worked Examples Ch 15 -->
+        <div class="example-card">
+          <div class="example-header">
+            <span class="example-tag">精選例題 15.1 · 源自 cbte19 第 7 題</span>
+            <button type="button" class="btn btn-sm" onclick="toggleSolution('sol-15-1', this)">顯示詳細題解</button>
+          </div>
+          <p style="margin: 0;"><strong>題目：</strong>把 14.3 g 的水合碳酸鈉（Na₂CO₃·10H₂O(s)）溶於蒸餾水中，以製備 250.0 cm³ 的溶液。計算所製備碳酸鈉溶液及溶液中鈉離子 Na⁺(aq) 的摩爾濃度。（相對原子質量：H = 1.0、C = 12.0、O = 16.0、Na = 23.0）</p>
+          <div class="solution-panel" id="sol-15-1">
+            <ol style="margin: 0; padding-left: var(--space-lg);">
+              <li>計算水合碳酸鈉的摩爾質量：<code>23.0×2 + 12.0 + 16.0×3 + 10×(1.0×2 + 16.0) = 106.0 + 180.0 = 286.0 g mol⁻¹</code></li>
+              <li>Na₂CO₃·10H₂O 的摩爾數 = <code>14.3 ÷ 286.0 = 0.0500 mol</code>（亦即 Na₂CO₃ 的摩爾數為 0.0500 mol）。</li>
+              <li>碳酸鈉溶液的摩爾濃度 = <code>0.0500 ÷ (250.0 ÷ 1000) = 0.200 mol dm⁻³ (0.200 M)</code>。</li>
+              <li>1 mol Na₂CO₃ 離解產生 2 mol Na⁺(aq)，因此 <code>[Na⁺(aq)] = 2 × 0.200 = 0.400 mol dm⁻³</code>。</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-header">
+            <span class="example-tag">精選例題 15.2 · 源自 cbte19 第 8 題</span>
+            <button type="button" class="btn btn-sm" onclick="toggleSolution('sol-15-2', this)">顯示詳細題解</button>
+          </div>
+          <p style="margin: 0;"><strong>題目：</strong>若以 2.0 M 氫氯酸來製備 250.0 cm³ 的 0.15 M 氫氯酸，計算所需 2.0 M 氫氯酸的體積。</p>
+          <div class="solution-panel" id="sol-15-2">
+            <p style="margin: 0;">
+              根據稀釋前後溶質摩爾數不變：<code>M₁V₁ = M₂V₂</code><br>
+              設所需 2.0 M HCl(aq) 體積為 V₁：<br>
+              <code>2.0 × (V₁ ÷ 1000) = 0.15 × (250.0 ÷ 1000)</code><br>
+              <code>V₁ = (0.15 × 250.0) ÷ 2.0 = <strong>18.75 cm³</strong></code>（如使用 25.0 cm³ 移液管或滴定管量度，可記為 18.75 cm³ 或 18.8 cm³）。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mistake-card">
+        <span class="mistake-badge">第 15 章常規錯處提醒</span>
+        <ul class="mistake-list">
+          <li><strong>體積單位未換算成 dm³</strong>：直接用 <code>n = M × V(cm³)</code> 會令計算結果大 1000 倍！必須除以 1000。</li>
+          <li><strong>漏算結晶水摩爾質量</strong>：稱取水合鹽（如 <code>Na₂CO₃·10H₂O</code>、<code>(COOH)₂·2H₂O</code>）配製溶液時，必須把 <code>·nH₂O</code> 計入摩爾質量內。</li>
+          <li><strong>稀釋加水量誤解</strong>：製備 250.0 cm³ 稀溶液時，不是「額外加入 250.0 cm³ 水」，而是「在容量瓶中加蒸餾水直至刻度線 250.0 cm³」。</li>
+        </ul>
+      </div>
+
+      <div class="chapter-footer">
+        <span class="muted-note">完成溫習第 15 章公式與計算練習後：</span>
+        <button type="button" class="btn btn-sm" id="mark-ch15" onclick="toggleChapterDone('ch15')">標記第 15 章為已完成</button>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- CHAPTER 16: pH 標度與酸鹼指示劑                              -->
+    <!-- ============================================================ -->
+    <section class="chapter-section" id="ch16">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">CH 16 · CBTE 16</span>
+          <span class="dossier-meta">pH SCALE &amp; ACID–ALKALI INDICATORS</span>
+        </div>
+        <span class="dossier-meta" id="status-ch16">未標記完成</span>
+      </div>
+      <h2 class="section-title">第 16 章：pH 標度與酸鹼指示劑</h2>
+      <p class="section-standfirst">pH 是對數標度：pH 每下降 1 個單位，溶液中的氫離子濃度 [H⁺(aq)] 便上升 10 倍。</p>
+
+      <div class="non-mistake">
+        <h3 class="sub-heading"><span class="index-num">01</span>pH 的定義與數學關係</h3>
+        <div class="formula-band">
+          <span class="formula-math">pH = −log₁₀[H⁺(aq)]    ⇔    [H⁺(aq)] = 10⁻ᵖᴴ mol dm⁻³</span>
+          <span>在 25 °C 常溫下：酸性溶液 <strong>pH &lt; 7</strong>（[H⁺] &gt; [OH⁻]）；中性溶液 <strong>pH = 7</strong>（[H⁺] = [OH⁻] = 10⁻⁷ M）；鹼性溶液 <strong>pH &gt; 7</strong>（[H⁺] &lt; [OH⁻]）。</span>
+        </div>
+
+        <!-- Interactive pH Scale & Indicator Simulator -->
+        <div class="lab-box">
+          <div class="lab-header">
+            <h4 class="lab-title">互動實驗室：pH 標度與指示劑即時變色模擬器</h4>
+            <span class="dossier-meta">拖動滑桿或輸入 pH，觀察 [H⁺(aq)] 及三種指示劑顏色變化</span>
+          </div>
+
+          <div class="controls-row" style="margin-bottom: var(--space-md);">
+            <div class="field-group" style="flex: 1 1 260px;">
+              <label class="field-label" for="ph-slider">調整溶液 pH 值 (0.0 – 14.0)</label>
+              <input type="range" id="ph-slider" min="0" max="14" step="0.1" value="3.0" oninput="syncPhFromSlider(this.value)" style="min-height: 44px;">
+            </div>
+            <div class="field-group" style="width: 140px;">
+              <label class="field-label" for="ph-number">直接輸入 pH</label>
+              <input class="input-box" type="number" id="ph-number" min="0" max="14" step="0.1" value="3.0" oninput="syncPhFromNumber(this.value)">
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-sm" onclick="setPhPreset(1.0)">1 M HCl (1.0)</button>
+              <button type="button" class="btn btn-sm" onclick="setPhPreset(3.0)">乙酸/醋 (3.0)</button>
+              <button type="button" class="btn btn-sm" onclick="setPhPreset(7.0)">純水 (7.0)</button>
+              <button type="button" class="btn btn-sm" onclick="setPhPreset(11.1)">0.1 M NH₃ (11.1)</button>
+              <button type="button" class="btn btn-sm" onclick="setPhPreset(13.0)">0.1 M NaOH (13.0)</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-tile">
+              <span class="kpi-label">當前 pH 值</span>
+              <span class="kpi-value" id="ph-readout">3.0</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">[H⁺(aq)] 摩爾濃度</span>
+              <span class="kpi-value" id="h-conc-readout">1.00 × 10⁻³ M</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">酸鹼性分類</span>
+              <span class="kpi-value" id="ph-nature">酸性溶液</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">常見對應物質</span>
+              <span class="kpi-value" id="ph-substance" style="font-size: 0.95rem;">食醋 / 檸檬汁附近</span>
+            </div>
+          </div>
+
+          <div class="tube-stage">
+            <div class="tube-card">
+              <span class="dossier-meta">甲基橙 (變色範圍 pH 3.1 – 4.4)</span>
+              <div class="swatch-strip" id="ind-mo-swatch"></div>
+              <strong id="ind-mo-label">紅色</strong>
+            </div>
+            <div class="tube-card">
+              <span class="dossier-meta">石蕊 (變色範圍 pH 5.0 – 8.0)</span>
+              <div class="swatch-strip" id="ind-litmus-swatch"></div>
+              <strong id="ind-litmus-label">紅色</strong>
+            </div>
+            <div class="tube-card">
+              <span class="dossier-meta">酚酞 (變色範圍 pH 8.2 – 10.0)</span>
+              <div class="swatch-strip" id="ind-phen-swatch"></div>
+              <strong id="ind-phen-label">無色</strong>
+            </div>
+            <div class="tube-card">
+              <span class="dossier-meta">通用指示劑 (全譜 pH 0 – 14)</span>
+              <div class="swatch-strip" id="ind-univ-swatch"></div>
+              <strong id="ind-univ-label">橙色</strong>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sub-heading"><span class="index-num">02</span>指示劑變色範圍光譜對照與 pH 量度方法</h3>
+        <div class="svg-box">
+          <div class="dossier-meta" style="margin-bottom: var(--space-xs);">SVG 光譜圖：三大常見酸鹼指示劑變色區間（pH 0 至 14）</div>
+          <svg viewBox="0 0 720 175" class="flow-diagram" role="img" aria-label="甲基橙、石蕊及酚酞在 pH 0 至 14 的變色範圍光譜圖">
+            <!-- Axis ticks 0 to 14 -->
+            <text x="120" y="20" font-family="monospace" font-size="11" fill="var(--on-surface-variant)">0</text>
+            <text x="244" y="20" font-family="monospace" font-size="11" fill="var(--on-surface-variant)">3.1</text>
+            <text x="300" y="20" font-family="monospace" font-size="11" fill="var(--on-surface-variant)">4.4</text>
+            <text x="395" y="20" font-family="monospace" font-size="11" fill="var(--on-surface-variant)">7.0</text>
+            <text x="448" y="20" font-family="monospace" font-size="11" fill="var(--on-surface-variant)">8.2</text>
+            <text x="520" y="20" font-family="monospace" font-size="11" fill="var(--on-surface-variant)">10.0</text>
+            <text x="680" y="20" font-family="monospace" font-size="11" fill="var(--on-surface-variant)">14</text>
+            <line x1="400" y1="24" x2="400" y2="155" stroke="var(--outline)" stroke-dasharray="3 3" />
+
+            <!-- Methyl Orange: total width 560 (120 to 680 = 40px per pH unit) -->
+            <text x="10" y="50" font-size="13" font-weight="700" fill="var(--on-surface)">甲基橙</text>
+            <rect x="120" y="34" width="124" height="24" fill="var(--chem-red)" rx="3" />
+            <rect x="244" y="34" width="52" height="24" fill="var(--chem-orange)" />
+            <rect x="296" y="34" width="384" height="24" fill="var(--chem-yellow)" rx="3" />
+            <text x="182" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-error)">紅 (&lt;3.1)</text>
+            <text x="270" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">橙</text>
+            <text x="488" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">黃 (&gt;4.4)</text>
+
+            <!-- Litmus -->
+            <text x="10" y="94" font-size="13" font-weight="700" fill="var(--on-surface)">石蕊</text>
+            <rect x="120" y="78" width="200" height="24" fill="var(--chem-red)" rx="3" />
+            <rect x="320" y="78" width="120" height="24" fill="var(--chem-purple)" />
+            <rect x="440" y="78" width="240" height="24" fill="var(--chem-blue)" rx="3" />
+            <text x="220" y="94" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-error)">紅 (&lt;5.0)</text>
+            <text x="380" y="94" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-error)">紫 (5–8)</text>
+            <text x="560" y="94" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-error)">藍 (&gt;8.0)</text>
+
+            <!-- Phenolphthalein -->
+            <text x="10" y="138" font-size="13" font-weight="700" fill="var(--on-surface)">酚酞</text>
+            <rect x="120" y="122" width="328" height="24" fill="var(--surface-container)" stroke="var(--border-subtle)" rx="3" />
+            <rect x="448" y="122" width="72" height="24" fill="var(--tint-error)" />
+            <rect x="520" y="122" width="160" height="24" fill="var(--chem-pink)" rx="3" />
+            <text x="284" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface-variant)">無色 (&lt;8.2)</text>
+            <text x="484" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="var(--chem-pink)">淡粉紅</text>
+            <text x="600" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-error)">深粉紅 (&gt;10.0)</text>
+          </svg>
+        </div>
+
+        <div class="example-card">
+          <div class="example-header">
+            <span class="example-tag">精選例題 16.1 · 對數稀釋與量度儀器</span>
+            <button type="button" class="btn btn-sm" onclick="toggleSolution('sol-16-1', this)">顯示詳細題解</button>
+          </div>
+          <p style="margin: 0;"><strong>題目：</strong>(a) 將 10.0 cm³ pH = 2.0 的氫氯酸以蒸餾水稀釋至 1000.0 cm³，新溶液的 pH 是多少？(b) 若再把該溶液無限稀釋 10⁶ 倍，新 pH 會大於 7 嗎？(c) 建議一種準確量度有色酸性溶液 pH 的方法。</p>
+          <div class="solution-panel" id="sol-16-1">
+            <ol style="margin: 0; padding-left: var(--space-lg);">
+              <li>(a) 體積變大 100 倍（<code>1000.0 ÷ 10.0 = 10²</code>），因此 <code>[H⁺(aq)]</code> 降至原來的 1/100（即 <code>10⁻² ÷ 10² = 10⁻⁴ M</code>），新 pH = <strong>4.0</strong>（每稀釋 10 倍，強酸 pH 增加 1）。</li>
+              <li>(b) <strong>不會。</strong>當酸極度稀釋時，水本身微弱電離所產生的 <code>10⁻⁷ M H⁺(aq)</code> 不可忽略，故酸性溶液稀釋後的 pH 只會無限趨近 7，永遠略小於 7。</li>
+              <li>(c) 使用 <strong>pH 計（pH meter）</strong> 或與 <strong>pH 傳感器連接的數據記錄器</strong>（避免試紙顏色被有色溶液干擾，亦能讀取至小數點後兩位）。</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="mistake-card">
+        <span class="mistake-badge">第 16 章常規錯處提醒</span>
+        <ul class="mistake-list">
+          <li><strong>「酸的稀釋越過 pH 7」陷阱</strong>：把 pH = 4 的強酸加水稀釋 10 000 倍，常誤算為 pH = 8 —— 實際上酸溶液無論加多少純水都不會變成鹼性！</li>
+          <li><strong>將鹼液稀釋當作 pH 上升</strong>：鹼溶液（如 NaOH）稀釋 10 倍時，<code>[OH⁻(aq)]</code> 減為 1/10，<strong>pH 會下降 1</strong>（趨向 7），而非上升。</li>
+          <li><strong>pH 試紙無法準確辨別相近 pH 或有色溶液</strong>：題目若問「準確量度 pH」，必須答 <strong>pH 計</strong>或數據記錄器。</li>
+        </ul>
+      </div>
+
+      <div class="chapter-footer">
+        <span class="muted-note">完成溫習第 16 章 pH 標度與指示劑後：</span>
+        <button type="button" class="btn btn-sm" id="mark-ch16" onclick="toggleChapterDone('ch16')">標記第 16 章為已完成</button>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- CHAPTER 17: 酸和鹼的強度                                     -->
+    <!-- ============================================================ -->
+    <section class="chapter-section" id="ch17">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">CH 17 · CBTE 17</span>
+          <span class="dossier-meta">STRENGTH VS CONCENTRATION</span>
+        </div>
+        <span class="dossier-meta" id="status-ch17">未標記完成</span>
+      </div>
+      <h2 class="section-title">第 17 章：酸和鹼的強度</h2>
+      <p class="section-standfirst">「強／弱」取決於水中電離或離解的程度（物質本質）；「濃／稀」取決於單位體積內的溶質含量（可透過稀釋改變）。</p>
+
+      <div class="non-mistake">
+        <h3 class="sub-heading"><span class="index-num">01</span>強酸、弱酸、強鹼與弱鹼的定義</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>類別</th>
+                <th>定義（在水中行為）</th>
+                <th>典型例子</th>
+                <th>代表電離／離解方程式</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>強酸</strong></td>
+                <td>在水中<strong>完全電離</strong>（或幾乎完全電離）的酸</td>
+                <td>HCl、HNO₃、H₂SO₄</td>
+                <td><code>HCl(g) → H⁺(aq) + Cl⁻(aq)</code>（單箭號）</td>
+              </tr>
+              <tr>
+                <td><strong>弱酸</strong></td>
+                <td>在水中只<strong>輕微電離</strong>的酸</td>
+                <td>CH₃COOH、H₂CO₃、H₂SO₃</td>
+                <td><code>CH₃COOH(l) ⇌ H⁺(aq) + CH₃COO⁻(aq)</code>（雙箭號）</td>
+              </tr>
+              <tr>
+                <td><strong>強鹼</strong></td>
+                <td>在水中<strong>完全離解</strong>的鹼</td>
+                <td>KOH、NaOH</td>
+                <td><code>NaOH(s) → Na⁺(aq) + OH⁻(aq)</code></td>
+              </tr>
+              <tr>
+                <td><strong>弱鹼</strong></td>
+                <td>在水中只<strong>輕微電離</strong>的鹼</td>
+                <td>NH₃(aq)（氨水）</td>
+                <td><code>NH₃(aq) + H₂O(l) ⇌ NH₄⁺(aq) + OH⁻(aq)</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Interactive Microscopic Ionization Simulator -->
+        <div class="lab-box">
+          <div class="lab-header">
+            <h4 class="lab-title">互動微觀模擬器：強弱酸鹼電離程度與導電性對比（0.1 M 同摩爾濃度）</h4>
+            <span class="dossier-meta">切換溶液觀察未電離分子與自由流動離子比例</span>
+          </div>
+          <div class="chip-bar" role="group" aria-label="選擇 0.1 M 溶液">
+            <button type="button" class="chip-btn active" onclick="selectStrengthSol('hcl', this)">0.1 M 氫氯酸 HCl（強酸）</button>
+            <button type="button" class="chip-btn" onclick="selectStrengthSol('ch3cooh', this)">0.1 M 乙酸 CH₃COOH（弱酸）</button>
+            <button type="button" class="chip-btn" onclick="selectStrengthSol('h2so4', this)">0.1 M 硫酸 H₂SO₄（二元強酸）</button>
+            <button type="button" class="chip-btn" onclick="selectStrengthSol('naoh', this)">0.1 M 氫氧化鈉 NaOH（強鹼）</button>
+            <button type="button" class="chip-btn" onclick="selectStrengthSol('nh3', this)">0.1 M 氨水 NH₃(aq)（弱鹼）</button>
+          </div>
+
+          <div class="two-col">
+            <div class="svg-box" style="margin: 0;">
+              <svg id="ion-svg" viewBox="0 0 360 210" class="flow-diagram" role="img" aria-label="溶液微觀粒子電離分佈示意圖">
+                <!-- Beaker outline -->
+                <path d="M40 20 L40 190 Q40 200 50 200 L310 200 Q320 200 320 190 L320 20" fill="none" stroke="var(--outline)" stroke-width="2.5" />
+                <rect x="42" y="45" width="276" height="153" fill="var(--chem-clear)" opacity="0.65" />
+                <g id="ion-particles"></g>
+              </svg>
+              <div class="muted-note" id="ion-legend" style="margin-top: var(--space-xs); font-size: 0.82rem;">圖例：實心深藍圓 = H⁺(aq)；空心灰圓 = 陰離子 Cl⁻(aq)</div>
+            </div>
+            <div>
+              <div class="kpi-grid" style="margin-top: 0;">
+                <div class="kpi-tile">
+                  <span class="kpi-label">電離 / 離解程度</span>
+                  <span class="kpi-value" id="str-degree">~100% 完全電離</span>
+                </div>
+                <div class="kpi-tile">
+                  <span class="kpi-label">0.1 M 理論 pH 值</span>
+                  <span class="kpi-value" id="str-ph">1.00</span>
+                </div>
+                <div class="kpi-tile">
+                  <span class="kpi-label">可自由流動離子濃度</span>
+                  <span class="kpi-value" id="str-cond">高（燈泡很亮）</span>
+                </div>
+                <div class="kpi-tile">
+                  <span class="kpi-label">與 MgCO₃ 反應初始速率</span>
+                  <span class="kpi-value" id="str-rate">快速釋出氣泡</span>
+                </div>
+              </div>
+              <p id="str-note" style="margin: 0; font-size: 0.94rem;">每個 HCl 分子在水中幾乎完全電離成 H⁺(aq) 與 Cl⁻(aq)，溶液中不存有未電離的 HCl 分子，因此 [H⁺(aq)] = 0.1 M。</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sub-heading"><span class="index-num">02</span>「強／弱」vs「濃／稀」四象限對照圖</h3>
+        <div class="svg-box">
+          <svg viewBox="0 0 720 205" class="flow-diagram" role="img" aria-label="強弱酸與濃稀酸四象限概念圖">
+            <!-- Axes -->
+            <line x1="110" y1="102" x2="700" y2="102" stroke="var(--outline)" stroke-width="1.5" />
+            <line x1="405" y1="10" x2="405" y2="195" stroke="var(--outline)" stroke-width="1.5" />
+
+            <!-- Quadrant 1: Concentrated Strong -->
+            <rect x="118" y="16" width="275" height="78" rx="6" fill="var(--tint-error)" stroke="var(--outline-variant)" />
+            <text x="134" y="42" font-size="14" font-weight="700" fill="var(--error)">濃強酸（如 12 M 氫氯酸）</text>
+            <text x="134" y="64" font-size="12" fill="var(--on-surface)">高單位體積摩爾數 + 幾乎完全電離</text>
+            <text x="134" y="82" font-size="12" fill="var(--on-surface-variant)">極高 [H⁺(aq)]，強腐蝕性</text>
+
+            <!-- Quadrant 2: Dilute Strong -->
+            <rect x="417" y="16" width="275" height="78" rx="6" fill="var(--tint-slate)" stroke="var(--outline-variant)" />
+            <text x="433" y="42" font-size="14" font-weight="700" fill="var(--secondary)">稀強酸（如 0.05 M 氫氯酸）</text>
+            <text x="433" y="64" font-size="12" fill="var(--on-surface)">低單位體積摩爾數 + 依然 100% 電離</text>
+            <text x="433" y="82" font-size="12" fill="var(--on-surface-variant)">雖然「稀」，但本質仍是「強酸」</text>
+
+            <!-- Quadrant 3: Concentrated Weak -->
+            <rect x="118" y="110" width="275" height="78" rx="6" fill="var(--tint-amber)" stroke="var(--outline-variant)" />
+            <text x="134" y="136" font-size="14" font-weight="700" fill="var(--tertiary)">濃弱酸（如 10 M 乙酸）</text>
+            <text x="134" y="158" font-size="12" fill="var(--on-surface)">高單位體積摩爾數 + 只輕微電離</text>
+            <text x="134" y="176" font-size="12" fill="var(--on-surface-variant)">大部分仍是 CH₃COOH 分子</text>
+
+            <!-- Quadrant 4: Dilute Weak -->
+            <rect x="417" y="110" width="275" height="78" rx="6" fill="var(--tint-pine)" stroke="var(--outline-variant)" />
+            <text x="433" y="136" font-size="14" font-weight="700" fill="var(--positive)">稀弱酸（如 0.05 M 乙酸）</text>
+            <text x="433" y="158" font-size="12" fill="var(--on-surface)">低單位體積摩爾數 + 輕微電離</text>
+            <text x="433" y="176" font-size="12" fill="var(--on-surface-variant)">[H⁺(aq)] 極低，pH 約 3.0</text>
+          </svg>
+        </div>
+
+        <h3 class="sub-heading"><span class="index-num">03</span>比較酸／鹼強度的三大公平測試條件</h3>
+        <p>比較兩種酸或兩種鹼的強度時，必須確保兩者的<strong>摩爾濃度相同</strong>（以及對酸而言，<strong>鹽基度相同</strong>、温度相同）：</p>
+        <ul>
+          <li><strong>pH 值比較</strong>：如 <code>0.1 M NaOH(aq)</code> 的 pH = 13.00，高於 <code>0.1 M NH₃(aq)</code> 的 pH = 11.12，證明 NaOH 是較強的鹼。</li>
+          <li><strong>導電性比較</strong>：使用相同電極裝置，強酸／強鹼含較高濃度可自由流動的離子，燈泡較亮／電流讀數較高。</li>
+          <li><strong>反應速率比較</strong>：將大小和質量相若的碳酸鎂分別加入摩爾濃度相同的硫酸與亞硫酸中，硫酸較快釋出無色氣泡。</li>
+        </ul>
+
+        <!-- Worked Examples Ch 17 -->
+        <div class="example-card">
+          <div class="example-header">
+            <span class="example-tag">精選例題 17.1 · 源自 cbte17 練習 3 及 ans_cb2a 練習 13</span>
+            <button type="button" class="btn btn-sm" onclick="toggleSolution('sol-17-1', this)">顯示詳細題解</button>
+          </div>
+          <p style="margin: 0;"><strong>題目：</strong>(a) 把 2.0 M 乙酸、2.0 M 氫氯酸和 2.0 M 硫酸按 pH 遞減的次序排列，並加以解釋。(b) 簡述如何以實驗比較摩爾濃度相同的硫酸和亞硫酸的強度。</p>
+          <div class="solution-panel" id="sol-17-1">
+            <ol style="margin: 0; padding-left: var(--space-lg);">
+              <li>(a) pH 遞減次序：<strong>2.0 M 乙酸 &gt; 2.0 M 氫氯酸 &gt; 2.0 M 硫酸</strong>。<br>
+              解釋：乙酸是弱酸，只輕微電離，[H⁺(aq)] 最低，故 pH 最高；氫氯酸是一元強酸（[H⁺] = 2.0 M）；硫酸是二元強酸，第二步電離提供額外 H⁺(aq)，[H⁺(aq)] 略高於 2.0 M，故 pH 最低。</li>
+              <li>(b) 預備兩塊大小和質量相若的碳酸鎂，分別加入摩爾濃度相同的硫酸和亞硫酸中，比較兩者釋出無色氣泡的速率（或反應劇烈程度）。硫酸釋出氣泡較快，顯示硫酸是較強的酸，在相同摩爾濃度下含較高濃度的 H⁺(aq)。</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="mistake-card">
+        <span class="mistake-badge">第 17 章常規錯處提醒</span>
+        <ul class="mistake-list">
+          <li><strong>「弱酸放出的氫氣較少」迷思</strong>：相同體積、相同摩爾濃度的 <code>0.1 M HCl</code> 與 <code>0.1 M CH₃COOH</code> 分別與<strong>過量鎂帶</strong>反應，<strong>最終生成的 H₂ 總體積完全相同</strong>！因為隨着 H⁺ 被消耗，CH₃COOH 平衡向右移並完全電離，直至所有可電離的 H⁺ 耗盡（唯獨速率較慢）。</li>
+          <li><strong>比較鹼強度時漏寫「摩爾濃度相同」</strong>：答題時必須強調「在相同摩爾濃度下」，強鹼（NaOH）的 OH⁻(aq)／可自由流動離子濃度較弱鹼（NH₃）高，不可直接說「NaOH 的 pH 一定比 NH₃ 高」。</li>
+        </ul>
+      </div>
+
+      <div class="chapter-footer">
+        <span class="muted-note">完成溫習第 17 章強弱酸鹼區分後：</span>
+        <button type="button" class="btn btn-sm" id="mark-ch17" onclick="toggleChapterDone('ch17')">標記第 17 章為已完成</button>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- CHAPTER 18: 中和作用與鹽                                     -->
+    <!-- ============================================================ -->
+    <section class="chapter-section" id="ch18">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">CH 18 · CBTE 18</span>
+          <span class="dossier-meta">NEUTRALIZATION &amp; PREPARATION OF SALTS</span>
+        </div>
+        <span class="dossier-meta" id="status-ch18">未標記完成</span>
+      </div>
+      <h2 class="section-title">第 18 章：中和作用與鹽的製備</h2>
+      <p class="section-standfirst">中和作用必為放熱反應；選擇製備哪一種鹽的方法，完全取決於該鹽「是否溶於水」及其陽離子種類。</p>
+
+      <div class="non-mistake">
+        <h3 class="sub-heading"><span class="index-num">01</span>中和作用的化學方程式與放熱性質</h3>
+        <div class="two-col">
+          <div>
+            <p><strong>中和作用</strong>是酸和鹽基的反應，在大多數情況下只生成<strong>鹽和水</strong>（註：酸與氨水中和只生成銨鹽）。</p>
+            <ul>
+              <li><strong>強酸 + 強鹼</strong>：<code>H⁺(aq) + OH⁻(aq) → H₂O(l)</code>（每生成 1 mol 水約放熱 57.3 kJ）。</li>
+              <li><strong>酸 + 不溶金屬氫氧化物</strong>：<code>3H⁺(aq) + Al(OH)₃(s) → Al³⁺(aq) + 3H₂O(l)</code>（不可省略 Al(OH)₃）。</li>
+              <li><strong>酸 + 金屬氧化物</strong>：<code>2H⁺(aq) + CaO(s) → Ca²⁺(aq) + H₂O(l)</code></li>
+              <li><strong>酸 + 氨水</strong>：<code>H⁺(aq) + NH₃(aq) → NH₄⁺(aq)</code></li>
+            </ul>
+            <div class="aside-box">
+              <strong>中和作用四大應用：</strong>
+              (1) 制酸劑（如「鎂奶」Mg(OH)₂、Al(OH)₃ 中和過多胃酸，不選用 NaOH 因具強腐蝕性）；(2) 農業以熟石灰 Ca(OH)₂ 中和酸性土壤；(3) 處理工廠酸性／鹼性廢水；(4) 塗抹碳酸氫鈉舒緩蟻咬（甲酸）。
+            </div>
+          </div>
+
+          <!-- SVG Temperature Titration Graph -->
+          <div class="svg-box" style="margin: 0;">
+            <div class="dossier-meta" style="margin-bottom: var(--space-xs);">SVG 圖解：溫度滴定曲線（放熱中和反應）</div>
+            <svg viewBox="0 0 400 220" class="flow-diagram" role="img" aria-label="中和作用溫度變化曲線圖，最高點對應當量點">
+              <line x1="45" y1="20" x2="45" y2="185" stroke="var(--outline)" stroke-width="1.5" />
+              <line x1="45" y1="185" x2="380" y2="185" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="16" y="105" font-size="11" fill="var(--on-surface-variant)" transform="rotate(-90 16,105)">溫度 / °C</text>
+              <text x="210" y="208" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">加入的 NaOH(aq) 體積 / cm³</text>
+
+              <!-- Heating & cooling lines -->
+              <polyline points="45,165 215,45 365,115" fill="none" stroke="var(--data-4)" stroke-width="3" />
+              <line x1="215" y1="45" x2="215" y2="185" stroke="var(--secondary)" stroke-dasharray="4 3" stroke-width="1.5" />
+              <circle cx="215" cy="45" r="5" fill="var(--data-2)" stroke="var(--outline)" stroke-width="1.5" />
+
+              <text x="225" y="42" font-size="12" font-weight="700" fill="var(--error)">最高溫度點 = 完全中和（當量點）</text>
+              <text x="72" y="95" font-size="11" fill="var(--secondary)">放熱令溫度上升</text>
+              <text x="245" y="135" font-size="11" fill="var(--on-surface-variant)">過量較冷鹼液令混合物降溫</text>
+            </svg>
+          </div>
+        </div>
+
+        <h3 class="sub-heading"><span class="index-num">02</span>鹽的定義、命名與水溶性通則</h3>
+        <div class="card-grid">
+          <div class="figure-card">
+            <span class="tag-chip">鹽的命名與化學式規則</span>
+            <ul style="margin: var(--space-sm) 0 0; padding-left: var(--space-lg); font-size: 0.94rem;">
+              <li><strong>無機酸鹽</strong>先寫陽離子後寫陰離子（如 <code>NaCl</code>、<code>NH₄NO₃</code>、<code>CuSO₄</code>）。</li>
+              <li><strong>有機酸鹽</strong>先寫陰離子後寫陽離子（如乙酸鈉 <code>CH₃COONa</code>、乙酸鎂 <code>(CH₃COO)₂Mg</code>）。</li>
+              <li>變價金屬須加括號羅馬數字，如 <code>FeCl₂</code> 為<strong>氯化鐵(II)</strong>，<code>Fe₂(SO₄)₃</code> 為<strong>硫酸鐵(III)</strong>。</li>
+              <li>含氧多原子陰離子刪去「根」字（如 <code>K₂SO₃</code> 稱為<strong>亞硫酸鉀</strong>）。</li>
+            </ul>
+          </div>
+          <div class="figure-card">
+            <span class="tag-chip">鹽在水中的溶解度通則</span>
+            <ul style="margin: var(--space-sm) 0 0; padding-left: var(--space-lg); font-size: 0.94rem;">
+              <li><strong>全部可溶</strong>：所有鉀鹽 (K⁺)、鈉鹽 (Na⁺)、銨鹽 (NH₄⁺) 及所有硝酸鹽 (NO₃⁻)。</li>
+              <li><strong>鹵化物（Cl⁻, Br⁻, I⁻）</strong>：大多可溶，<strong>除</strong> Ag⁺、Pb²⁺ 外（注意 PbCl₂ 微溶於冷水、溶於熱水）。</li>
+              <li><strong>硫酸鹽（SO₄²⁻）</strong>：大多可溶，<strong>除</strong> BaSO₄、PbSO₄、CaSO₄（微溶）。</li>
+              <li><strong>碳酸鹽（CO₃²⁻）</strong>：大多<strong>不溶</strong>，只得 K₂CO₃、Na₂CO₃、(NH₄)₂CO₃ 可溶。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="sub-heading"><span class="index-num">03</span>互動製鹽方法決策流程圖</h3>
+        <div class="lab-box">
+          <div class="lab-header">
+            <h4 class="lab-title">互動流程圖：選擇目標鹽以亮起製備路線與實驗步驟</h4>
+            <span class="dossier-meta">根據溶解度自動判別三大製備方法</span>
+          </div>
+          <div class="chip-bar" role="group" aria-label="選擇目標鹽">
+            <button type="button" class="chip-btn active" onclick="selectSaltMethod('NaCl', this)">氯化鈉 NaCl</button>
+            <button type="button" class="chip-btn" onclick="selectSaltMethod('NH4NO3', this)">硝酸銨 NH₄NO₃</button>
+            <button type="button" class="chip-btn" onclick="selectSaltMethod('CuSO4', this)">硫酸銅(II) CuSO₄·5H₂O</button>
+            <button type="button" class="chip-btn" onclick="selectSaltMethod('ZnCl2', this)">氯化鋅 ZnCl₂</button>
+            <button type="button" class="chip-btn" onclick="selectSaltMethod('BaSO4', this)">硫酸鋇 BaSO₄</button>
+            <button type="button" class="chip-btn" onclick="selectSaltMethod('PbCl2', this)">氯化鉛(II) PbCl₂</button>
+          </div>
+
+          <div class="svg-box" style="margin: 0 0 var(--space-md);">
+            <svg viewBox="0 0 720 180" class="flow-diagram" role="img" aria-label="製備鹽的三大方法決策流程圖">
+              <!-- Start Node -->
+              <rect x="10" y="65" width="125" height="50" rx="6" fill="var(--tint-gold)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="72" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)" id="flow-target">目標鹽：NaCl</text>
+              <text x="72" y="106" text-anchor="middle" font-size="11" fill="var(--tertiary)">檢驗水溶性</text>
+
+              <!-- Arrow to Q1 -->
+              <line x1="135" y1="90" x2="175" y2="90" stroke="var(--outline)" stroke-width="1.5" />
+              <rect x="175" y="65" width="120" height="50" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="235" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">是否溶於水？</text>
+              <text x="235" y="105" text-anchor="middle" font-size="11" fill="var(--secondary)" id="flow-sol">可溶於水</text>
+
+              <!-- Branch No -> Precipitation -->
+              <line x1="235" y1="115" x2="235" y2="148" stroke="var(--outline)" stroke-width="1.5" />
+              <line x1="235" y1="148" x2="345" y2="148" stroke="var(--outline)" stroke-width="1.5" />
+              <rect id="node-ppt" x="345" y="125" width="360" height="46" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <text x="360" y="145" font-size="13" font-weight="700" fill="var(--on-surface)">路線 C：沉澱作用（不溶鹽）</text>
+              <text x="360" y="163" font-size="11" fill="var(--on-surface-variant)">混合兩種可溶鹽溶液 → 過濾收集沉澱 → 蒸餾水洗滌 → 乾燥</text>
+
+              <!-- Branch Yes -> K/Na/NH4? -->
+              <line x1="295" y1="90" x2="345" y2="62" stroke="var(--outline)" stroke-width="1.5" />
+              <rect id="node-titration" x="345" y="12" width="360" height="46" rx="6" fill="var(--tint-pine)" stroke="var(--positive)" stroke-width="2" />
+              <text x="360" y="32" font-size="13" font-weight="700" fill="var(--positive)">路線 A：酸鹼滴定法（K⁺ / Na⁺ / NH₄⁺ 鹽）</text>
+              <text x="360" y="50" font-size="11" fill="var(--on-surface)">指示劑測終點體積 → 不加指示劑重做混合 → 加熱濃縮結晶</text>
+
+              <!-- Branch Yes -> Non-K/Na/NH4 -->
+              <line x1="295" y1="90" x2="345" y2="90" stroke="var(--outline)" stroke-width="1.5" />
+              <rect id="node-excess" x="345" y="68" width="360" height="46" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <text x="360" y="88" font-size="13" font-weight="700" fill="var(--on-surface)">路線 B：過量不溶反應物 + 稀酸（其他可溶鹽）</text>
+              <text x="360" y="106" font-size="11" fill="var(--on-surface-variant)">加過量不溶金屬/氧化物/碳酸鹽 → 過濾除渣 → 濃縮結晶</text>
+            </svg>
+          </div>
+
+          <div class="aside-box" style="margin: 0;">
+            <strong id="salt-method-title">氯化鈉 NaCl — 路線 A：酸鹼滴定法</strong>
+            <p id="salt-method-steps" style="margin: var(--space-xs) 0;">步驟：以滴定管將 <code>HCl(aq)</code> 滴入含酚酞／甲基橙的 <code>NaOH(aq)</code> 求出準確中和體積 V；然後<strong>不加指示劑</strong>混合相同體積的酸和鹼，加熱蒸發濃縮並冷卻結晶，濾出晶體後用少量冷蒸餾水洗滌並以濾紙吸乾。</p>
+            <code class="chem-eq" id="salt-method-eq">NaOH(aq) + HCl(aq) → NaCl(aq) + H₂O(l)</code>
+          </div>
+        </div>
+
+        <!-- Worked Examples Ch 18 -->
+        <div class="example-card">
+          <div class="example-header">
+            <span class="example-tag">精選例題 18.1 · 源自 ans_cb2a 練習 18.1 及 18.4</span>
+            <button type="button" class="btn btn-sm" onclick="toggleSolution('sol-18-1', this)">顯示詳細題解</button>
+          </div>
+          <p style="margin: 0;"><strong>題目：</strong>(a) 寫出硫酸鐵(III) 及碳酸鋅的母體酸。(b) 為何氧化鎂不是鹽？(c) 寫出硝酸與固態氫氧化鋁反應的離子方程式。</p>
+          <div class="solution-panel" id="sol-18-1">
+            <ol style="margin: 0; padding-left: var(--space-lg);">
+              <li>(a) Fe₂(SO₄)₃ 的母體酸為<strong>硫酸 (H₂SO₄)</strong>；ZnCO₃ 的母體酸為<strong>碳酸 (H₂CO₃)</strong>。</li>
+              <li>(b) 氧化鎂（MgO）是<strong>鹽基</strong>（金屬氧化物），而非鹽；鹽是酸中可電離的氫原子被金屬離子或銨離子取代時（即酸與鹽基中和反應）所產生的離子化合物。</li>
+              <li>(c) <code>3H⁺(aq) + Al(OH)₃(s) → Al³⁺(aq) + 3H₂O(l)</code></li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-header">
+            <span class="example-tag">精選例題 18.2 · 源自經典實驗製備結晶鹽</span>
+            <button type="button" class="btn btn-sm" onclick="toggleSolution('sol-18-2', this)">顯示詳細題解</button>
+          </div>
+          <p style="margin: 0;"><strong>題目：</strong>試描述如何從稀硫酸及氧化銅(II) 粉末製備純淨且乾燥的硫酸銅(II) 晶體（CuSO₄·5H₂O），並解釋為何須加入「過量」氧化銅(II)。</p>
+          <div class="solution-panel" id="sol-18-2">
+            <ol style="margin: 0; padding-left: var(--space-lg);">
+              <li>將<strong>過量</strong>氧化銅(II) 粉末分批加入温熱的稀硫酸中並不斷攪拌，直至不再溶解（確保所有硫酸已完全反應耗盡，不會殘留酸液污染晶體）。</li>
+              <li>過濾反應混合物，收集藍色硫酸銅(II) 濾液並棄去過量氧化銅(II) 濾渣。</li>
+              <li>將濾液加熱蒸發濃縮至約剩一半體積（或出現結晶薄膜），然後靜置於室溫下緩慢冷卻以析出藍色晶體。</li>
+              <li>過濾收集晶體，以<strong>少量冷蒸餾水</strong>洗去表面雜質，再以兩張濾紙吸乾（或置於乾燥器內乾燥）。</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="mistake-card">
+        <span class="mistake-badge">第 18 章常規錯處提醒</span>
+        <ul class="mistake-list">
+          <li><strong>「把晶體溶液加熱至乾」</strong>：寫實驗步驟時切勿寫「蒸發至乾（evaporate to dryness）」來製備水合鹽如 <code>CuSO₄·5H₂O</code>，否則結晶水會流失變成無水粉末！必須寫「加熱濃縮至飽和，然後冷卻結晶」。</li>
+          <li><strong>忘記剔除指示劑</strong>：在路線 A（滴定製備鈉鹽/鉀鹽）中，第二次混合時必須<strong>不加指示劑</strong>，否則指示劑會污染晶體。</li>
+          <li><strong>製備 CuSO₄ 用了銅金屬</strong>：銅不與稀硫酸反應；製備 PbSO₄ 時亦不可直接用鉛或氧化鉛(II) 加稀硫酸（會生成不溶 PbSO₄ 層包裹固體阻礙反應，應改用硝酸鉛(II) 溶液進行沉澱法）。</li>
+          <li><strong>誤以為所有鹽都是中性</strong>：<code>NaHSO₄(s)</code> 溶於水後 <code>HSO₄⁻(aq)</code> 會電離出 <code>H⁺(aq)</code>，形成<strong>酸性溶液</strong>。</li>
+        </ul>
+      </div>
+
+      <div class="chapter-footer">
+        <span class="muted-note">完成溫習第 18 章中和作用與製鹽流程後：</span>
+        <button type="button" class="btn btn-sm" id="mark-ch18" onclick="toggleChapterDone('ch18')">標記第 18 章為已完成</button>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- CHAPTER 19: 定量分析與酸鹼滴定                               -->
+    <!-- ============================================================ -->
+    <section class="chapter-section" id="ch19">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">CH 19 · CBTE 19</span>
+          <span class="dossier-meta">VOLUMETRIC ANALYSIS &amp; TITRATION</span>
+        </div>
+        <span class="dossier-meta" id="status-ch19">未標記完成</span>
+      </div>
+      <h2 class="section-title">第 19 章：定量分析與酸鹼滴定</h2>
+      <p class="section-standfirst">精確滴定講求兩大關鍵：正確潤洗玻璃儀器（錐形瓶絕不潤洗待裝液），以及根據當量點 pH 突變選擇合適指示劑。</p>
+
+      <div class="non-mistake">
+        <h3 class="sub-heading"><span class="index-num">01</span>滴定四大儀器與洗滌黃金規則</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>儀器名稱</th>
+                <th>主要用途與精確度</th>
+                <th>正確洗滌步驟</th>
+                <th>違規後果（常考解釋）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>容量瓶</strong> (Volumetric flask)</td>
+                <td>準確配製標準溶液至指定體積（如 250.0 cm³）</td>
+                <td>僅用<strong>蒸餾水</strong>洗淨（瓶內殘留少許純水無礙，因最終仍需加蒸餾水至刻度）</td>
+                <td>若以熱水或烘箱烘乾會令玻璃熱脹冷縮改變刻度準確度。</td>
+              </tr>
+              <tr>
+                <td><strong>移液管</strong> (Pipette)</td>
+                <td>準確移取固定體積溶液（如 25.0 cm³）至錐形瓶</td>
+                <td>先用蒸餾水洗淨，再用<strong>待裝溶液潤洗</strong> 2–3 次</td>
+                <td>不潤洗會令殘留水份稀釋溶液，減低所移取溶質摩爾數。</td>
+              </tr>
+              <tr>
+                <td><strong>滴定管</strong> (Burette)</td>
+                <td>準確量度滴加溶液的體積（讀數記至 <strong>0.05 cm³</strong>，即小數點後兩位）</td>
+                <td>先用蒸餾水洗淨，再用<strong>待裝滴定劑潤洗</strong>；裝液後須確保尖端充滿溶液無氣泡</td>
+                <td>不潤洗會稀釋滴定劑，導致所需滴定體積讀數<strong>偏高</strong>。</td>
+              </tr>
+              <tr>
+                <td><strong>錐形瓶</strong> (Conical flask)</td>
+                <td>盛載反應液及指示劑，便於搖勻而不會濺出</td>
+                <td><strong>只用蒸餾水洗淨，絕對不可用待裝溶液潤洗！</strong></td>
+                <td>若用待裝溶液潤洗，瓶壁會多出額外溶質摩爾數，令滴定讀數偏高。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-heading"><span class="index-num">02</span>互動 pH 滴定曲線與指示劑配對器</h3>
+        <div class="lab-box">
+          <div class="lab-header">
+            <h4 class="lab-title">互動圖表：酸鹼強弱組合之滴定曲線與指示劑變色帶</h4>
+            <span class="dossier-meta">觀察當量點 pH 突變範圍是否落在指示劑變色帶內</span>
+          </div>
+          <div class="chip-bar" role="group" aria-label="選擇滴定組合">
+            <button type="button" class="chip-btn active" onclick="selectTitrationCurve('ss', this)">強酸 + 強鹼（HCl + NaOH）</button>
+            <button type="button" class="chip-btn" onclick="selectTitrationCurve('ws', this)">弱酸 + 強鹼（CH₃COOH + NaOH）</button>
+            <button type="button" class="chip-btn" onclick="selectTitrationCurve('sw', this)">強酸 + 弱鹼（HCl + NH₃）</button>
+            <button type="button" class="chip-btn" onclick="selectTitrationCurve('ww', this)">弱酸 + 弱鹼（CH₃COOH + NH₃）</button>
+          </div>
+
+          <div class="two-col">
+            <div class="svg-box" style="margin: 0;">
+              <svg id="titration-svg" viewBox="0 0 420 250" class="flow-diagram" role="img" aria-label="酸鹼滴定 pH 變化曲線及指示劑變色帶對照圖">
+                <!-- Indicator bands (plot area x: 55..390, y: 20..210 => pH 14 at y=20, pH 0 at y=210, height=190) -->
+                <!-- Phenolphthalein band pH 8.2–10.0 => y = 210 - (10/14)*190 = 74.3 to 210 - (8.2/14)*190 = 98.7 -->
+                <rect x="55" y="74" width="335" height="25" fill="var(--tint-error)" opacity="0.75" />
+                <text x="385" y="90" text-anchor="end" font-size="10" font-weight="600" fill="var(--chem-pink)">酚酞變色帶 (8.2–10.0)</text>
+
+                <!-- Methyl orange band pH 3.1–4.4 => y = 210 - (4.4/14)*190 = 150.3 to 210 - (3.1/14)*190 = 167.9 -->
+                <rect x="55" y="150" width="335" height="18" fill="var(--tint-amber)" opacity="0.85" />
+                <text x="385" y="163" text-anchor="end" font-size="10" font-weight="600" fill="var(--tertiary)">甲基橙變色帶 (3.1–4.4)</text>
+
+                <!-- Axes -->
+                <line x1="55" y1="20" x2="55" y2="210" stroke="var(--outline)" stroke-width="1.5" />
+                <line x1="55" y1="210" x2="395" y2="210" stroke="var(--outline)" stroke-width="1.5" />
+                <line x1="55" y1="115" x2="390" y2="115" stroke="var(--outline-variant)" stroke-dasharray="3 3" />
+                <text x="48" y="119" text-anchor="end" font-family="monospace" font-size="10" fill="var(--on-surface-variant)">7</text>
+                <text x="48" y="25" text-anchor="end" font-family="monospace" font-size="10" fill="var(--on-surface-variant)">14</text>
+                <text x="48" y="213" text-anchor="end" font-family="monospace" font-size="10" fill="var(--on-surface-variant)">0</text>
+                <text x="16" y="118" font-size="11" fill="var(--on-surface-variant)" transform="rotate(-90 16,118)">溶液 pH</text>
+                <text x="225" y="236" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">加入鹼液體積（25.0 cm³ 為當量點）</text>
+
+                <!-- Equivalence vertical line -->
+                <line x1="222" y1="20" x2="222" y2="210" stroke="var(--secondary)" stroke-dasharray="4 3" stroke-width="1.2" />
+
+                <!-- Dynamic curve path & point -->
+                <path id="curve-path" d="M55,196 L195,190 C215,187 220,175 222,115 C224,55 229,43 250,40 L390,34" fill="none" stroke="var(--data-1)" stroke-width="3" />
+                <circle id="eq-dot" cx="222" cy="115" r="5" fill="var(--data-2)" stroke="var(--outline)" stroke-width="1.5" />
+                <text id="eq-label" x="230" y="112" font-size="11" font-weight="700" fill="var(--secondary)">當量點 pH = 7.0</text>
+              </svg>
+            </div>
+            <div>
+              <div class="kpi-grid" style="margin-top: 0;">
+                <div class="kpi-tile">
+                  <span class="kpi-label">pH 突變範圍</span>
+                  <span class="kpi-value" id="curve-jump">pH 3.0 – 11.0</span>
+                </div>
+                <div class="kpi-tile">
+                  <span class="kpi-label">當量點溶液性質</span>
+                  <span class="kpi-value" id="curve-eqp">pH = 7.0（中性）</span>
+                </div>
+              </div>
+              <div class="aside-box" style="margin: 0;">
+                <strong id="curve-ind-title">適用指示劑：甲基橙 或 酚酞 皆可</strong>
+                <p id="curve-ind-desc" style="margin: var(--space-xs) 0 0; font-size: 0.92rem;">由於當量點 pH 突變極大（橫跨 3 至 11），甲基橙與酚酞的變色範圍均完全落在陡直突變線段內，終點誤差可忽略。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sub-heading"><span class="index-num">03</span>互動計算導師：滴定與反滴定四步解題模擬器</h3>
+        <div class="lab-box">
+          <div class="lab-header">
+            <h4 class="lab-title">滴定四步解題器（實時演算 Aristo 課本題型）</h4>
+            <span class="dossier-meta">載入課本經典題目或輸入自訂數據，查看完整步驟與算式</span>
+          </div>
+          <div class="chip-bar" role="group" aria-label="載入預設題目">
+            <button type="button" class="chip-btn active" onclick="loadTitrationPreset('direct', this)">題型 A：草酸滴定 KOH（第 10 題）</button>
+            <button type="button" class="chip-btn" onclick="loadTitrationPreset('basicity', this)">題型 B：未知固態酸鹽基度（第 11 題）</button>
+            <button type="button" class="chip-btn" onclick="loadTitrationPreset('back', this)">題型 C：反滴定測 CaCO₃ 純度（第 15 題）</button>
+          </div>
+          <div id="titration-solver-body"></div>
+        </div>
+
+        <!-- Worked Examples Ch 19 -->
+        <div class="example-card">
+          <div class="example-header">
+            <span class="example-tag">精選例題 19.1 · 源自 cbte19 第 12 題（求相對原子質量）</span>
+            <button type="button" class="btn btn-sm" onclick="toggleSolution('sol-19-1', this)">顯示詳細題解</button>
+          </div>
+          <p style="margin: 0;"><strong>題目：</strong>把 1.682 g 的金屬碳酸氫鹽（MHCO₃）溶於蒸餾水中，以製備 100.0 cm³ 的溶液。25.0 cm³ 的該溶液需要 10.50 cm³ 的 0.20 M 硫酸來完全反應。計算 M 的相對原子質量。（H = 1.0、C = 12.0、O = 16.0）</p>
+          <div class="solution-panel" id="sol-19-1">
+            <ol style="margin: 0; padding-left: var(--space-lg);">
+              <li>寫出配平方程式：<code>2MHCO₃(aq) + H₂SO₄(aq) → M₂SO₄(aq) + 2CO₂(g) + 2H₂O(l)</code>（摩爾比 MHCO₃ : H₂SO₄ = <strong>2 : 1</strong>）。</li>
+              <li>25.0 cm³ 溶液中所需 H₂SO₄ 的摩爾數 = <code>0.20 × (10.50 ÷ 1000) = 2.10 × 10⁻³ mol</code>。</li>
+              <li>25.0 cm³ 溶液中 MHCO₃ 的摩爾數 = <code>2 × 2.10 × 10⁻³ = 4.20 × 10⁻³ mol</code>。</li>
+              <li>換算回原本 <strong>100.0 cm³</strong> 溶液中的 MHCO₃ 總摩爾數 = <code>4.20 × 10⁻³ × (100.0 ÷ 25.0) = 0.0168 mol</code>。</li>
+              <li>MHCO₃ 的摩爾質量 = <code>1.682 ÷ 0.0168 = 100.1 g mol⁻¹</code>。</li>
+              <li>設 M 相對原子質量為 x：<code>x + 1.0 + 12.0 + 16.0×3 = 100.1  ⇒  x = <strong>39.1</strong></code>（即鉀 K）。</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-header">
+            <span class="example-tag">精選例題 19.2 · 源自 cbte19 第 15 題（反滴定法）</span>
+            <button type="button" class="btn btn-sm" onclick="toggleSolution('sol-19-2', this)">顯示詳細題解</button>
+          </div>
+          <p style="margin: 0;"><strong>題目：</strong>把 50.0 cm³ 的 0.50 M 硝酸加入 1.28 g 的碳酸鈣樣本（含有砂粒為唯一的雜質），當中過量的酸需要 20.0 cm³ 的 0.40 M 氫氧化鈉溶液來完全反應。計算樣本中碳酸鈣的質量百分比。（C = 12.0、O = 16.0、Ca = 40.1）</p>
+          <div class="solution-panel" id="sol-19-2">
+            <ol style="margin: 0; padding-left: var(--space-lg);">
+              <li>加入硝酸總摩爾數 = <code>0.50 × (50.0 ÷ 1000) = 0.0250 mol</code>。</li>
+              <li>滴定過量硝酸所用 NaOH 摩爾數 = <code>0.40 × (20.0 ÷ 1000) = 0.0080 mol</code>。<br>
+              因 <code>HNO₃ + NaOH → NaNO₃ + H₂O</code>（1 : 1），故過量 HNO₃ = <code>0.0080 mol</code>。</li>
+              <li>與 CaCO₃ 反應的 HNO₃ 摩爾數 = <code>0.0250 − 0.0080 = 0.0170 mol</code>。</li>
+              <li>根據 <code>CaCO₃ + 2HNO₃ → Ca(NO₃)₂ + CO₂ + H₂O</code>（1 : 2）：<br>
+              CaCO₃ 的摩爾數 = <code>0.0170 ÷ 2 = 0.00850 mol</code>。</li>
+              <li>CaCO₃ 的質量 = <code>0.00850 × (40.1 + 12.0 + 48.0) = 0.00850 × 100.1 = 0.85085 g</code>。</li>
+              <li>質量百分比 = <code>(0.85085 ÷ 1.28) × 100% = <strong>66.5%</strong></code>。</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="mistake-card">
+        <span class="mistake-badge">第 19 章常規錯處提醒</span>
+        <ul class="mistake-list">
+          <li><strong>錐形瓶潤洗失分題</strong>：題目問「應用什麼清洗錐形瓶？」——答案永遠是<strong>只有蒸餾水</strong>，切忌寫「用待裝鹼液潤洗」！</li>
+          <li><strong>漏乘稀釋分裝倍數</strong>：從 250.0 cm³ 容量瓶中用移液管抽出 25.0 cm³ 滴定後，必須乘以 <code>250.0 ÷ 25.0 = 10</code> 才能求得原本固體樣本的總摩爾數。</li>
+          <li><strong>強行套用 1 : 1 公式</strong>：計算硫酸或草酸中和 NaOH 時，切勿忘記計入方程式計量比（1 : 2），直接套用 <code>M₁V₁ = M₂V₂</code> 必然出錯。</li>
+          <li><strong>取平均滴定體積時包含首次試滴定（Trial）</strong>：若數據表顯示 Trial 為 24.80 cm³，其餘三次相近讀數為 23.50、23.55、23.50 cm³，計算平均值時必須<strong>剔除偏差較大的首次試滴定數據</strong>，亦需確保所有讀數記至小數點後兩位。</li>
+        </ul>
+      </div>
+
+      <div class="chapter-footer">
+        <span class="muted-note">完成溫習第 19 章滴定分析後：</span>
+        <button type="button" class="btn btn-sm" id="mark-ch19" onclick="toggleChapterDone('ch19')">標記第 19 章為已完成</button>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- CAPSTONE: 綜合自我檢測小測                                    -->
+    <!-- ============================================================ -->
+    <section class="chapter-section" id="quiz-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill dossier-pill-dark">ASSESSMENT · TOPIC IV</span>
+          <span class="dossier-meta">跨課題綜合實戰檢測（共 6 題）</span>
+        </div>
+        <span class="dossier-meta" id="quiz-progress-meta">即時批改與詳解</span>
+      </div>
+      <h2 class="section-title">課題四綜合小測：挑戰常考陷阱</h2>
+      <p class="section-standfirst">每章精選 1 題核心概念及常規失分題，完成作答後系統會自動記錄你的學習得分。</p>
+
+      <div id="quiz-container"></div>
+    </section>
+
+    <footer class="site-footer">
+      <p style="margin: 0;"><strong>資料來源說明：</strong>本溫習網頁內容及例題根據 Aristo《香港中學文憑 現代化學》第 14 至 19 章（cbte14–cbte19）及課本練習答案資料（ans_cb2a_c）整理編寫，專為香港中學文憑試化學科溫習用途而設。</p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ============================================================
+       STATE & PERSISTENCE (notebookAppApi)
+       ============================================================ */
+    var appState = {
+      completedChapters: [],
+      quizAnswers: {},
+      mistakesOnly: false
+    };
+
+    var CATION_DATA = {
+      'Ca2+': {
+        naohSwatch: `var(--chem-white-ppt)`,
+        naohTitle: `生成白色沉澱 Ca(OH)₂(s)`,
+        naohDesc: `沉澱不溶於過量 NaOH(aq)。`,
+        naohEq: `Ca²⁺(aq) + 2OH⁻(aq) → Ca(OH)₂(s)`,
+        nh3Swatch: `var(--chem-clear)`,
+        nh3Title: `沒有沉澱生成`,
+        nh3Desc: `氨水是弱鹼，OH⁻(aq) 濃度極低，不足以使微溶的 Ca(OH)₂ 析出。`,
+        nh3Eq: `沒有可觀察變化`
+      },
+      'Al3+': {
+        naohSwatch: `var(--chem-white-ppt)`,
+        naohTitle: `先生成白色沉澱，加入過量 NaOH(aq) 後溶解成無色溶液`,
+        naohDesc: `氫氧化鋁具兩性，能溶於過量強鹼生成四羥合鋁酸根離子 [Al(OH)₄]⁻(aq)。`,
+        naohEq: `Al³⁺(aq) + 3OH⁻(aq) → Al(OH)₃(s) ； Al(OH)₃(s) + OH⁻(aq) → [Al(OH)₄]⁻(aq)`,
+        nh3Swatch: `var(--chem-white-ppt)`,
+        nh3Title: `生成白色沉澱 Al(OH)₃(s)，不溶於過量 NH₃(aq)`,
+        nh3Desc: `可利用「過量氨水」來分辨 Al³⁺ 與 Zn²⁺。`,
+        nh3Eq: `Al³⁺(aq) + 3OH⁻(aq) → Al(OH)₃(s)`
+      },
+      'Zn2+': {
+        naohSwatch: `var(--chem-white-ppt)`,
+        naohTitle: `先生成白色沉澱，過量 NaOH(aq) 後溶解成無色溶液`,
+        naohDesc: `氫氧化鋅具兩性，溶於過量強鹼生成 [Zn(OH)₄]²⁻(aq)。`,
+        naohEq: `Zn²⁺(aq) + 2OH⁻(aq) → Zn(OH)₂(s) ； Zn(OH)₂(s) + 2OH⁻(aq) → [Zn(OH)₄]²⁻(aq)`,
+        nh3Swatch: `var(--chem-white-ppt)`,
+        nh3Title: `先生成白色沉澱，過量 NH₃(aq) 後溶解成無色溶液`,
+        nh3Desc: `生成無色的四氨合鋅(II) 絡離子 [Zn(NH₃)₄]²⁺(aq)。`,
+        nh3Eq: `Zn(OH)₂(s) + 4NH₃(aq) → [Zn(NH₃)₄]²⁺(aq) + 2OH⁻(aq)`
+      },
+      'Pb2+': {
+        naohSwatch: `var(--chem-white-ppt)`,
+        naohTitle: `先生成白色沉澱，過量 NaOH(aq) 後溶解成無色溶液`,
+        naohDesc: `氫氧化鉛(II) 具兩性，溶於過量強鹼生成 [Pb(OH)₄]²⁻(aq)。`,
+        naohEq: `Pb²⁺(aq) + 2OH⁻(aq) → Pb(OH)₂(s) ； Pb(OH)₂(s) + 2OH⁻(aq) → [Pb(OH)₄]²⁻(aq)`,
+        nh3Swatch: `var(--chem-white-ppt)`,
+        nh3Title: `生成白色沉澱 Pb(OH)₂(s)，不溶於過量 NH₃(aq)`,
+        nh3Desc: `注意：Pb²⁺ 行為與 Al³⁺ 相似，但可再以稀氫氯酸或碘化鉀分辨（生成 PbI₂ 黃色沉澱）。`,
+        nh3Eq: `Pb²⁺(aq) + 2OH⁻(aq) → Pb(OH)₂(s)`
+      },
+      'Cu2+': {
+        naohSwatch: `var(--chem-sky-blue)`,
+        naohTitle: `生成淺藍色沉澱 Cu(OH)₂(s)`,
+        naohDesc: `沉澱不溶於過量 NaOH(aq)。`,
+        naohEq: `Cu²⁺(aq) + 2OH⁻(aq) → Cu(OH)₂(s)`,
+        nh3Swatch: `var(--chem-deep-blue)`,
+        nh3Title: `先生成淺藍色沉澱，過量 NH₃(aq) 後溶解成深藍色溶液`,
+        nh3Desc: `生成深藍色的四氨合銅(II) 絡離子 [Cu(NH₃)₄]²⁺(aq)，為銅離子的特徵檢驗。`,
+        nh3Eq: `Cu(OH)₂(s) + 4NH₃(aq) → [Cu(NH₃)₄]²⁺(aq) + 2OH⁻(aq)`
+      },
+      'Fe2+': {
+        naohSwatch: `var(--chem-dirty-green)`,
+        naohTitle: `生成污綠色沉澱 Fe(OH)₂(s)`,
+        naohDesc: `沉澱不溶於過量 NaOH(aq)；靜置接觸空氣後表面會緩慢氧化成紅棕色 Fe(OH)₃。`,
+        naohEq: `Fe²⁺(aq) + 2OH⁻(aq) → Fe(OH)₂(s)`,
+        nh3Swatch: `var(--chem-dirty-green)`,
+        nh3Title: `生成污綠色沉澱 Fe(OH)₂(s)`,
+        nh3Desc: `沉澱不溶於過量 NH₃(aq)。`,
+        nh3Eq: `Fe²⁺(aq) + 2OH⁻(aq) → Fe(OH)₂(s)`
+      },
+      'Fe3+': {
+        naohSwatch: `var(--chem-brown)`,
+        naohTitle: `生成紅棕色沉澱 Fe(OH)₃(s)`,
+        naohDesc: `沉澱不溶於過量 NaOH(aq)。`,
+        naohEq: `Fe³⁺(aq) + 3OH⁻(aq) → Fe(OH)₃(s)`,
+        nh3Swatch: `var(--chem-brown)`,
+        nh3Title: `生成紅棕色沉澱 Fe(OH)₃(s)`,
+        nh3Desc: `沉澱不溶於過量 NH₃(aq)。`,
+        nh3Eq: `Fe³⁺(aq) + 3OH⁻(aq) → Fe(OH)₃(s)`
+      },
+      'Ag+': {
+        naohSwatch: `var(--chem-brown)`,
+        naohTitle: `生成棕色沉澱 Ag₂O(s)（不溶於過量）`,
+        naohDesc: `生成的 AgOH 不穩定，立即分解為棕色氧化銀沉澱。`,
+        naohEq: `2Ag⁺(aq) + 2OH⁻(aq) → Ag₂O(s) + H₂O(l)`,
+        nh3Swatch: `var(--chem-clear)`,
+        nh3Title: `先生成棕色沉澱，過量 NH₃(aq) 後溶解成無色溶液`,
+        nh3Desc: `形成無色二氨合銀(I) 絡離子 [Ag(NH₃)₂]⁺(aq)。`,
+        nh3Eq: `Ag₂O(s) + 4NH₃(aq) + H₂O(l) → 2[Ag(NH₃)₂]⁺(aq) + 2OH⁻(aq)`
+      }
+    };
+
+    var STRENGTH_DATA = {
+      hcl: {
+        degree: `~100% 完全電離`,
+        ph: `1.00`,
+        cond: `高（燈泡很亮）`,
+        rate: `快速釋出氣泡`,
+        note: `每個 HCl 分子在水中幾乎完全電離成 H⁺(aq) 與 Cl⁻(aq)，溶液中不存有未電離的 HCl 分子，因此 [H⁺(aq)] = 0.1 M。`,
+        legend: `圖例：深藍實心圓 = H⁺(aq) ； 灰白邊框圓 = Cl⁻(aq)（無未電離分子）`,
+        molecules: 0,
+        cations: 10,
+        anions: 10,
+        cationColor: `var(--data-1)`,
+        anionColor: `var(--surface-container-high)`,
+        molColor: `var(--data-2)`
+      },
+      ch3cooh: {
+        degree: `約 1.3% 輕微電離`,
+        ph: `2.88`,
+        cond: `低（燈泡微暗）`,
+        rate: `緩慢釋出氣泡`,
+        note: `乙酸是弱酸，大部分以未電離的 CH₃COOH 分子形式存在，只有極少數電離出 H⁺(aq) 與 CH₃COO⁻(aq)，故可自由流動離子濃度遠低於 0.1 M HCl。`,
+        legend: `圖例：黃褐雙球 = 未電離 CH₃COOH 分子 ； 深藍圓 = 極少量 H⁺(aq)`,
+        molecules: 14,
+        cations: 2,
+        anions: 2,
+        cationColor: `var(--data-1)`,
+        anionColor: `var(--surface-container-high)`,
+        molColor: `var(--data-2)`
+      },
+      h2so4: {
+        degree: `二元強酸（兩步電離）`,
+        ph: `0.96（小於 1.00）`,
+        cond: `極高（燈泡最亮）`,
+        rate: `最快速釋出氣泡`,
+        note: `第一步 H₂SO₄ → H⁺ + HSO₄⁻ 完全進行；第二步 HSO₄⁻ ⇌ H⁺ + SO₄²⁻ 亦額外提供 H⁺(aq)，因此 0.1 M H₂SO₄ 的 [H⁺(aq)] 高於 0.1 M，pH 更低。`,
+        legend: `圖例：深藍實心圓 = 較多 H⁺(aq) ； 灰白圓 = HSO₄⁻ / SO₄²⁻`,
+        molecules: 0,
+        cations: 14,
+        anions: 10,
+        cationColor: `var(--data-1)`,
+        anionColor: `var(--surface-container-high)`,
+        molColor: `var(--data-2)`
+      },
+      naoh: {
+        degree: `100% 完全離解`,
+        ph: `13.00`,
+        cond: `高（燈泡很亮）`,
+        rate: `不適用（鹼液）`,
+        note: `氫氧化鈉是離子化合物（強鹼），在水中完全離解為 Na⁺(aq) 及 OH⁻(aq)，[OH⁻(aq)] = 0.1 M，pH = 13.00。`,
+        legend: `圖例：綠色實心圓 = OH⁻(aq) ； 灰白邊框圓 = Na⁺(aq)`,
+        molecules: 0,
+        cations: 10,
+        anions: 10,
+        cationColor: `var(--data-3)`,
+        anionColor: `var(--surface-container-high)`,
+        molColor: `var(--data-2)`
+      },
+      nh3: {
+        degree: `約 1.3% 輕微電離`,
+        ph: `11.12`,
+        cond: `低（燈泡微暗）`,
+        rate: `不適用（弱鹼）`,
+        note: `氨水在水中只輕微電離：NH₃(aq) + H₂O(l) ⇌ NH₄⁺(aq) + OH⁻(aq)。大部分仍以 NH₃ 分子存在，故 [OH⁻(aq)] 比同濃度 NaOH 低得多。`,
+        legend: `圖例：黃褐球 = 未電離 NH₃ 分子 ； 綠色圓 = 極少量 OH⁻(aq)`,
+        molecules: 14,
+        cations: 2,
+        anions: 2,
+        cationColor: `var(--data-3)`,
+        anionColor: `var(--surface-container-high)`,
+        molColor: `var(--data-2)`
+      }
+    };
+
+    var SALT_METHODS = {
+      NaCl: {
+        target: `目標鹽：NaCl`,
+        soluble: `可溶（含 Na⁺）`,
+        route: `titration`,
+        title: `氯化鈉 NaCl — 路線 A：酸鹼滴定法`,
+        steps: `先以指示劑（甲基橙或酚酞）進行滴定求出恰好中和 25.0 cm³ NaOH(aq) 所需的 HCl(aq) 體積 V；然後在<strong>不加指示劑</strong>的情況下重新混合相同體積的酸和鹼，加熱濃縮結晶、濾出並以少量冷蒸餾水洗滌及吸乾。`,
+        eq: `NaOH(aq) + HCl(aq) → NaCl(aq) + H₂O(l)`
+      },
+      NH4NO3: {
+        target: `目標鹽：NH₄NO₃`,
+        soluble: `可溶（含 NH₄⁺）`,
+        route: `titration`,
+        title: `硝酸銨 NH₄NO₃ — 路線 A：酸鹼滴定法`,
+        steps: `以甲基橙為指示劑滴定氨水 NH₃(aq) 與稀硝酸 HNO₃(aq)，求出準確中和體積後，<strong>不加指示劑</strong>重做混合並小心加熱濃縮（避免過度加熱分解銨鹽）冷卻結晶。`,
+        eq: `NH₃(aq) + HNO₃(aq) → NH₄NO₃(aq)`
+      },
+      CuSO4: {
+        target: `目標鹽：CuSO₄·5H₂O`,
+        soluble: `可溶（非 K⁺/Na⁺/NH₄⁺）`,
+        route: `excess`,
+        title: `硫酸銅(II) CuSO₄·5H₂O — 路線 B：過量不溶物 + 稀酸`,
+        steps: `將<strong>過量氧化銅(II) CuO(s)</strong>（或 CuCO₃(s)）加入溫熱稀硫酸中至不再溶解，過濾除去過量固體，將藍色濾液加熱濃縮至飽和，靜置冷卻結晶、洗滌並吸乾（不可用銅金屬，亦不可蒸乾）。`,
+        eq: `CuO(s) + H₂SO₄(aq) → CuSO₄(aq) + H₂O(l)`
+      },
+      ZnCl2: {
+        target: `目標鹽：ZnCl₂`,
+        soluble: `可溶（非 K⁺/Na⁺/NH₄⁺）`,
+        route: `excess`,
+        title: `氯化鋅 ZnCl₂ — 路線 B：過量不溶物 + 稀酸`,
+        steps: `將<strong>過量鋅粒 Zn(s)</strong>（或 ZnO(s)/ZnCO₃(s)）加入稀氫氯酸中直至沒有氣泡釋出，過濾除去過量固體後加熱濃縮並冷卻結晶。`,
+        eq: `Zn(s) + 2HCl(aq) → ZnCl₂(aq) + H₂(g)`
+      },
+      BaSO4: {
+        target: `目標鹽：BaSO₄`,
+        soluble: `不溶於水`,
+        route: `ppt`,
+        title: `硫酸鋇 BaSO₄ — 路線 C：沉澱作用`,
+        steps: `混合兩種可溶鹽溶液：硝酸鋇（或氯化鋇）溶液 + 硫酸鈉（或稀硫酸）溶液，立即生成白色沉澱；過濾收集沉澱物，用<strong>大量蒸餾水洗滌</strong>除去可溶雜質，再置於焗爐／濾紙乾燥。`,
+        eq: `Ba²⁺(aq) + SO₄²⁻(aq) → BaSO₄(s)`
+      },
+      PbCl2: {
+        target: `目標鹽：PbCl₂`,
+        soluble: `微溶／不溶於冷水`,
+        route: `ppt`,
+        title: `氯化鉛(II) PbCl₂ — 路線 C：沉澱作用`,
+        steps: `混合硝酸鉛(II) 溶液與氯化鈉（或稀氫氯酸）溶液，產生白色 PbCl₂(s) 沉澱；過濾後須用<strong>少量冷蒸餾水</strong>洗滌（避免 PbCl₂ 溶於熱水流失）並乾燥。`,
+        eq: `Pb²⁺(aq) + 2Cl⁻(aq) → PbCl₂(s)`
+      }
+    };
+
+    var TITRATION_CURVES = {
+      ss: {
+        path: `M55,196 L195,190 C215,187 220,175 222,115 C224,55 229,43 250,40 L390,34`,
+        eqX: 222,
+        eqY: 115,
+        eqLabel: `當量點 pH = 7.0`,
+        jump: `pH 3.0 – 11.0`,
+        eqp: `pH = 7.0（中性）`,
+        indTitle: `適用指示劑：甲基橙 或 酚酞 皆可`,
+        indDesc: `由於當量點 pH 突變極大（橫跨 3 至 11），甲基橙（3.1–4.4）與酚酞（8.2–10.0）的變色範圍均完全落在陡直突變線段內，兩者皆準確。`
+      },
+      ws: {
+        path: `M55,172 C100,152 175,146 205,138 C218,133 221,115 222,90 C223,60 230,43 255,39 L390,34`,
+        eqX: 222,
+        eqY: 90,
+        eqLabel: `當量點 pH ≈ 8.8`,
+        jump: `pH 7.0 – 10.5`,
+        eqp: `pH ≈ 8.8（弱鹼性）`,
+        indTitle: `只適用：酚酞（不可用甲基橙！）`,
+        indDesc: `生成的乙酸根離子略呈鹼性，當量點位於 pH 8.8 左右；唯有酚酞變色帶（8.2–10.0）落在陡直區內。若誤用甲基橙，會在遠未達當量點前過早變色。`
+      },
+      sw: {
+        path: `M55,196 L195,189 C215,185 220,170 222,138 C224,105 235,95 270,88 L390,82`,
+        eqX: 222,
+        eqY: 138,
+        eqLabel: `當量點 pH ≈ 5.3`,
+        jump: `pH 3.0 – 7.0`,
+        eqp: `pH ≈ 5.3（弱酸性）`,
+        indTitle: `只適用：甲基橙（不可用酚酞！）`,
+        indDesc: `生成的 NH₄⁺ 呈弱酸性，當量點位於 pH 5.3 左右，突變區涵蓋 pH 3–7，故須選用甲基橙（3.1–4.4）。酚酞（8.2–10.0）完全落在緩衝平緩區內，無法察覺明確終點。`
+      },
+      ww: {
+        path: `M55,172 C110,150 185,140 222,115 C255,95 310,88 390,82`,
+        eqX: 222,
+        eqY: 115,
+        eqLabel: `當量點 pH ≈ 7.0（無陡直突變）`,
+        jump: `沒有明顯突變`,
+        eqp: `pH ≈ 7.0（無合適指示劑）`,
+        indTitle: `沒有合適的酸鹼指示劑`,
+        indDesc: `由於 pH 曲線平緩漸變，沒有陡直突變區，任何酸鹼指示劑都會漸進變色而難以辨認終點。應改用導電度滴定或溫度滴定法。`
+      }
+    };
+
+    var QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        chapter: `第 14 章`,
+        prompt: `將過量氨水逐滴加入下列哪一種溶液中，最終「不會」剩下任何沉澱？`,
+        options: [
+          `A. 硝酸鋁溶液 Al(NO₃)₃(aq)`,
+          `B. 硝酸鉛(II) 溶液 Pb(NO₃)₂(aq)`,
+          `C. 硝酸鋅溶液 Zn(NO₃)₂(aq)`,
+          `D. 硝酸鐵(III) 溶液 Fe(NO₃)₃(aq)`
+        ],
+        correctIdx: 2,
+        explanation: `Zn²⁺(aq) 與過量氨水會生成無色可溶的絡離子 [Zn(NH₃)₄]²⁺(aq)，沉澱完全溶解；而 Al³⁺、Pb²⁺、Fe³⁺ 所生成的氫氧化物沉澱均不溶於過量氨水。`
+      },
+      {
+        id: `q2`,
+        chapter: `第 15 章`,
+        prompt: `將 50.0 cm³ 的 0.40 M 硫酸鉀（K₂SO₄）溶液與 150.0 cm³ 蒸餾水混合後，所得稀溶液中鉀離子 K⁺(aq) 的摩爾濃度是多少？`,
+        options: [
+          `A. 0.10 M`,
+          `B. 0.20 M`,
+          `C. 0.27 M`,
+          `D. 0.40 M`
+        ],
+        correctIdx: 1,
+        explanation: `K₂SO₄ 摩爾數 = 0.40 × (50.0/1000) = 0.020 mol，K⁺ 摩爾數 = 2 × 0.020 = 0.040 mol。總體積 = 50.0 + 150.0 = 200.0 cm³ = 0.200 dm³，故 [K⁺] = 0.040 ÷ 0.200 = 0.20 M。`
+      },
+      {
+        id: `q3`,
+        chapter: `第 16 章`,
+        prompt: `某溶液的 pH 為 9.2。若分別把數滴甲基橙、石蕊及酚酞加入該溶液的樣本中，顯示的顏色分別是什麼？`,
+        options: [
+          `A. 黃色、藍色、無色`,
+          `B. 黃色、藍色、粉紅色`,
+          `C. 紅色、藍色、粉紅色`,
+          `D. 橙色、紫色、粉紅色`
+        ],
+        correctIdx: 1,
+        explanation: `pH = 9.2 大於 8.0，甲基橙 (>4.4) 呈黃色，石蕊 (>8.0) 呈藍色，酚酞 (8.2–10.0 之間已顯出粉紅色) 呈粉紅色。`
+      },
+      {
+        id: `q4`,
+        chapter: `第 17 章`,
+        prompt: `在常溫常壓下，將兩塊過量且表面積相同的鎂帶分別加入 25 cm³ 的 0.1 M 氫氯酸和 25 cm³ 的 0.1 M 乙酸中。下列哪項敘述正確？`,
+        options: [
+          `A. 氫氯酸釋出較多體積的氫氣`,
+          `B. 兩者釋出氫氣的初始速率相同`,
+          `C. 反應結束時，兩者釋出氫氣的總體積相同`,
+          `D. 乙酸因電離不完全而無法與鎂完全反應`
+        ],
+        correctIdx: 2,
+        explanation: `兩者同體積、同摩爾濃度且均為一元酸，可提供的總 H⁺(aq) 摩爾數完全相同，故與過量鎂反應最終產生的 H₂ 總體積相同（只是強酸初始速率較快）。`
+      },
+      {
+        id: `q5`,
+        chapter: `第 18 章`,
+        prompt: `在實驗室內，下列哪組反應最適合用來製備純淨的硫酸鉛(II) 固體？`,
+        options: [
+          `A. 鉛粒 + 稀硫酸`,
+          `B. 氧化鉛(II) + 稀硫酸`,
+          `C. 硝酸鉛(II) 溶液 + 稀硫酸`,
+          `D. 氯化鉛(II) 固體 + 硫酸鈉溶液`
+        ],
+        correctIdx: 2,
+        explanation: `PbSO₄ 是不溶鹽，須用兩種可溶物進行「沉澱作用」（路線 C）：Pb(NO₃)₂(aq) + H₂SO₄(aq) → PbSO₄(s) + 2HNO₃(aq)。A 和 B 會被生成的 PbSO₄ 不溶層包裹而停止反應。`
+      },
+      {
+        id: `q6`,
+        chapter: `第 19 章`,
+        prompt: `某學生以標準氫氧化鈉溶液滴定 25.0 cm³ 未知濃度的氫氯酸。若該學生預先用該未知氫氯酸潤洗「錐形瓶」，測出的氫氯酸濃度會如何受影響？`,
+        options: [
+          `A. 沒有影響，因為純水不會改變酸量`,
+          `B. 偏低，因為酸被稀釋了`,
+          `C. 偏高，因為錐形瓶內多出了額外 HCl 摩爾數`,
+          `D. 無法判斷，視乎所用指示劑而定`
+        ],
+        correctIdx: 2,
+        explanation: `用待裝酸液潤洗錐形瓶會令瓶壁殘留額外 HCl 溶質，導致所需 NaOH 體積增大，最終計算出的酸濃度結果偏高。錐形瓶只應以蒸餾水清洗。`
+      }
+    ];
+
+    /* ============================================================
+       CHAPTER 14: CATION LAB
+       ============================================================ */
+    function selectCation(cation, btn) {
+      var data = CATION_DATA[cation];
+      if (!data) return;
+
+      var allBtns = document.querySelectorAll('#ch14 .chip-btn');
+      allBtns.forEach(function (b) { b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+
+      var naohSw = document.getElementById('naoh-swatch');
+      var naohTi = document.getElementById('naoh-title');
+      var naohDe = document.getElementById('naoh-desc');
+      var naohEq = document.getElementById('naoh-eq');
+      var nh3Sw = document.getElementById('nh3-swatch');
+      var nh3Ti = document.getElementById('nh3-title');
+      var nh3De = document.getElementById('nh3-desc');
+      var nh3Eq = document.getElementById('nh3-eq');
+
+      if (naohSw) naohSw.style.backgroundColor = data.naohSwatch;
+      if (naohTi) naohTi.textContent = data.naohTitle;
+      if (naohDe) naohDe.textContent = data.naohDesc;
+      if (naohEq) naohEq.textContent = data.naohEq;
+      if (nh3Sw) nh3Sw.style.backgroundColor = data.nh3Swatch;
+      if (nh3Ti) nh3Ti.textContent = data.nh3Title;
+      if (nh3De) nh3De.textContent = data.nh3Desc;
+      if (nh3Eq) nh3Eq.textContent = data.nh3Eq;
+    }
+
+    /* ============================================================
+       CHAPTER 15: DILUTION CALCULATOR
+       ============================================================ */
+    function updateDilutionCalc() {
+      var solEl = document.getElementById('dil-solute');
+      var m1El = document.getElementById('dil-m1');
+      var v1El = document.getElementById('dil-v1');
+      var v2El = document.getElementById('dil-v2');
+      var warnEl = document.getElementById('dil-warning');
+
+      if (!solEl || !m1El || !v1El || !v2El) return;
+
+      var m1 = parseFloat(m1El.value);
+      var v1 = parseFloat(v1El.value);
+      var v2 = parseFloat(v2El.value);
+
+      if (isNaN(m1) || isNaN(v1) || isNaN(v2) || m1 <= 0 || v1 <= 0 || v2 <= 0) return;
+
+      if (v2 < v1) {
+        if (warnEl) warnEl.style.display = 'block';
+        return;
+      }
+      if (warnEl) warnEl.style.display = 'none';
+
+      var n = m1 * (v1 / 1000);
+      var m2 = (m1 * v1) / v2;
+      var water = v2 - v1;
+
+      var nOut = document.getElementById('dil-out-n');
+      var m2Out = document.getElementById('dil-out-m2');
+      var wOut = document.getElementById('dil-out-water');
+      var iOut = document.getElementById('dil-out-ions');
+
+      if (nOut) nOut.textContent = n.toFixed(4) + ` mol`;
+      if (m2Out) m2Out.textContent = m2.toFixed(3) + ` M`;
+      if (wOut) wOut.textContent = water.toFixed(1) + ` cm³`;
+
+      var s = solEl.value;
+      var ionText = ``;
+      if (s === 'Na2CO3') {
+        ionText = `[Na⁺]=` + (2 * m2).toFixed(3) + ` M, [CO₃²⁻]=` + m2.toFixed(3) + ` M`;
+      } else if (s === 'HCl') {
+        ionText = `[H⁺]=` + m2.toFixed(3) + ` M, [Cl⁻]=` + m2.toFixed(3) + ` M`;
+      } else if (s === 'H2SO4') {
+        ionText = `[H⁺]≈` + m2.toFixed(3) + `–` + (2 * m2).toFixed(3) + ` M, [SO₄²⁻]≤` + m2.toFixed(3) + ` M`;
+      } else if (s === 'Al2(SO4)3') {
+        ionText = `[Al³⁺]=` + (2 * m2).toFixed(3) + ` M, [SO₄²⁻]=` + (3 * m2).toFixed(3) + ` M`;
+      }
+      if (iOut) iOut.textContent = ionText;
+    }
+
+    /* ============================================================
+       CHAPTER 16: pH SCALE & INDICATORS
+       ============================================================ */
+    function renderPhView(phVal) {
+      var ph = Math.max(0, Math.min(14, parseFloat(phVal)));
+      if (isNaN(ph)) ph = 7.0;
+
+      var readout = document.getElementById('ph-readout');
+      var hOut = document.getElementById('h-conc-readout');
+      var natOut = document.getElementById('ph-nature');
+      var subOut = document.getElementById('ph-substance');
+
+      if (readout) readout.textContent = ph.toFixed(1);
+
+      var conc = Math.pow(10, -ph);
+      if (hOut) {
+        var expStr = conc.toExponential(2);
+        hOut.textContent = expStr + ` M`;
+      }
+
+      if (natOut) {
+        if (ph < 6.95) natOut.textContent = `酸性溶液（[H⁺] > [OH⁻]）`;
+        else if (ph > 7.05) natOut.textContent = `鹼性溶液（[H⁺] < [OH⁻]）`;
+        else natOut.textContent = `中性溶液（[H⁺] = [OH⁻]）`;
+      }
+
+      if (subOut) {
+        if (ph < 1.5) subOut.textContent = `1 M 強酸 / 胃酸附近`;
+        else if (ph < 3.8) subOut.textContent = `檸檬汁 / 食醋 / 汽水`;
+        else if (ph < 6.6) subOut.textContent = `正常雨水 / 牛奶`;
+        else if (ph <= 7.4) subOut.textContent = `純水 / 血液（約 7.4）`;
+        else if (ph < 10.5) subOut.textContent = `梳打水 / 制酸劑鎂奶`;
+        else if (ph < 12.2) subOut.textContent = `稀氨水 / 家居清潔劑`;
+        else subOut.textContent = `氫氧化鈉強鹼 / 通渠水`;
+      }
+
+      // Methyl orange
+      var moSw = document.getElementById('ind-mo-swatch');
+      var moLb = document.getElementById('ind-mo-label');
+      if (moSw && moLb) {
+        if (ph < 3.1) { moSw.style.backgroundColor = `var(--chem-red)`; moLb.textContent = `紅色`; }
+        else if (ph <= 4.4) { moSw.style.backgroundColor = `var(--chem-orange)`; moLb.textContent = `橙色（過渡）`; }
+        else { moSw.style.backgroundColor = `var(--chem-yellow)`; moLb.textContent = `黃色`; }
+      }
+
+      // Litmus
+      var liSw = document.getElementById('ind-litmus-swatch');
+      var liLb = document.getElementById('ind-litmus-label');
+      if (liSw && liLb) {
+        if (ph < 5.0) { liSw.style.backgroundColor = `var(--chem-red)`; liLb.textContent = `紅色`; }
+        else if (ph <= 8.0) { liSw.style.backgroundColor = `var(--chem-purple)`; liLb.textContent = `紫色（過渡）`; }
+        else { liSw.style.backgroundColor = `var(--chem-blue)`; liLb.textContent = `藍色`; }
+      }
+
+      // Phenolphthalein
+      var phSw = document.getElementById('ind-phen-swatch');
+      var phLb = document.getElementById('ind-phen-label');
+      if (phSw && phLb) {
+        if (ph < 8.2) { phSw.style.backgroundColor = `var(--chem-clear)`; phLb.textContent = `無色`; }
+        else if (ph <= 10.0) { phSw.style.backgroundColor = `var(--tint-error)`; phLb.textContent = `淡粉紅色（過渡）`; }
+        else { phSw.style.backgroundColor = `var(--chem-pink)`; phLb.textContent = `深粉紅色`; }
+      }
+
+      // Universal indicator
+      var unSw = document.getElementById('ind-univ-swatch');
+      var unLb = document.getElementById('ind-univ-label');
+      if (unSw && unLb) {
+        if (ph < 2.5) { unSw.style.backgroundColor = `var(--chem-red)`; unLb.textContent = `深紅色（強酸）`; }
+        else if (ph < 4.5) { unSw.style.backgroundColor = `var(--chem-orange)`; unLb.textContent = `橙紅色（弱酸）`; }
+        else if (ph < 6.5) { unSw.style.backgroundColor = `var(--chem-yellow)`; unLb.textContent = `黃色（微酸）`; }
+        else if (ph <= 7.5) { unSw.style.backgroundColor = `var(--chem-green)`; unLb.textContent = `綠色（中性）`; }
+        else if (ph < 10.0) { unSw.style.backgroundColor = `var(--chem-blue)`; unLb.textContent = `藍綠色（弱鹼）`; }
+        else { unSw.style.backgroundColor = `var(--chem-purple)`; unLb.textContent = `深紫色（強鹼）`; }
+      }
+    }
+
+    function syncPhFromSlider(val) {
+      var num = document.getElementById('ph-number');
+      if (num) num.value = val;
+      renderPhView(val);
+    }
+
+    function syncPhFromNumber(val) {
+      var sld = document.getElementById('ph-slider');
+      var parsed = parseFloat(val);
+      if (isNaN(parsed)) return;
+      var clamped = Math.max(0, Math.min(14, parsed));
+      if (sld) sld.value = clamped;
+      renderPhView(clamped);
+    }
+
+    function setPhPreset(val) {
+      var sld = document.getElementById('ph-slider');
+      var num = document.getElementById('ph-number');
+      if (sld) sld.value = val;
+      if (num) num.value = val;
+      renderPhView(val);
+    }
+
+    /* ============================================================
+       CHAPTER 17: STRENGTH PARTICLE VISUALIZER
+       ============================================================ */
+    function selectStrengthSol(key, btn) {
+      var d = STRENGTH_DATA[key];
+      if (!d) return;
+
+      var allBtns = document.querySelectorAll('#ch17 .chip-btn');
+      allBtns.forEach(function (b) { b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+
+      var degEl = document.getElementById('str-degree');
+      var phEl = document.getElementById('str-ph');
+      var condEl = document.getElementById('str-cond');
+      var rateEl = document.getElementById('str-rate');
+      var noteEl = document.getElementById('str-note');
+      var legEl = document.getElementById('ion-legend');
+
+      if (degEl) degEl.textContent = d.degree;
+      if (phEl) phEl.textContent = d.ph;
+      if (condEl) condEl.textContent = d.cond;
+      if (rateEl) rateEl.textContent = d.rate;
+      if (noteEl) noteEl.textContent = d.note;
+      if (legEl) legEl.textContent = d.legend;
+
+      var container = document.getElementById('ion-particles');
+      if (!container) return;
+
+      var svgHtml = ``;
+      var positions = [
+        [75,70],[115,65],[155,75],[195,68],[235,72],[275,66],
+        [85,105],[125,112],[165,104],[205,115],[245,108],[285,112],
+        [70,145],[110,152],[150,146],[190,155],[230,148],[270,154],
+        [95,180],[135,178],[175,182],[215,178],[255,182],[295,178]
+      ];
+      var idx = 0;
+
+      for (var m = 0; m < d.molecules && idx < positions.length; m++) {
+        var pm = positions[idx++];
+        svgHtml += `<g><circle cx="${pm[0]}" cy="${pm[1]}" r="7" fill="${d.molColor}" stroke="var(--outline)" stroke-width="1"/><circle cx="${pm[0]+9}" cy="${pm[1]+3}" r="5" fill="${d.molColor}" stroke="var(--outline)" stroke-width="1"/></g>`;
+      }
+      for (var c = 0; c < d.cations && idx < positions.length; c++) {
+        var pc = positions[idx++];
+        svgHtml += `<circle cx="${pc[0]}" cy="${pc[1]}" r="6.5" fill="${d.cationColor}" stroke="var(--on-primary)" stroke-width="1"/>`;
+      }
+      for (var a = 0; a < d.anions && idx < positions.length; a++) {
+        var pa = positions[idx++];
+        svgHtml += `<circle cx="${pa[0]}" cy="${pa[1]}" r="8" fill="${d.anionColor}" stroke="var(--outline)" stroke-width="1.2"/>`;
+      }
+      container.innerHTML = svgHtml;
+    }
+
+    /* ============================================================
+       CHAPTER 18: SALT PREPARATION FLOWCHART
+       ============================================================ */
+    function selectSaltMethod(saltKey, btn) {
+      var d = SALT_METHODS[saltKey];
+      if (!d) return;
+
+      var allBtns = document.querySelectorAll('#ch18 .chip-btn');
+      allBtns.forEach(function (b) { b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+
+      var tEl = document.getElementById('flow-target');
+      var sEl = document.getElementById('flow-sol');
+      var titleEl = document.getElementById('salt-method-title');
+      var stepsEl = document.getElementById('salt-method-steps');
+      var eqEl = document.getElementById('salt-method-eq');
+
+      if (tEl) tEl.textContent = d.target;
+      if (sEl) sEl.textContent = d.soluble;
+      if (titleEl) titleEl.textContent = d.title;
+      if (stepsEl) stepsEl.innerHTML = d.steps;
+      if (eqEl) eqEl.textContent = d.eq;
+
+      var nTit = document.getElementById('node-titration');
+      var nExc = document.getElementById('node-excess');
+      var nPpt = document.getElementById('node-ppt');
+
+      [nTit, nExc, nPpt].forEach(function (node) {
+        if (!node) return;
+        node.setAttribute('fill', 'var(--surface-container)');
+        node.setAttribute('stroke', 'var(--outline-variant)');
+        node.setAttribute('stroke-width', '1.5');
+      });
+
+      var activeNode = d.route === 'titration' ? nTit : (d.route === 'excess' ? nExc : nPpt);
+      if (activeNode) {
+        activeNode.setAttribute('fill', 'var(--tint-pine)');
+        activeNode.setAttribute('stroke', 'var(--positive)');
+        activeNode.setAttribute('stroke-width', '2.5');
+      }
+    }
+
+    /* ============================================================
+       CHAPTER 19: TITRATION CURVES & 4-STEP SOLVER
+       ============================================================ */
+    function selectTitrationCurve(type, btn) {
+      var d = TITRATION_CURVES[type];
+      if (!d) return;
+
+      var allBtns = document.querySelectorAll('#ch19 .chip-btn[onclick*="selectTitrationCurve"]');
+      allBtns.forEach(function (b) { b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+
+      var pathEl = document.getElementById('curve-path');
+      var dotEl = document.getElementById('eq-dot');
+      var lblEl = document.getElementById('eq-label');
+      var jmpEl = document.getElementById('curve-jump');
+      var eqpEl = document.getElementById('curve-eqp');
+      var indTi = document.getElementById('curve-ind-title');
+      var indDe = document.getElementById('curve-ind-desc');
+
+      if (pathEl) pathEl.setAttribute('d', d.path);
+      if (dotEl) { dotEl.setAttribute('cx', d.eqX); dotEl.setAttribute('cy', d.eqY); }
+      if (lblEl) { lblEl.setAttribute('y', d.eqY - 4); lblEl.textContent = d.eqLabel; }
+      if (jmpEl) jmpEl.textContent = d.jump;
+      if (eqpEl) eqpEl.textContent = d.eqp;
+      if (indTi) indTi.textContent = d.indTitle;
+      if (indDe) indDe.textContent = d.indDesc;
+    }
+
+    function loadTitrationPreset(mode, btn) {
+      var allBtns = document.querySelectorAll('#ch19 .chip-btn[onclick*="loadTitrationPreset"]');
+      allBtns.forEach(function (b) { b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+
+      var box = document.getElementById('titration-solver-body');
+      if (!box) return;
+
+      if (mode === 'direct') {
+        box.innerHTML = `
+          <p style="margin: 0 0 var(--space-sm);"><strong>題目（cbte19 第 10 題）：</strong>把 3.78 g 的草酸晶體 ((COOH)₂·2H₂O) 溶於蒸餾水中製備 250.0 cm³ 的溶液。25.0 cm³ 的該溶液需要 15.00 cm³ 的 KOH(aq) 來完全中和。求 KOH(aq) 的摩爾濃度。（(COOH)₂·2H₂O 摩爾質量 = 126.0 g mol⁻¹）</p>
+          <div class="kpi-grid">
+            <div class="kpi-tile"><span class="kpi-label">步驟 1：草酸總摩爾數</span><span class="kpi-value">0.0300 mol</span></div>
+            <div class="kpi-tile"><span class="kpi-label">步驟 2：25 cm³ 草酸摩爾數</span><span class="kpi-value">0.00300 mol</span></div>
+            <div class="kpi-tile"><span class="kpi-label">步驟 3：反應比 (1:2) KOH</span><span class="kpi-value">0.00600 mol</span></div>
+            <div class="kpi-tile"><span class="kpi-label">步驟 4：KOH 摩爾濃度</span><span class="kpi-value">0.400 M</span></div>
+          </div>
+          <code class="chem-eq">(COOH)₂(aq) + 2KOH(aq) → (COOK)₂(aq) + 2H₂O(l)</code>
+          <p style="margin: var(--space-xs) 0 0; font-size: 0.92rem;">計算：n(草酸) = 3.78 ÷ 126.0 = 0.0300 mol → 抽出 25.0 cm³ 含 0.0300 × (25.0/250.0) = 0.00300 mol → 所需 KOH = 2 × 0.00300 = 0.00600 mol → [KOH] = 0.00600 ÷ (15.00/1000) = <strong>0.400 mol dm⁻³</strong>。</p>
+        `;
+      } else if (mode === 'basicity') {
+        box.innerHTML = `
+          <p style="margin: 0 0 var(--space-sm);"><strong>題目（cbte19 第 11 題）：</strong>把 1.89 g 的固態酸 HₙA（相對分子質量 = 126.0）溶於蒸餾水製備 250.0 cm³ 溶液。25.0 cm³ 該溶液需要 15.0 cm³ 的 0.200 M NaOH(aq) 來完全中和。求該酸的鹽基度 n。</p>
+          <div class="kpi-grid">
+            <div class="kpi-tile"><span class="kpi-label">步驟 1：酸總摩爾數</span><span class="kpi-value">0.0150 mol</span></div>
+            <div class="kpi-tile"><span class="kpi-label">步驟 2：25 cm³ 酸摩爾數</span><span class="kpi-value">0.00150 mol</span></div>
+            <div class="kpi-tile"><span class="kpi-label">步驟 3：所用 NaOH 摩爾數</span><span class="kpi-value">0.00300 mol</span></div>
+            <div class="kpi-tile"><span class="kpi-label">步驟 4：摩爾比 = 鹽基度</span><span class="kpi-value">n = 2（二元酸）</span></div>
+          </div>
+          <code class="chem-eq">HₙA(aq) + n NaOH(aq) → NaₙA(aq) + n H₂O(l)</code>
+          <p style="margin: var(--space-xs) 0 0; font-size: 0.92rem;">計算：25.0 cm³ 酸含 1.89 ÷ 126.0 × (25/250) = 0.00150 mol；NaOH = 0.200 × (15.0/1000) = 0.00300 mol。比例 NaOH : HₙA = 0.00300 : 0.00150 = <strong>2 : 1</strong>，故該酸鹽基度為 <strong>2</strong>。</p>
+        `;
+      } else {
+        box.innerHTML = `
+          <p style="margin: 0 0 var(--space-sm);"><strong>反滴定架構（cbte19 第 15 題模式）：</strong>為何 CaCO₃ 不直接用標準酸滴定，而要「加過量酸，再用鹼反滴定」？因為碳酸鈣不溶於水，直接滴定反應過慢且難判斷終點。</p>
+          <div class="kpi-grid">
+            <div class="kpi-tile"><span class="kpi-label">步驟 1：加入總酸摩爾數</span><span class="kpi-value">0.0250 mol</span></div>
+            <div class="kpi-tile"><span class="kpi-label">步驟 2：過量酸 (= NaOH)</span><span class="kpi-value">0.0080 mol</span></div>
+            <div class="kpi-tile"><span class="kpi-label">步驟 3：已反應的酸</span><span class="kpi-value">0.0170 mol</span></div>
+            <div class="kpi-tile"><span class="kpi-label">步驟 4：樣本 CaCO₃ 純度</span><span class="kpi-value">66.5%</span></div>
+          </div>
+          <code class="chem-eq">n(反應的酸) = n(加入總酸) − n(滴定過量酸所用鹼)</code>
+          <p style="margin: var(--space-xs) 0 0; font-size: 0.92rem;">緊記再依 <code>CaCO₃ + 2H⁺ → Ca²⁺ + CO₂ + H₂O</code>（1 : 2）除以 2，方為 CaCO₃ 的摩爾數！</p>
+        `;
+      }
+    }
+
+    /* ============================================================
+       UI CONTROLS: SOLUTIONS, MISTAKES MODE, PROGRESS, QUIZ
+       ============================================================ */
+    function toggleSolution(id, btn) {
+      var panel = document.getElementById(id);
+      if (!panel) return;
+      var isOpen = panel.classList.toggle('open');
+      if (btn) btn.textContent = isOpen ? `隱藏詳細題解` : `顯示詳細題解`;
+    }
+
+    var allSolutionsExpanded = false;
+    function toggleAllSolutions() {
+      allSolutionsExpanded = !allSolutionsExpanded;
+      var panels = document.querySelectorAll('.solution-panel');
+      var btns = document.querySelectorAll('.example-header button');
+      panels.forEach(function (p) {
+        if (allSolutionsExpanded) p.classList.add('open');
+        else p.classList.remove('open');
+      });
+      btns.forEach(function (b) {
+        b.textContent = allSolutionsExpanded ? `隱藏詳細題解` : `顯示詳細題解`;
+      });
+      var mainBtn = document.getElementById('btn-toggle-solutions');
+      if (mainBtn) mainBtn.textContent = allSolutionsExpanded ? `收合全部例題題解` : `展開全部例題題解`;
+    }
+
+    function toggleMistakesMode() {
+      appState.mistakesOnly = !appState.mistakesOnly;
+      applyMistakesMode();
+      saveAppState();
+    }
+
+    function applyMistakesMode() {
+      var btn = document.getElementById('btn-toggle-mistakes');
+      if (appState.mistakesOnly) {
+        document.body.classList.add('mistakes-only');
+        if (btn) {
+          btn.classList.add('btn-active');
+          btn.textContent = `顯示完整溫習內容`;
+        }
+      } else {
+        document.body.classList.remove('mistakes-only');
+        if (btn) {
+          btn.classList.remove('btn-active');
+          btn.textContent = `只看常規錯處提醒`;
+        }
+      }
+    }
+
+    function toggleChapterDone(chId) {
+      var idx = appState.completedChapters.indexOf(chId);
+      if (idx === -1) appState.completedChapters.push(chId);
+      else appState.completedChapters.splice(idx, 1);
+      renderProgress();
+      saveAppState();
+    }
+
+    function renderProgress() {
+      var allCh = ['ch14', 'ch15', 'ch16', 'ch17', 'ch18', 'ch19'];
+      var count = 0;
+
+      allCh.forEach(function (ch) {
+        var done = appState.completedChapters.indexOf(ch) !== -1;
+        if (done) count++;
+
+        var toc = document.getElementById('toc-' + ch);
+        var st = document.getElementById('status-' + ch);
+        var btn = document.getElementById('mark-' + ch);
+        var num = ch.replace('ch', '');
+
+        if (toc) {
+          if (done) toc.classList.add('done');
+          else toc.classList.remove('done');
+        }
+        if (st) st.textContent = done ? `已完成溫習` : `未標記完成`;
+        if (btn) {
+          if (done) {
+            btn.classList.add('btn-done');
+            btn.textContent = `已完成第 ` + num + ` 章（按此取消）`;
+          } else {
+            btn.classList.remove('btn-done');
+            btn.textContent = `標記第 ` + num + ` 章為已完成`;
+          }
+        }
+      });
+
+      var lbl = document.getElementById('progress-label');
+      var fill = document.getElementById('progress-fill');
+      if (lbl) lbl.textContent = `溫習進度：` + count + ` / 6 課已完成`;
+      if (fill) fill.style.width = ((count / 6) * 100).toFixed(0) + `%`;
+    }
+
+    function renderQuiz() {
+      var container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      var html = ``;
+      QUIZ_QUESTIONS.forEach(function (q, qIndex) {
+        var chosen = appState.quizAnswers[q.id];
+        var hasAnswered = typeof chosen === 'number';
+        var isRight = hasAnswered && chosen === q.correctIdx;
+
+        html += `<div class="quiz-item">`;
+        html += `<div class="dossier-bar" style="margin-bottom: var(--space-sm);"><span class="tag-chip">${q.chapter}</span><span class="dossier-meta">第 ${qIndex + 1} / ${QUIZ_QUESTIONS.length} 題</span></div>`;
+        html += `<p style="margin: 0; font-weight: 600;">${q.prompt}</p>`;
+        html += `<div class="quiz-options">`;
+
+        q.options.forEach(function (opt, optIdx) {
+          var cls = `quiz-opt`;
+          if (hasAnswered) {
+            if (optIdx === q.correctIdx) cls += ` correct`;
+            else if (optIdx === chosen) cls += ` wrong`;
+          }
+          html += `<button type="button" class="${cls}" onclick="answerQuiz('${q.id}', ${optIdx})">${opt}</button>`;
+        });
+
+        html += `</div>`;
+        html += `<div class="quiz-feedback ${hasAnswered ? 'show' : ''}">`;
+        if (hasAnswered) {
+          html += `<strong>${isRight ? '答對了！' : '答錯了 — 正確答案為選項 ' + ['A','B','C','D'][q.correctIdx]}</strong>：${q.explanation}`;
+        }
+        html += `</div></div>`;
+      });
+
+      container.innerHTML = html;
+      updateQuizScoreDisplay();
+    }
+
+    function answerQuiz(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function updateQuizScoreDisplay() {
+      var scoreLbl = document.getElementById('quiz-score-label');
+      if (!scoreLbl) return;
+
+      var answeredCount = 0;
+      var correctCount = 0;
+      QUIZ_QUESTIONS.forEach(function (q) {
+        if (typeof appState.quizAnswers[q.id] === 'number') {
+          answeredCount++;
+          if (appState.quizAnswers[q.id] === q.correctIdx) correctCount++;
+        }
+      });
+
+      if (answeredCount === 0) {
+        scoreLbl.textContent = `綜合小測：未作答`;
+      } else {
+        scoreLbl.textContent = `綜合小測：` + correctCount + ` / ` + answeredCount + ` 題正確`;
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `再次點擊確認重設`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `重設溫習記錄`;
+      appState.completedChapters = [];
+      appState.quizAnswers = {};
+      appState.mistakesOnly = false;
+      applyMistakesMode();
+      renderProgress();
+      renderQuiz();
+      saveAppState();
+    }
+
+    async function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // ignore storage errors in offline mode
+        }
+      }
+    }
+
+    async function initApp() {
+      renderPhView(3.0);
+      selectStrengthSol('hcl', document.querySelector('#ch17 .chip-btn'));
+      selectSaltMethod('NaCl', document.querySelector('#ch18 .chip-btn'));
+      selectTitrationCurve('ss', document.querySelector('#ch19 .chip-btn[onclick*="selectTitrationCurve"]'));
+      loadTitrationPreset('direct', document.querySelector('#ch19 .chip-btn[onclick*="loadTitrationPreset"]'));
+      updateDilutionCalc();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.completedChapters)) appState.completedChapters = saved.completedChapters;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+            if (typeof saved.mistakesOnly === 'boolean') appState.mistakesOnly = saved.mistakesOnly;
+          }
+        } catch (e) {
+          // fallback to clean state
+        }
+      }
+
+      applyMistakesMode();
+      renderProgress();
+      renderQuiz();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
