@@ -1,0 +1,2279 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>課題十一：有機化學二（第 42 至 46 章）重點溫習互動手冊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-bg: #fdf1f0;
+      --positive: #2b6e52;
+      --positive-bg: #edf7f2;
+      --warning: #785008;
+      --warning-bg: #f9f1df;
+      --chip-bg: #f5e6c4;
+
+      /* Focus */
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts (CJK first for zh-Hant-HK legibility) */
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --hairline: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.1rem, 1.35rem + 2.4vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.5vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-md) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Dossier Header & Section Bars */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 var(--space-md);
+      max-width: 66ch;
+      line-height: 1.5;
+    }
+
+    /* Quick-jump navigation & mastery strip */
+    .nav-strip {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-decoration: none;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .nav-link .idx {
+      font-family: var(--font-label);
+      color: var(--secondary);
+      font-size: 0.78rem;
+    }
+    .progress-bar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+    }
+    .progress-track {
+      flex: 1 1 220px;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Section typography & layout */
+    .chapter-section {
+      padding-top: var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-deck {
+      margin: var(--space-xs) 0 0;
+      color: var(--secondary);
+      font-weight: 600;
+      font-size: 1.02rem;
+      max-width: 66ch;
+    }
+    .sub-heading {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+
+    /* Cards & Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card.tight {
+      padding: var(--space-md);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .pitfall-card {
+      background: var(--error-bg);
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--error);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .example-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .tag-chip {
+      display: inline-block;
+      background: var(--chip-bg);
+      color: var(--tertiary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .tag-chip.ok {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .tag-chip.err {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--outline);
+      background: var(--primary);
+      color: var(--on-primary);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { background: var(--secondary); border-color: var(--secondary); }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-secondary.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-mastery {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.85rem;
+    }
+    .btn-mastery.mastered {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+    }
+    th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    .mono-num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    /* Interactive SVG & Chemistry visual styling */
+    .viz-stage {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .viz-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .svg-box {
+      width: 100%;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      overflow-x: auto;
+    }
+    .svg-box svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Bar chart rows for boiling points */
+    .bp-row {
+      display: grid;
+      grid-template-columns: minmax(120px, 180px) minmax(0, 1fr) 72px;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) 0;
+    }
+    .bp-track {
+      height: 16px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .bp-fill {
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .bp-fill.accent { background: var(--data-2); }
+    .bp-fill.pine { background: var(--data-3); }
+
+    /* Reaction map interactive buttons */
+    .rxn-node-btn {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .rxn-node-btn:hover { opacity: 0.85; }
+
+    /* Quiz & Form Controls */
+    .quiz-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-xs);
+    }
+    .quiz-opt {
+      text-align: left;
+      justify-content: flex-start;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover { background: var(--surface-container-high); border-color: var(--outline); }
+    .quiz-opt.selected-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .quiz-opt.selected-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 700;
+    }
+    .feedback-box {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      display: none;
+    }
+    .feedback-box.show { display: block; }
+    .feedback-box.ok { background: var(--positive-bg); color: var(--positive); border-left: 3px solid var(--positive); }
+    .feedback-box.err { background: var(--error-bg); color: var(--error); border-left: 3px solid var(--error); }
+
+    /* Form labels above inputs */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    select.form-select, textarea.form-textarea {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+    textarea.form-textarea {
+      min-height: 88px;
+      padding: var(--space-sm) var(--space-md);
+      resize: vertical;
+    }
+
+    details.step-reveal {
+      margin-top: var(--space-sm);
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+    }
+    details.step-reveal summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--secondary);
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .chem-eq {
+      font-family: var(--font-label);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      display: inline-block;
+      font-size: 0.92rem;
+      margin: var(--space-xs) 0;
+    }
+
+    .prose-col { max-width: 66ch; }
+    ul.clean-list { margin: var(--space-xs) 0; padding-left: 1.3rem; }
+    ul.clean-list li { margin-bottom: var(--space-xs); }
+
+    @media (max-width: 760px) {
+      .split-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md) var(--space-sm) var(--space-2xl); }
+      .figure-card, .example-card, .pitfall-card, .viz-stage { padding: var(--space-md); }
+      .bp-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- HEADER -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">HKDSE 化學 · 課題十一</span>
+          <span class="dossier-meta">CBTE42 — CBTE46 · 修訂版互動溫習手冊</span>
+        </div>
+        <span class="dossier-meta" id="saved-status">溫習進度會自動儲存</span>
+      </div>
+      <h1 class="title">有機化學二：結構、反應路線與分子合成深度溫習</h1>
+      <p class="standfirst">全面涵蓋第 42 至 46 章核心考點。整合 IUPAC 命名優先次序、3D 立體異構圖解、八大官能基試驗台、全域反應網絡圖、詳細例題拆解與 HKDSE 高頻失分陷阱。</p>
+
+      <nav class="nav-strip" aria-label="章節快速導覽">
+        <div class="nav-links">
+          <a class="nav-link" href="#ch42"><span class="idx">42</span>特定同系列與物性</a>
+          <a class="nav-link" href="#ch43"><span class="idx">43</span>結構與立體異構</a>
+          <a class="nav-link" href="#ch44"><span class="idx">44</span>官能基典型反應</a>
+          <a class="nav-link" href="#ch45"><span class="idx">45</span>有機合成路線圖</a>
+          <a class="nav-link" href="#ch46"><span class="idx">46</span>重要有機物質</a>
+          <a class="nav-link" href="#quiz"><span class="idx">Q</span>跨課診斷測驗</a>
+        </div>
+        <div class="progress-bar-row">
+          <div class="dossier-meta">溫習進度：<span id="mastery-count" class="mono-num">0 / 5</span> 章已完成</div>
+          <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="mastery-bar"></div></div>
+          <div style="display:flex; gap:var(--space-xs); align-items:center;">
+            <span class="dossier-meta">測驗：<span id="quiz-score-badge" class="mono-num">0 / 8</span></span>
+            <button type="button" class="btn btn-secondary" style="min-height:36px; font-size:0.8rem;" id="reset-progress-btn" onclick="handleResetProgress(this)">重設進度</button>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ===================================================== -->
+    <!-- CHAPTER 42 -->
+    <!-- ===================================================== -->
+    <section id="ch42" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">第 42 章</span>
+          <span class="dossier-meta">特定同系列的簡介 · IUPAC 命名與分子間引力</span>
+        </div>
+        <button type="button" class="btn btn-mastery" id="mastery-btn-42" onclick="toggleMastery(42)">標記為已溫習</button>
+      </div>
+      <div>
+        <h2 class="section-heading">官能基決定化合物的命名優先次序與物理性質梯級</h2>
+        <p class="section-deck">掌握十大同系列的字尾字首優先順序，並從分子間氫鍵、偶極-偶極引力及支鏈接觸面積，準確預測沸點與水溶性。</p>
+      </div>
+
+      <!-- Core Table: Homologous series & Priority -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>優先次序</th>
+              <th>同系列</th>
+              <th>官能基結構</th>
+              <th>作字尾 (Suffix)</th>
+              <th>作字首 (Prefix)</th>
+              <th>代表化合物與通俗名稱</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono-num">01</td>
+              <td><strong>羧酸</strong> Carboxylic acid</td>
+              <td class="mono-num">–COOH</td>
+              <td>-酸 (-oic acid)</td>
+              <td>—</td>
+              <td>乙酸（醋酸）、甲酸、丁二酸、苯-1,4-二羧酸</td>
+            </tr>
+            <tr>
+              <td class="mono-num">02</td>
+              <td><strong>酯</strong> Ester</td>
+              <td class="mono-num">–COO–</td>
+              <td>-酸某酯 (-yl -oate)</td>
+              <td>—</td>
+              <td>2-甲基丙酸乙酯、乙酸乙酯</td>
+            </tr>
+            <tr>
+              <td class="mono-num">03</td>
+              <td><strong>未經取代的酰胺</strong> Amide</td>
+              <td class="mono-num">–CONH<sub>2</sub></td>
+              <td>-酰胺 (-amide)</td>
+              <td>—</td>
+              <td>丙酰胺；經取代如 <em>N</em>-甲基丙酰胺</td>
+            </tr>
+            <tr>
+              <td class="mono-num">04</td>
+              <td><strong>醛</strong> Aldehyde</td>
+              <td class="mono-num">–CHO</td>
+              <td>-醛 (-al)</td>
+              <td>—</td>
+              <td>甲醛（蟻醛）、乙醛、3-氯己醛</td>
+            </tr>
+            <tr>
+              <td class="mono-num">05</td>
+              <td><strong>酮</strong> Ketone</td>
+              <td class="mono-num">–CO–</td>
+              <td>-酮 (-one)</td>
+              <td>氧代- (oxo-)</td>
+              <td>丙酮（醋酮）、3,4-二甲基戊-2-酮</td>
+            </tr>
+            <tr>
+              <td class="mono-num">06</td>
+              <td><strong>醇</strong> Alcohol</td>
+              <td class="mono-num">–OH</td>
+              <td>-醇 (-ol)</td>
+              <td>羥基- (hydroxy-)</td>
+              <td>丙-2-醇（異丙醇）、丙-1,2,3-三醇</td>
+            </tr>
+            <tr>
+              <td class="mono-num">07</td>
+              <td><strong>一級胺</strong> Primary amine</td>
+              <td class="mono-num">–NH<sub>2</sub></td>
+              <td>-胺 (-amine)</td>
+              <td>氨基- (amino-)</td>
+              <td>丁-3-烯-1-胺、甲胺</td>
+            </tr>
+            <tr>
+              <td class="mono-num">08</td>
+              <td><strong>烯烴</strong> Alkene</td>
+              <td class="mono-num">C=C</td>
+              <td>-烯 (-ene)</td>
+              <td>—</td>
+              <td>戊-2-烯、己-1,4-二烯、3-溴丙烯</td>
+            </tr>
+            <tr>
+              <td class="mono-num">09</td>
+              <td><strong>鹵烷 / 烷烴</strong> Haloalkane</td>
+              <td class="mono-num">–X (F, Cl, Br, I)</td>
+              <td>-烷 (-ane)</td>
+              <td>氟/氯/溴/碘-</td>
+              <td>三氯甲烷（氯仿）、4-溴-1-氯-2-甲基丁烷</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Visual 1: Boiling points & Intermolecular forces -->
+      <div class="viz-stage">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <div>
+            <h3 class="sub-heading"><span class="index-num">互動圖解 42.1</span>沸點比較與分子間引力結構視圖</h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">切換比較組別，觀察分子形狀接觸面積與氫鍵（包括羧酸二聚物）如何決定沸點高低。</p>
+          </div>
+          <div class="viz-toolbar">
+            <button type="button" class="btn btn-secondary active" id="bp-mode-branch" onclick="setBpMode('branch')">支鏈異構體對比 (C<sub>6</sub>H<sub>14</sub>)</button>
+            <button type="button" class="btn btn-secondary" id="bp-mode-fg" onclick="setBpMode('fg')">不同官能基對比 (相近摩爾質量)</button>
+          </div>
+        </div>
+        <div class="split-grid">
+          <div id="bp-bars-container" class="figure-card tight" style="background:var(--background);"></div>
+          <div class="svg-box" id="bp-svg-container" aria-label="分子間引力結構示意圖"></div>
+        </div>
+        <div id="bp-explain" class="aside-box"></div>
+      </div>
+
+      <!-- Worked Example & Pitfalls Ch.42 -->
+      <div class="split-grid">
+        <div class="example-card">
+          <span class="tag-chip">精選例題 42</span>
+          <h3 class="sub-heading" style="margin-top:var(--space-xs);">複合官能基命名與沸點解釋</h3>
+          <p><strong>題目 (a)：</strong> 寫出下圖分子 A（含 <code>–OH</code>、<code>C=C</code> 與 <code>–Cl</code>）及分子 B（含 <code>–CHO</code>、<code>C=C</code> 與兩個甲基）的 IUPAC 系統名稱。</p>
+          <div class="svg-box" style="margin-bottom:var(--space-sm);">
+            <svg viewBox="0 0 640 140" width="620" height="135" aria-hidden="true">
+              <!-- Molecule A: 4-chlorohex-4-en-2-ol -->
+              <text x="12" y="20" font-size="13" font-weight="700" fill="var(--secondary)">分子 A</text>
+              <polyline points="20,92 60,68 100,92 140,68 180,92 220,68" fill="none" stroke="var(--on-surface)" stroke-width="2.2"/>
+              <line x1="142" y1="62" x2="178" y2="83" stroke="var(--data-1)" stroke-width="2.2"/>
+              <line x1="60" y1="68" x2="60" y2="38" stroke="var(--data-3)" stroke-width="2"/>
+              <text x="50" y="32" font-size="13" font-weight="700" fill="var(--data-3)">OH</text>
+              <line x1="140" y1="68" x2="140" y2="38" stroke="var(--data-4)" stroke-width="2"/>
+              <text x="132" y="32" font-size="13" font-weight="700" fill="var(--data-4)">Cl</text>
+              <!-- C numbering -->
+              <text x="16" y="112" font-size="11" fill="var(--on-surface-variant)">1</text>
+              <text x="56" y="112" font-size="11" font-weight="700" fill="var(--secondary)">2</text>
+              <text x="96" y="112" font-size="11" fill="var(--on-surface-variant)">3</text>
+              <text x="136" y="112" font-size="11" font-weight="700" fill="var(--secondary)">4</text>
+              <text x="176" y="112" font-size="11" fill="var(--on-surface-variant)">5</text>
+              <text x="216" y="112" font-size="11" fill="var(--on-surface-variant)">6</text>
+
+              <!-- Divider -->
+              <line x1="275" y1="15" x2="275" y2="125" stroke="var(--outline-variant)" stroke-dasharray="4 4"/>
+
+              <!-- Molecule B: 2,5-dimethylhex-4-enal -->
+              <text x="305" y="20" font-size="13" font-weight="700" fill="var(--secondary)">分子 B</text>
+              <polyline points="325,92 365,68 405,92 445,68 485,92 525,68" fill="none" stroke="var(--on-surface)" stroke-width="2.2"/>
+              <line x1="447" y1="62" x2="483" y2="83" stroke="var(--data-1)" stroke-width="2.2"/>
+              <!-- C=O at C1 (right or left: here left end C1=O) -->
+              <line x1="322" y1="92" x2="322" y2="62" stroke="var(--data-4)" stroke-width="2"/>
+              <line x1="328" y1="92" x2="328" y2="62" stroke="var(--data-4)" stroke-width="2"/>
+              <text x="318" y="56" font-size="13" font-weight="700" fill="var(--data-4)">O</text>
+              <text x="300" y="102" font-size="13" font-weight="700" fill="var(--on-surface)">H</text>
+              <!-- Methyl at C2 and C5 -->
+              <line x1="365" y1="68" x2="365" y2="38" stroke="var(--on-surface)" stroke-width="2"/>
+              <line x1="485" y1="92" x2="485" y2="120" stroke="var(--on-surface)" stroke-width="2"/>
+              <text x="321" y="116" font-size="11" font-weight="700" fill="var(--secondary)">1</text>
+              <text x="373" y="72" font-size="11" font-weight="700" fill="var(--secondary)">2</text>
+              <text x="401" y="112" font-size="11" fill="var(--on-surface-variant)">3</text>
+              <text x="441" y="60" font-size="11" font-weight="700" fill="var(--secondary)">4</text>
+              <text x="493" y="96" font-size="11" font-weight="700" fill="var(--secondary)">5</text>
+              <text x="528" y="72" font-size="11" fill="var(--on-surface-variant)">6</text>
+            </svg>
+          </div>
+          <p><strong>題目 (b)：</strong> 比較己烷與 2,2-二甲基丁烷的沸點並加以解釋。</p>
+          <details class="step-reveal">
+            <summary>展開詳細題解與評分關鍵詞</summary>
+            <ol style="padding-left:1.25rem; margin:var(--space-xs) 0;">
+              <li><strong>分子 A：</strong> 主官能基為羥基 <code>–OH</code>（優於烯烴及鹵素），故從左端編號令 C2 連有 <code>–OH</code>；主鏈 6 碳含 <code>C=C</code> 於 C4–C5，C4 連有氯原子，名稱為 <strong>4-氯己-4-烯-2-醇</strong>。</li>
+              <li><strong>分子 B：</strong> 主官能基為醛基 <code>–CHO</code>，必為 C1（無須寫「-1-醛」）；雙鍵在 C4–C5，甲基在 C2 及 C5，名稱為 <strong>2,5-二甲基己-4-烯醛</strong>。</li>
+              <li><strong>沸點比較：</strong> 己烷的沸點高於 2,2-二甲基丁烷。兩者皆具簡單分子結構，分子間以范德華力相吸。己烷是直鏈分子，2,2-二甲基丁烷具高度支鏈（呈球狀），<strong>己烷分子之間的接觸面積較大</strong>，因此分子間<strong>范德華力較強</strong>，需要較多能量才能克服分子間引力。</li>
+            </ol>
+          </details>
+        </div>
+
+        <div class="pitfall-card">
+          <span class="tag-chip err">常規錯處診斷 42</span>
+          <h3 class="sub-heading" style="margin-top:var(--space-xs);">兩大高頻失分陷阱</h3>
+          <ul class="clean-list">
+            <li><strong>錯處 1：英文/中文命名字母次序或優先位次混淆</strong><br>
+              分子同時有 <code>–OH</code> 與 <code>C=C</code> 時，不少同學誤從雙鍵一端開始編號（寫成「3-氯己-2-烯-5-醇」）。記緊：<strong>羥基優先次序高於碳-碳雙鍵</strong>，必先令 <code>–OH</code> 的碳位編號最小！另外英文命名取代基（bromo, chloro, ethyl, methyl）需按字母順序排列，忽略數詞前綴（di-, tri-）。</li>
+            <li><strong>錯處 2：解釋胺或羧酸水溶性時漏寫「與水分子形成氫鍵」</strong><br>
+              同學常只寫「丙酸有氫鍵所以溶於水」，這是錯誤的因果！正確寫法是：「羧酸分子的羧基能<strong>與水分子形成氫鍵</strong>」。隨著碳鏈增長，疏水的非極性碳氫鏈部分變大，水溶性便會急劇下降。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- CHAPTER 43 -->
+    <!-- ===================================================== -->
+    <section id="ch43" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">第 43 章</span>
+          <span class="dossier-meta">異構 · 結構異構、順-反異構與對映異構</span>
+        </div>
+        <button type="button" class="btn btn-mastery" id="mastery-btn-43" onclick="toggleMastery(43)">標記為已溫習</button>
+      </div>
+      <div>
+        <h2 class="section-heading">相同分子式下的三維空間分化：鍵轉動受限與手性鏡像</h2>
+        <p class="section-deck">辨析結構異構與立體異構的判定門檻，精準比較順-反異構體與對映異構體在物理、化學及光學性質上的異同。</p>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>異構類型</th>
+              <th>產生條件 / 結構特徵</th>
+              <th>物理性質（熔點、沸點、溶解度）</th>
+              <th>化學性質</th>
+              <th>典型課本例子</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>結構異構</strong><br>(鏈 / 位置 / 官能基)</td>
+              <td>分子式相同，但原子連接次序（碳骨架、官能基位置或官能基類別）不同</td>
+              <td><strong>不同</strong></td>
+              <td>鏈/位置異構：相似<br>官能基異構：<strong>不同</strong></td>
+              <td>丁-2-烯-1-醇 與 丁酮（同為 C<sub>4</sub>H<sub>8</sub>O，官能基異構）</td>
+            </tr>
+            <tr>
+              <td><strong>順-反異構</strong><br>(立體異構)</td>
+              <td>含轉動受限的 <code>C=C</code> 雙鍵，且<strong>每個雙鍵碳原子連接兩個不同的基團</strong></td>
+              <td><strong>不同</strong>（順式極性常較高，沸點較高；反式結構對稱、堆砌緊密，熔點較高）</td>
+              <td>相似（但涉及環狀/空間位阻反應速率或脫水可能不同）</td>
+              <td>順-1,2-二氯乙烯 vs 反-1,2-二氯乙烯；丁-2-烯</td>
+            </tr>
+            <tr>
+              <td><strong>對映異構</strong><br>(光學異構)</td>
+              <td>含<strong>手性碳原子</strong>（連有四個不同原子或基團），互為鏡像但<strong>不能重疊</strong></td>
+              <td><strong>完全相同</strong>（除旋轉平面偏振光的方向相反、角度相同外）</td>
+              <td>與非手性試劑反應相同；與<strong>其他手性分子（如酶）反應不同</strong></td>
+              <td>乳酸（2-羥基丙酸）、丁-2-醇、2-氯丁烷</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Visual 2: 3D Stereochemistry SVG Explorer -->
+      <div class="viz-stage">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <div>
+            <h3 class="sub-heading"><span class="index-num">互動圖解 43.1</span>單鍵轉動、雙鍵受限與手性鏡像 3D 立體投影</h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">點選分子模型，觀察為何 1,2-二氯乙烷無順反異構，而 1,2-二氯乙烯及丁-2-醇呈現立體異構。</p>
+          </div>
+          <div class="viz-toolbar">
+            <button type="button" class="btn btn-secondary active" id="iso-btn-single" onclick="setIsoView('single')">1,2-二氯乙烷 (單鍵自由轉動)</button>
+            <button type="button" class="btn btn-secondary" id="iso-btn-cistrans" onclick="setIsoView('cistrans')">順/反-1,2-二氯乙烯</button>
+            <button type="button" class="btn btn-secondary" id="iso-btn-enant" onclick="setIsoView('enant')">對映異構體 (丁-2-醇 3D 楔形)</button>
+          </div>
+        </div>
+        <div class="svg-box" id="iso-svg-stage"></div>
+        <div id="iso-explain" class="aside-box"></div>
+      </div>
+
+      <!-- Worked Example & Pitfalls Ch.43 -->
+      <div class="split-grid">
+        <div class="example-card">
+          <span class="tag-chip">精選例題 43</span>
+          <h3 class="sub-heading" style="margin-top:var(--space-xs);">異構體判斷與 3D 立體繪圖規範</h3>
+          <p><strong>題目：</strong> 考慮化合物 <em>P</em>（丁-2-烯-1-醇）與 <em>Q</em>（丁酮），回答下列問題：<br>(a) 寫出 <em>P</em> 與 <em>Q</em> 屬於哪一類異構體？<br>(b) <em>P</em> 和 <em>Q</em> 哪一個能展示順-反異構？繪出其兩個順-反異構體的結構。<br>(c) <em>P</em> 是否具有對映異構體？解釋你的答案。</p>
+          <details class="step-reveal">
+            <summary>展開詳細題解與繪圖重點</summary>
+            <ol style="padding-left:1.25rem; margin:var(--space-xs) 0;">
+              <li><em>P</em>（CH<sub>3</sub>CH=CHCH<sub>2</sub>OH）與 <em>Q</em>（CH<sub>3</sub>COCH<sub>2</sub>CH<sub>3</sub>）的分子式同為 <strong>C<sub>4</sub>H<sub>8</sub>O</strong>，但含有不同官能基（醇+烯 vs 酮），故屬於<strong>官能基異構體</strong>。</li>
+              <li><strong><em>P</em> 能展示順-反異構</strong>，因為它含有轉動受限的 C=C 雙鍵，且 C2 連着 –CH<sub>3</sub> 與 –H（兩基不同），C3 連着 –CH<sub>2</sub>OH 與 –H（兩基不同）。繪畫時必須清晰呈現平面三角形鍵角（約 120°），顯示兩個 H 原子在雙鍵同側（順式）或異側（反式）。</li>
+              <li><strong><em>P</em> 沒有對映異構體</strong>。<em>P</em> 分子中所有碳原子均沒有同時連接四個不同的原子或基團（即不存在手性碳原子；C1 連兩個 H，C2 與 C3 為雙鍵碳只連三個基團，C4 連三個 H）。</li>
+            </ol>
+          </details>
+        </div>
+
+        <div class="pitfall-card">
+          <span class="tag-chip err">常規錯處診斷 43</span>
+          <h3 class="sub-heading" style="margin-top:var(--space-xs);">立體異構三大常見失分點</h3>
+          <ul class="clean-list">
+            <li><strong>錯處 1：只寫「因為含有碳-碳雙鍵」就斷定有順-反異構</strong><br>
+              例：<code>CH<sub>2</sub>=CHCH<sub>2</sub>CH<sub>3</sub></code>（丁-1-烯）雖有雙鍵，但 C1 連了兩個相同的 H 原子，對調後仍是同一分子！必須補全「<strong>且每個雙鍵碳原子均連接兩個不同的原子或基團</strong>」。</li>
+            <li><strong>錯處 2：對映異構體的 3D 楔形圖（Wedge-Dash）畫法不規範</strong><br>
+              在 DSE 繪畫一對對映異構體時，兩條普通實線應在同一平面內成 V 形，一個<strong>實心楔形（指向紙面外）</strong>及一個<strong>虛線楔形（指向紙面內）</strong>須位於同側伸出，且切記<strong>不可畫錯連接原子</strong>（如將 <code>–CH<sub>2</sub>CH<sub>3</sub></code> 的鍵連到 H 而不是 C 上）。</li>
+            <li><strong>錯處 3：稱外消旋混合物具有光學活性</strong><br>
+              等摩爾的兩個對映異構體混合物（外消旋混合物）會令偏振光向右及向左旋轉相同角度而<strong>互相抵消</strong>，因此<strong>沒有光學活性</strong>。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- CHAPTER 44 -->
+    <!-- ===================================================== -->
+    <section id="ch44" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">第 44 章</span>
+          <span class="dossier-meta">各種官能基的典型化學反應 · 反應機構規律與鑑別</span>
+        </div>
+        <button type="button" class="btn btn-mastery" id="mastery-btn-44" onclick="toggleMastery(44)">標記為已溫習</button>
+      </div>
+      <div>
+        <h2 class="section-heading">掌握試劑選擇性、氧化還原梯級與水解產物差異</h2>
+        <p class="section-deck">從一級、二級、三級醇的氧化分流，到 LiAlH<sub>4</sub> 與 NaBH<sub>4</sub> 的還原極限，精準掌握八類官能基的反應條件與現象。</p>
+      </div>
+
+      <!-- Summary Table of Reactions -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>官能基 / 反應物</th>
+              <th>反應類型</th>
+              <th>試劑與條件</th>
+              <th>主要生成物與關鍵規則</th>
+              <th>可觀察變化</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>烷烴</strong> (R–H)</td>
+              <td>取代反應</td>
+              <td>Cl<sub>2</sub> 或 Br<sub>2</sub>（溶於有機溶劑），紫外光 / 漫射陽光</td>
+              <td>鹵烷 + HX（產物常為多取代混合物）</td>
+              <td>黃綠色 Cl<sub>2</sub> / 紅棕色 Br<sub>2</sub> 褪色；生成白霧 (HCl/HBr)</td>
+            </tr>
+            <tr>
+              <td><strong>烯烴</strong> (C=C)</td>
+              <td>加成反應</td>
+              <td>H<sub>2</sub> (Ni/Pt, 加熱) / Br<sub>2</sub>(有機溶劑) / HX(g)</td>
+              <td>烷烴 / 二鹵烷 / 鹵烷（不對稱烯烴 + HX 遵從<strong>馬科尼科夫規則</strong>）</td>
+              <td>橙棕色 Br<sub>2</sub> 溶於 CH<sub>3</sub>CCl<sub>3</sub> 迅速褪色</td>
+            </tr>
+            <tr>
+              <td><strong>鹵烷</strong> (R–X)</td>
+              <td>取代反應</td>
+              <td>NaOH(aq) 或 KOH(aq)，加熱回流</td>
+              <td>醇 + X<sup>−</sup>(aq)</td>
+              <td>酸化後加 AgNO<sub>3</sub>(aq) 可見 AgX 沉澱</td>
+            </tr>
+            <tr>
+              <td><strong>醇</strong> (1° / 2° / 3°)</td>
+              <td>取代 / 脫水 / 氧化</td>
+              <td>HX 或 PX<sub>3</sub>；濃 H<sub>2</sub>SO<sub>4</sub> 加熱（脫水）；K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>/H<sup>+</sup>(aq)</td>
+              <td>1°醇溫和蒸餾→醛；過量回流→羧酸；2°醇→酮；<strong>3°醇不氧化</strong></td>
+              <td>氧化反應：酸化重鉻酸鉀溶液<strong>由橙色變為綠色</strong></td>
+            </tr>
+            <tr>
+              <td><strong>醛</strong> (–CHO)</td>
+              <td>氧化 / 還原</td>
+              <td>氧化：K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>/H<sup>+</sup> 加熱；還原：NaBH<sub>4</sub>(aq) 或 LiAlH<sub>4</sub></td>
+              <td>氧化 → 羧酸；還原 → 1°醇（托倫斯試劑亦可得銀鏡）</td>
+              <td>K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>/H<sup>+</sup> 橙變綠；托倫斯試劑現銀鏡</td>
+            </tr>
+            <tr>
+              <td><strong>酮</strong> (–CO–)</td>
+              <td>還原（不被 Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> 氧化）</td>
+              <td>NaBH<sub>4</sub>(aq) 或 (1) LiAlH<sub>4</sub>, 乾燥乙醚 (2) H<sup>+</sup>(aq)</td>
+              <td>還原 → 2°醇；<strong>不與酸化重鉻酸鉀反應</strong></td>
+              <td>與 K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>/H<sup>+</sup> 共熱維持橙色</td>
+            </tr>
+            <tr>
+              <td><strong>羧酸</strong> (–COOH)</td>
+              <td>還原 / 酯化 / 酰胺化</td>
+              <td>(1) LiAlH<sub>4</sub>, 乾燥乙醚 (2) H<sup>+</sup>(aq)；醇 + 濃 H<sub>2</sub>SO<sub>4</sub> 回流；NH<sub>3</sub>(aq) 後加熱</td>
+              <td>還原 → 1°醇（<strong>NaBH<sub>4</sub> 不能還原羧酸</strong>）；酯；未經取代的酰胺</td>
+              <td>加 NaHCO<sub>3</sub>(aq) 放出無色 CO<sub>2</sub> 氣泡；酯化具果香味</td>
+            </tr>
+            <tr>
+              <td><strong>酯</strong> (–COO–)</td>
+              <td>加酸 / 加鹼水解</td>
+              <td>稀 H<sub>2</sub>SO<sub>4</sub> 回流（可逆）；或 NaOH(aq) 回流（不可逆）</td>
+              <td>加酸 → 羧酸 + 醇；加鹼 → <strong>羧酸鈉鹽</strong> + 醇</td>
+              <td>不溶水的油層逐漸消失，果香味散失</td>
+            </tr>
+            <tr>
+              <td><strong>酰胺</strong> (–CONH<sub>2</sub>)</td>
+              <td>加酸 / 加鹼水解</td>
+              <td>稀 HCl/H<sub>2</sub>SO<sub>4</sub> 回流；或 NaOH(aq) 回流</td>
+              <td>加酸 → 羧酸 + NH<sub>4</sub><sup>+</sup>；加鹼 → 羧酸鈉鹽 + <strong>NH<sub>3</sub>(g)</strong></td>
+              <td>加鹼水解放出刺激性氨氣，使濕潤紅色石蕊試紙變藍</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Visual 3: Functional Group Reaction Bench -->
+      <div class="viz-stage">
+        <div>
+          <h3 class="sub-heading"><span class="index-num">互動圖解 44.1</span>官能基反應模擬試驗台（結構前後變化 + 現象判定）</h3>
+          <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">選擇反應組合，即時檢視反應前後結構變化、條件細節與可觀察現象。</p>
+        </div>
+        <div class="control-group" style="max-width:520px;">
+          <label class="control-label" for="rxn-bench-select">選擇試驗組合（反應物 ＋ 試劑及條件）：</label>
+          <select class="form-select" id="rxn-bench-select" onchange="renderRxnBench(this.value)">
+            <option value="p1_reflux">丙-1-醇 (1°醇) ＋ 過量 K₂Cr₂O₇/H⁺(aq)，加熱回流</option>
+            <option value="p1_distill">丙-1-醇 (1°醇) ＋ 適量 K₂Cr₂O₇/H⁺(aq)，加熱並立即蒸餾</option>
+            <option value="p2_ox">丙-2-醇 (2°醇) ＋ K₂Cr₂O₇/H⁺(aq)，加熱回流</option>
+            <option value="p3_ox">甲基丙-2-醇 (3°醇) ＋ K₂Cr₂O₇/H⁺(aq)，加熱</option>
+            <option value="propene_hbr">丙烯 ＋ HBr(g)（馬科尼科夫規則）</option>
+            <option value="acid_red">丙酸 ＋ (1) LiAlH₄，乾燥乙醚 (2) H⁺(aq) [vs NaBH₄]</option>
+            <option value="ester_alk">乙酸乙酯 ＋ NaOH(aq)，加熱回流</option>
+            <option value="amide_alk">丙酰胺 ＋ NaOH(aq)，加熱回流</option>
+          </select>
+        </div>
+        <div class="svg-box" id="rxn-bench-svg"></div>
+        <div id="rxn-bench-info" class="aside-box"></div>
+      </div>
+
+      <!-- Worked Example & Pitfalls Ch.44 -->
+      <div class="split-grid">
+        <div class="example-card">
+          <span class="tag-chip">精選例題 44</span>
+          <h3 class="sub-heading" style="margin-top:var(--space-xs);">官能基化學試驗推理題（源自課本實驗 61.6 / 第44章）</h3>
+          <p><strong>題目：</strong> 未知液態碳化合物 <em>X</em> 為以下五者之一：<br>
+            (i) 丁-3-烯-1-醇　(ii) 丁-2-醇　(iii) 甲基丙-2-醇　(iv) 丁酸　(v) 丁醛<br>
+            進行四項試驗結果如下：<br>
+            • 試驗 1：與托倫斯試劑輕微加熱 → <strong>陰性結果（無銀鏡）</strong><br>
+            • 試驗 2：以 Br<sub>2</sub>(溶於有機溶劑) 測試 → <strong>陰性結果（不褪色）</strong><br>
+            • 試驗 3：以 NaHCO<sub>3</sub>(aq) 測試 → <strong>陰性結果（無氣泡）</strong><br>
+            • 試驗 4：與酸化重鉻酸鉀溶液輕微加熱 → <strong>陽性結果（溶液由橙色變綠色）</strong><br>
+            推斷 <em>X</em> 是哪一個化合物，並解釋每步排除理由。</p>
+          <details class="step-reveal">
+            <summary>展開完整推理步驟</summary>
+            <ol style="padding-left:1.25rem; margin:var(--space-xs) 0;">
+              <li>由試驗 1 得陰性結果，<em>X</em> 不含醛基，因此排除 <strong>(v) 丁醛</strong>。</li>
+              <li>由試驗 2 得陰性結果，<em>X</em> 不含 C=C 雙鍵，因此排除 <strong>(i) 丁-3-烯-1-醇</strong>。</li>
+              <li>由試驗 3 得陰性結果，<em>X</em> 不含羧基 <code>–COOH</code>，因此排除 <strong>(iv) 丁酸</strong>。</li>
+              <li>由試驗 4 橙變綠得陽性結果，<em>X</em> 可被酸化重鉻酸鉀氧化（須為 1°醇、2°醇或醛）。已知不是醛，而 <strong>(iii) 甲基丙-2-醇為三級醇（3°醇）</strong>，不能被酸化重鉻酸鉀氧化，故排除 (iii)。因此 <em>X</em> 必為 <strong>(ii) 丁-2-醇</strong>（二級醇）。</li>
+            </ol>
+          </details>
+        </div>
+
+        <div class="pitfall-card">
+          <span class="tag-chip err">常規錯處診斷 44</span>
+          <h3 class="sub-heading" style="margin-top:var(--space-xs);">試劑條件與反應產物高頻錯誤</h3>
+          <ul class="clean-list">
+            <li><strong>錯處 1：用 NaBH<sub>4</sub> 還原羧酸或酯</strong><br>
+              NaBH<sub>4</sub> 還原力較弱，<strong>只能還原醛和酮</strong>！要把羧酸還原成一級醇，必須使用強還原劑 <strong>(1) LiAlH<sub>4</sub> 溶於乾燥乙醚，(2) 稀酸 H<sup>+</sup>(aq)</strong>（不可在水中直接用 LiAlH<sub>4</sub>，否則會劇烈反應放出 H<sub>2</sub> 並失效）。</li>
+            <li><strong>錯處 2：混淆一級醇製備醛的裝置條件</strong><br>
+              寫出將丙-1-醇氧化成丙醛的條件時，若寫「加熱回流」，丙醛會繼續被氧化成丙酸！必須寫「<strong>加入適量酸化重鉻酸鉀溶液，加熱並立即蒸餾出產物</strong>」（利用醛沸點較醇低、先蒸出的特性）。</li>
+            <li><strong>錯處 3：不對稱烯烴與 HX 加成忘記判斷主產物</strong><br>
+              丙烯 + HBr 的主要產物是 <strong>2-溴丙烷</strong>而非 1-溴丙烷（馬科尼科夫規則：H 優先加在原本連有較多 H 原子的雙鍵碳 C1 上）。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- CHAPTER 45 -->
+    <!-- ===================================================== -->
+    <section id="ch45" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">第 45 章</span>
+          <span class="dossier-meta">碳化合物的相互轉化 · 合成路線設計、提純與產率</span>
+        </div>
+        <button type="button" class="btn btn-mastery" id="mastery-btn-45" onclick="toggleMastery(45)">標記為已溫習</button>
+      </div>
+      <div>
+        <h2 class="section-heading">逆合成分析與官能基網絡：打通多步有機轉化路線</h2>
+        <p class="section-deck">將孤立的單步反應串聯成有機合成網絡。點擊下圖任何節點或預設合成路線，即場預覽每步試劑、反應條件與轉換訣竅。</p>
+      </div>
+
+      <!-- Interactive Visual 4: Organic Synthesis Network SVG -->
+      <div class="viz-stage">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <div>
+            <h3 class="sub-heading"><span class="index-num">互動圖解 45.1</span>Topic 11 全域有機反應路線圖 (點擊節點或路線)</h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">選取經典多步合成路線，或點擊圖中轉化步驟標籤查閱精確試劑與條件。</p>
+          </div>
+          <div class="viz-toolbar">
+            <button type="button" class="btn btn-secondary active" id="route-btn-all" onclick="highlightRoute('all')">顯示全部網絡</button>
+            <button type="button" class="btn btn-secondary" id="route-btn-ester" onclick="highlightRoute('ester')">路線 A：烷烴 → 酯</button>
+            <button type="button" class="btn btn-secondary" id="route-btn-shift" onclick="highlightRoute('shift')">路線 B：1°醇 → 2°醇 (移位)</button>
+            <button type="button" class="btn btn-secondary" id="route-btn-amide" onclick="highlightRoute('amide')">路線 C：烯烴 → 酰胺</button>
+          </div>
+        </div>
+
+        <div class="svg-box">
+          <svg id="reaction-map-svg" viewBox="0 0 820 390" width="800" height="380" role="img" aria-label="課題十一有機反應路線網絡圖">
+            <defs>
+              <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--on-surface-variant)"/>
+              </marker>
+              <marker id="arrow-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-4)"/>
+              </marker>
+            </defs>
+
+            <!-- Background zone labels -->
+            <rect x="14" y="14" width="230" height="362" rx="6" fill="var(--surface-container)" opacity="0.55"/>
+            <text x="26" y="34" font-size="11" font-weight="700" fill="var(--on-surface-variant)">烴類與鹵代骨架</text>
+            <rect x="264" y="14" width="310" height="362" rx="6" fill="var(--surface-container)" opacity="0.55"/>
+            <text x="276" y="34" font-size="11" font-weight="700" fill="var(--on-surface-variant)">氧化還原核心梯級 (醇 / 醛 / 酮 / 酸)</text>
+            <rect x="594" y="14" width="212" height="362" rx="6" fill="var(--surface-container)" opacity="0.55"/>
+            <text x="606" y="34" font-size="11" font-weight="700" fill="var(--on-surface-variant)">羧酸衍生物</text>
+
+            <!-- ARROWS / PATHWAYS -->
+            <!-- Alkane -> Haloalkane -->
+            <g id="edge-alk-halo" class="rxn-node-btn" onclick="inspectEdge('alk-halo')">
+              <line x1="125" y1="108" x2="125" y2="164" stroke="var(--on-surface-variant)" stroke-width="2" marker-end="url(#arrow-ink)"/>
+              <rect x="34" y="122" width="84" height="22" rx="3" fill="var(--background)" stroke="var(--outline-variant)"/>
+              <text x="76" y="137" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-surface)">Cl₂, UV光</text>
+            </g>
+
+            <!-- Alkene -> Alkane -->
+            <g id="edge-ene-alk" class="rxn-node-btn" onclick="inspectEdge('ene-alk')">
+              <line x1="125" y1="292" x2="125" y2="112" stroke="var(--on-surface-variant)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow-ink)"/>
+              <rect x="18" y="232" width="70" height="22" rx="3" fill="var(--background)" stroke="var(--outline-variant)"/>
+              <text x="53" y="247" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--on-surface)">H₂, Ni, Δ</text>
+            </g>
+
+            <!-- Alkene <-> Haloalkane -->
+            <g id="edge-ene-halo" class="rxn-node-btn" onclick="inspectEdge('ene-halo')">
+              <line x1="138" y1="292" x2="138" y2="230" stroke="var(--on-surface-variant)" stroke-width="2" marker-end="url(#arrow-ink)"/>
+              <rect x="144" y="248" width="90" height="22" rx="3" fill="var(--background)" stroke="var(--outline-variant)"/>
+              <text x="189" y="263" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-surface)">+HX (馬氏規則)</text>
+            </g>
+
+            <!-- Haloalkane <-> Alcohol -->
+            <g id="edge-halo-alc" class="rxn-node-btn" onclick="inspectEdge('halo-alc')">
+              <line x1="196" y1="186" x2="292" y2="186" stroke="var(--on-surface-variant)" stroke-width="2" marker-end="url(#arrow-ink)"/>
+              <line x1="292" y1="202" x2="196" y2="202" stroke="var(--on-surface-variant)" stroke-width="2" marker-end="url(#arrow-ink)"/>
+              <rect x="206" y="160" width="78" height="20" rx="3" fill="var(--background)" stroke="var(--outline-variant)"/>
+              <text x="245" y="174" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--on-surface)">NaOH(aq), Δ</text>
+              <rect x="206" y="207" width="78" height="20" rx="3" fill="var(--background)" stroke="var(--outline-variant)"/>
+              <text x="245" y="221" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--on-surface)">HX 或 PX₃</text>
+            </g>
+
+            <!-- Alcohol -> Alkene (Dehydration) & Alkene -> Alcohol? (via Haloalkane in DSE!) -->
+            <g id="edge-alc-ene" class="rxn-node-btn" onclick="inspectEdge('alc-ene')">
+              <path d="M 332 224 Q 290 318 202 318" fill="none" stroke="var(--on-surface-variant)" stroke-width="2" marker-end="url(#arrow-ink)"/>
+              <rect x="218" y="305" width="118" height="22" rx="3" fill="var(--background)" stroke="var(--outline-variant)"/>
+              <text x="277" y="320" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--on-surface)">濃H₂SO₄ / Al₂O₃, Δ</text>
+            </g>
+
+            <!-- Alcohol <-> Aldehyde/Ketone -->
+            <g id="edge-alc-carb" class="rxn-node-btn" onclick="inspectEdge('alc-carb')">
+              <line x1="360" y1="164" x2="360" y2="112" stroke="var(--on-surface-variant)" stroke-width="2" marker-end="url(#arrow-ink)"/>
+              <line x1="382" y1="112" x2="382" y2="164" stroke="var(--on-surface-variant)" stroke-width="2" marker-end="url(#arrow-ink)"/>
+              <rect x="276" y="124" width="78" height="22" rx="3" fill="var(--background)" stroke="var(--outline-variant)"/>
+              <text x="315" y="139" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--on-surface)">Cr₂O₇²⁻/H⁺ 蒸餾</text>
+              <rect x="388" y="124" width="90" height="22" rx="3" fill="var(--background)" stroke="var(--outline-variant)"/>
+              <text x="433" y="139" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--on-surface)">NaBH₄ / LiAlH₄</text>
+            </g>
+
+            <!-- Aldehyde -> Carboxylic Acid -->
+            <g id="edge-ald-acid" class="rxn-node-btn" onclick="inspectEdge('ald-acid')">
+              <line x1="438" y1="84" x2="486" y2="164" stroke="var(--on-surface-variant)" stroke-width="2" marker-end="url(#arrow-ink)"/>
+              <rect x="444" y="106" width="82" height="22" rx="3" fill="var(--background)" stroke="var(--outline-variant)"/>
+              <text x="485" y="121" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--on-surface)">Cr₂O₇²⁻/H⁺, Δ</text>
+            </g>
+
+            <!-- Alcohol <-> Carboxylic Acid -->
+            <g id="edge-alc-acid" class="rxn-node-btn" onclick="inspectEdge('alc-acid')">
+              <line x1="418" y1="186" x2="466" y2="186" stroke="var(--on-surface-variant)" stroke-width="2" marker-end="url(#arrow-ink)"/>
+              <line x1="466" y1="204" x2="418" y2="204" stroke="var(--on-surface-variant)" stroke-width="2" marker-end="url(#arrow-ink)"/>
+              <rect x="396" y="148" width="98" height="19" rx="3" fill="var(--background)" stroke="var(--outline-variant)"/>
+              <text x="445" y="161" text-anchor="middle" font-size="10" font-weight="600" fill="var(--on-surface)">Cr₂O₇²⁻/H⁺, 回流</text>
+              <rect x="394" y="218" width="112" height="22" rx="3" fill="var(--background)" stroke="var(--outline-variant)"/>
+              <text x="450" y="233" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--on-surface)">LiAlH₄, 乾醚 → H⁺</text>
+            </g>
+
+            <!-- Carboxylic Acid <-> Ester -->
+            <g id="edge-acid-ester" class="rxn-node-btn" onclick="inspectEdge('acid-ester')">
+              <line x1="564" y1="168" x2="646" y2="112" stroke="var(--on-surface-variant)" stroke-width="2" marker-end="url(#arrow-ink)"/>
+              <line x1="646" y1="126" x2="574" y2="176" stroke="var(--on-surface-variant)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow-ink)"/>
+              <rect x="572" y="102" width="96" height="22" rx="3" fill="var(--background)" stroke="var(--outline-variant)"/>
+              <text x="620" y="117" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--on-surface)">醇 + 濃H₂SO₄, Δ</text>
+            </g>
+
+            <!-- Carboxylic Acid <-> Amide -->
+            <g id="edge-acid-amide" class="rxn-node-btn" onclick="inspectEdge('acid-amide')">
+              <line x1="564" y1="212" x2="646" y2="278" stroke="var(--on-surface-variant)" stroke-width="2" marker-end="url(#arrow-ink)"/>
+              <line x1="646" y1="292" x2="564" y2="226" stroke="var(--on-surface-variant)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow-ink)"/>
+              <rect x="572" y="260" width="96" height="22" rx="3" fill="var(--background)" stroke="var(--outline-variant)"/>
+              <text x="620" y="275" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--on-surface)">NH₃(aq) 後加熱</text>
+            </g>
+
+            <!-- NODES -->
+            <g id="node-alkane">
+              <rect x="58" y="60" width="134" height="46" rx="5" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="125" y="81" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">烷烴 Alkane</text>
+              <text x="125" y="98" text-anchor="middle" font-size="10.5" fill="var(--on-surface-variant)">R–H</text>
+            </g>
+            <g id="node-halo">
+              <rect x="58" y="168" width="134" height="52" rx="5" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="125" y="191" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">鹵烷 Haloalkane</text>
+              <text x="125" y="209" text-anchor="middle" font-size="10.5" fill="var(--on-surface-variant)">R–X (Cl, Br, I)</text>
+            </g>
+            <g id="node-alkene">
+              <rect x="58" y="294" width="138" height="52" rx="5" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="127" y="317" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">烯烴 Alkene</text>
+              <text x="127" y="335" text-anchor="middle" font-size="10.5" fill="var(--on-surface-variant)">C=C</text>
+            </g>
+            <g id="node-alc">
+              <rect x="298" y="168" width="118" height="52" rx="5" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2"/>
+              <text x="357" y="191" text-anchor="middle" font-size="13" font-weight="700" fill="var(--secondary)">醇 Alcohol</text>
+              <text x="357" y="209" text-anchor="middle" font-size="10.5" fill="var(--on-surface-variant)">1° / 2° R–OH</text>
+            </g>
+            <g id="node-carb">
+              <rect x="298" y="58" width="146" height="50" rx="5" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="371" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">醛 / 酮 Carbonyl</text>
+              <text x="371" y="97" text-anchor="middle" font-size="10.5" fill="var(--on-surface-variant)">–CHO / –CO–</text>
+            </g>
+            <g id="node-acid">
+              <rect x="468" y="168" width="102" height="52" rx="5" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2"/>
+              <text x="519" y="191" text-anchor="middle" font-size="13" font-weight="700" fill="var(--secondary)">羧酸</text>
+              <text x="519" y="209" text-anchor="middle" font-size="10.5" fill="var(--on-surface-variant)">R–COOH</text>
+            </g>
+            <g id="node-ester">
+              <rect x="650" y="76" width="136" height="52" rx="5" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="718" y="99" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">酯 Ester</text>
+              <text x="718" y="117" text-anchor="middle" font-size="10.5" fill="var(--on-surface-variant)">R–COO–R′</text>
+            </g>
+            <g id="node-amide">
+              <rect x="650" y="264" width="136" height="52" rx="5" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="718" y="287" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">酰胺 Amide</text>
+              <text x="718" y="305" text-anchor="middle" font-size="10.5" fill="var(--on-surface-variant)">R–CONH₂</text>
+            </g>
+          </svg>
+        </div>
+        <div id="route-inspector" class="aside-box"></div>
+      </div>
+
+      <!-- Lab Separation & Purification strip -->
+      <div class="figure-card">
+        <h3 class="sub-heading"><span class="index-num">實驗步驟</span>有機合成產物的分離與提純四部曲</h3>
+        <div class="card-grid" style="margin-top:var(--space-sm);">
+          <div class="figure-card tight" style="background:var(--background);">
+            <div class="dossier-meta">STEP 01 · 加熱回流</div>
+            <p style="margin:var(--space-xs) 0 0;">使用直立冷凝管（水由下進上出），防止易揮發反應物及產物逸走，提高產率；加入防沸石防止爆沸。</p>
+          </div>
+          <div class="figure-card tight" style="background:var(--background);">
+            <div class="dossier-meta">STEP 02 · 分液與洗滌</div>
+            <p style="margin:var(--space-xs) 0 0;">用分液漏斗分離水層與有機層；常用 <code>NaHCO<sub>3</sub>(aq)</code> 除去殘留酸類雜質（注意經常打開活塞放氣！）。</p>
+          </div>
+          <div class="figure-card tight" style="background:var(--background);">
+            <div class="dossier-meta">STEP 03 · 乾燥與過濾</div>
+            <p style="margin:var(--space-xs) 0 0;">加入<strong>無水硫酸鎂 (MgSO<sub>4</sub>)</strong> 或<strong>無水氯化鈣 (CaCl<sub>2</sub>)</strong> 吸去有機層微量水分，然後過濾。</p>
+          </div>
+          <div class="figure-card tight" style="background:var(--background);">
+            <div class="dossier-meta">STEP 04 · 蒸餾 / 再結晶</div>
+            <p style="margin:var(--space-xs) 0 0;">液態產物以<strong>簡單或分餾蒸餾</strong>收集特定沸點餾分；固態產物（如阿士匹靈、苯甲酸）以<strong>再結晶</strong>提純。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Worked Example & Pitfalls Ch.45 -->
+      <div class="split-grid">
+        <div class="example-card">
+          <span class="tag-chip">精選例題 45</span>
+          <h3 class="sub-heading" style="margin-top:var(--space-xs);">苯甲酸苄酯轉化為苯甲酸及百分產率計算（源自課本第 45.5 節）</h3>
+          <p><strong>題目：</strong> 某學生計劃從苯甲酸苄酯 (C<sub>6</sub>H<sub>5</sub>COOCH<sub>2</sub>C<sub>6</sub>H<sub>5</sub>，相對分子質量 = 212.0) 製備苯甲酸 (C<sub>6</sub>H<sub>5</sub>COOH，相對分子質量 = 122.0)：<br>
+            苯甲酸苄酯 <span class="mono-num">→[步驟 1]</span> <em>X</em>(aq) + <em>Y</em> <span class="mono-num">→[步驟 2]</span> 苯甲酸(s)<br>
+            (a) 寫出步驟 1 及步驟 2 所需的試劑和反應條件，並寫出 <em>X</em> 和 <em>Y</em> 的名稱。<br>
+            (b) 若從 2.0 g 苯甲酸苄酯中製備出 0.6 g 苯甲酸，計算苯甲酸的百分產率。</p>
+          <details class="step-reveal">
+            <summary>展開詳細題解與計算步驟</summary>
+            <ol style="padding-left:1.25rem; margin:var(--space-xs) 0;">
+              <li><strong>步驟 1：</strong> <code>NaOH(aq)</code>，加熱回流（進行不可逆的酯的加鹼水解，使反應較加酸水解更徹底）。<br>
+                <em>X</em> 為<strong>苯甲酸鈉 (sodium benzoate)</strong>，<em>Y</em> 為<strong>苯甲醇 (benzyl alcohol)</strong>。</li>
+              <li><strong>步驟 2：</strong> 加入過量稀硫酸或稀鹽酸 <code>H<sup>+</sup>(aq)</code> 酸化（將苯甲酸根離子轉化回微溶於冷水的苯甲酸白色固體沉澱，再過濾收集）。</li>
+              <li><strong>產率計算：</strong><br>
+                苯甲酸苄酯摩爾數 = 2.0 ÷ 212.0 = <strong>9.434 × 10<sup>−3</sup> mol</strong><br>
+                由化學計量比 1 : 1，苯甲酸理論質量 = 9.434 × 10<sup>−3</sup> × 122.0 = <strong>1.151 g</strong><br>
+                百分產率 = (0.6 ÷ 1.151) × 100% = <strong>52.1%</strong></li>
+            </ol>
+          </details>
+        </div>
+
+        <div class="pitfall-card">
+          <span class="tag-chip err">常規錯處診斷 45</span>
+          <h3 class="sub-heading" style="margin-top:var(--space-xs);">合成路線設計常見陷阱</h3>
+          <ul class="clean-list">
+            <li><strong>錯處 1：將 Cl<sub>2</sub> 溶於水代替溶於有機溶劑來與烯烴加成</strong><br>
+              若把 Cl<sub>2</sub> 溶於水中（氯水），水中的次氯酸 (HOCl) 及 H<sub>2</sub>O 會參與加成，生成含 <code>–OH</code> 的副產物（2-氯乙醇），大大減低二氯烷產率！</li>
+            <li><strong>錯處 2：企圖用「HCl」取代「Cl<sub>2</sub>」進行自由基取代，或一步把醇氧化再直接回轉酯化不作分離</strong><br>
+              HCl 不能代替 Cl<sub>2</sub> 與烷烴進行取代（無光解氯自由基來源），亦不能使烯烴變成二氯烷。</li>
+            <li><strong>錯處 3：在合成設計中漏了「加稀酸酸化」或寫錯步數</strong><br>
+              用 LiAlH<sub>4</sub> 還原或鹼性水解製備羧酸時，最後一步必須加上 <code>H<sup>+</sup>(aq)</code> 才會得到電中性的醇或羧酸，否則只停留在鹽類離子狀態。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- CHAPTER 46 -->
+    <!-- ===================================================== -->
+    <section id="ch46" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">第 46 章</span>
+          <span class="dossier-meta">重要有機物質 · 阿士匹靈、清潔劑、尼龍與聚酯</span>
+        </div>
+        <button type="button" class="btn btn-mastery" id="mastery-btn-46" onclick="toggleMastery(46)">標記為已溫習</button>
+      </div>
+      <div>
+        <h2 class="section-heading">生活與工業中的大分子與藥物：結構決定功能與環境影響</h2>
+        <p class="section-deck">從阿士匹靈的雙官能基反應、肥皂與非肥皂性清潔劑的乳化去污機制，到尼龍-6,6 與 PET 聚酯的縮合聚合及水解特性。</p>
+      </div>
+
+      <!-- Interactive Visual 5: Ch46 Visual Lab (Aspirin / Micelle / Polymers) -->
+      <div class="viz-stage">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <div>
+            <h3 class="sub-heading"><span class="index-num">互動圖解 46.1</span>重要有機物質結構與機制圖解切換器</h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">切換觀察阿士匹靈反應位點、清潔劑乳化微胞三部曲及縮合聚合物的連結鍵。</p>
+          </div>
+          <div class="viz-toolbar">
+            <button type="button" class="btn btn-secondary active" id="ch46-btn-aspirin" onclick="setCh46Viz('aspirin')">阿士匹靈雙官能基</button>
+            <button type="button" class="btn btn-secondary" id="ch46-btn-micelle" onclick="setCh46Viz('micelle')">清潔劑乳化與微胞</button>
+            <button type="button" class="btn btn-secondary" id="ch46-btn-polymer" onclick="setCh46Viz('polymer')">尼龍-6,6 與 PET 縮合鍵</button>
+          </div>
+        </div>
+        <div class="svg-box" id="ch46-svg-stage"></div>
+        <div id="ch46-viz-explain" class="aside-box"></div>
+      </div>
+
+      <!-- Comparison Table: Soapy vs Soapless & Nylon vs PET -->
+      <div class="split-grid">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>比較項目</th>
+                <th>肥皂性清潔劑 (Soapy)</th>
+                <th>非肥皂性清潔劑 (Soapless)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>原料與製備</strong></td>
+                <td>天然動植物油脂 + 濃 NaOH(aq) 加熱（<strong>皂化反應</strong>）</td>
+                <td>石油副產品（如長鏈烷烴、苯）經磺化及中和製成</td>
+              </tr>
+              <tr>
+                <td><strong>親水頭部結構</strong></td>
+                <td>羧酸鈉基 <code>–COO<sup>−</sup>Na<sup>+</sup></code></td>
+                <td>通常為磺酸鈉基 <code>–SO<sub>3</sub><sup>−</sup>Na<sup>+</sup></code></td>
+              </tr>
+              <tr>
+                <td><strong>在硬水中表現</strong></td>
+                <td>與 Ca<sup>2+</sup> / Mg<sup>2+</sup> 生成不溶<strong>浮渣 (scum)</strong>，減低去污力</td>
+                <td>鈣鹽及鎂鹽均溶於水，<strong>不會形成浮渣</strong>，保持清潔力</td>
+              </tr>
+              <tr>
+                <td><strong>在酸性水中</strong></td>
+                <td>與 H<sup>+</sup> 生成不溶水長鏈羧酸，失去效力</td>
+                <td>維持離子態（不與 H<sup>+</sup> 沉澱），仍具效力</td>
+              </tr>
+              <tr>
+                <td><strong>環境問題</strong></td>
+                <td>完全可生物降解，不會造成水體泡沫積聚</td>
+                <td>支鏈型不可生物降解（造成泡沫阻氧）；含磷酸鹽助洗劑會引起<strong>富營養化 / 紅潮</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>縮合聚合物</th>
+                <th>尼龍-6,6 (Nylon-6,6)</th>
+                <th>聚對苯二甲酸乙二醇酯 (PET)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>單體 1</strong></td>
+                <td>己-1,6-二胺<br><code>H<sub>2</sub>N(CH<sub>2</sub>)<sub>6</sub>NH<sub>2</sub></code></td>
+                <td>對苯二甲酸（苯-1,4-二羧酸）<br><code>HOOC–C<sub>6</sub>H<sub>4</sub>–COOH</code></td>
+              </tr>
+              <tr>
+                <td><strong>單體 2</strong></td>
+                <td>己二酸（或己二酰氯）<br><code>HOOC(CH<sub>2</sub>)<sub>4</sub>COOH</code></td>
+                <td>乙-1,2-二醇<br><code>HOCH<sub>2</sub>CH<sub>2</sub>OH</code></td>
+              </tr>
+              <tr>
+                <td><strong>連接鍵結</strong></td>
+                <td><strong>酰胺鍵</strong> (<code>–CONH–</code>)</td>
+                <td><strong>酯鍵</strong> (<code>–COO–</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>主要特性與用途</strong></td>
+                <td>分子鏈間具強<strong>氫鍵</strong>，抗張強度高、耐磨（繩索、降落傘、牙刷毛）</td>
+                <td>質輕、透明、強度高、化學穩定性佳（膠樽、聚酯纖維衣物）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Worked Example & Pitfalls Ch.46 -->
+      <div class="split-grid">
+        <div class="example-card">
+          <span class="tag-chip">精選例題 46</span>
+          <h3 class="sub-heading" style="margin-top:var(--space-xs);">阿士匹靈水解與清潔劑微胞去污機制</h3>
+          <p><strong>題目 (a)：</strong> 為甚麼 1 mol 阿士匹靈在室溫下只與 1 mol NaHCO<sub>3</sub>(aq) 反應，但加熱時卻能與 3 mol NaOH(aq) 完全反應？<br>
+          <strong>題目 (b)：</strong> 簡述肥皂性清潔劑如何洗去沾在衣服上的油污，並寫出它在硬水中失去效力的離子方程式。</p>
+          <details class="step-reveal">
+            <summary>展開評分標準答案</summary>
+            <ol style="padding-left:1.25rem; margin:var(--space-xs) 0;">
+              <li><strong>阿士匹靈反應比：</strong><br>
+                室溫下只有<strong>羧基 (–COOH)</strong> 與 NaHCO<sub>3</sub>(aq) 進行酸鹼中和（1 : 1）。加熱時，除了羧基與 1 mol NaOH 中和外，<strong>酯基 (–OCOCH<sub>3</sub>)</strong> 亦會發生加鹼水解（消耗第 2 mol NaOH），生成乙酸鈉及水楊酸根中的<strong>酚羥基 (–OH)</strong>；由於酚具弱酸性，該酚羥基會再與第 3 mol NaOH 中和，總摩爾比為 <strong>1 : 3</strong>。</li>
+              <li><strong>清潔劑去污機制與硬水：</strong><br>
+                肥皂陰離子的<strong>疏水碳氫尾部</strong>溶入油污中，<strong>親水負電頭部 (–COO<sup>−</sup>)</strong> 則與水分子形成離子-偶極引力而朝向水相。經攪動後，油污被分割成帶負電的微小油滴（微胞），因靜電互相排斥而無法重新聚結，隨水沖走。<br>
+                硬水離子方程式：<span class="chem-eq">Ca<sup>2+</sup>(aq) + 2RCOO<sup>−</sup>(aq) → (RCOO)<sub>2</sub>Ca(s)</span></li>
+            </ol>
+          </details>
+        </div>
+
+        <div class="pitfall-card">
+          <span class="tag-chip err">常規錯處診斷 46</span>
+          <h3 class="sub-heading" style="margin-top:var(--space-xs);">第 46 章三大失分地雷</h3>
+          <ul class="clean-list">
+            <li><strong>錯處 1：把縮合聚合與加成聚合混為一談</strong><br>
+              問及「為何尼龍-6,6 屬於縮合聚合物」時，只答「由兩種單體組成」不足夠！必須答：「單體分子重複連結形成聚合物時，會<strong>同時失去（消除）細小分子（例如 H<sub>2</sub>O 或 HCl）</strong>」。</li>
+            <li><strong>錯處 2：混淆皂化反應的另一種副產物</strong><br>
+              三酸甘油酯（油脂）鹼性水解（皂化）除生成肥皂外，另一重要生成物是<strong>丙-1,2,3-三醇（甘油）</strong>，而非乙醇！</li>
+            <li><strong>錯處 3：解釋清潔劑減低表面張力時表述不清</strong><br>
+              疏水尾部排斥水分子並集中於水面，破壞水分子之間的<strong>氫鍵網絡</strong>，從而減低水的表面張力，讓水更容易潤濕織物表面。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- CROSS-CHAPTER DIAGNOSTIC QUIZ & NOTES -->
+    <!-- ===================================================== -->
+    <section id="quiz" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">綜合診斷</span>
+          <span class="dossier-meta">跨課 DSE 級常規錯處與合成能力檢測（8 題）</span>
+        </div>
+        <span class="dossier-meta">即時批改 · 附錯因解析</span>
+      </div>
+      <div>
+        <h2 class="section-heading">實戰檢驗：你避開了多少有機化學失分陷阱？</h2>
+        <p class="section-deck">以下 8 題精選自第 42 至 46 章核心概念與典型錯處。作答後系統會即時剖析選項對錯，並永久記錄你的溫習進度。</p>
+      </div>
+
+      <div id="quiz-container" style="display:grid; gap:var(--space-md);"></div>
+
+      <!-- Study Notes with API Persistence -->
+      <div class="figure-card">
+        <div class="control-group">
+          <label class="control-label" for="personal-notes">個人錯題備忘與重點筆記（自動儲存）</label>
+          <textarea class="form-textarea" id="personal-notes" placeholder="記下尚未熟習的試劑條件、IUPAC 命名易錯位或需要重溫的例題頁碼…" oninput="saveNotesDebounced()"></textarea>
+        </div>
+        <p style="margin:var(--space-xs) 0 0; font-size:0.82rem; color:var(--on-surface-variant);">資料來源參考：雅集香港中學文憑化學《課題十一：有機化學二》（cbte42 至 cbte46）及課本練習答案。</p>
+      </div>
+    </section>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =====================================================
+    // STATE MANAGEMENT (notebookAppApi)
+    // =====================================================
+    const appState = {
+      mastered: [],
+      quizAnswers: {},
+      notes: ``,
+      bpMode: `branch`,
+      isoView: `single`,
+      ch46Viz: `aspirin`,
+      routePreset: `all`
+    };
+
+    let notesTimer = null;
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+          const statusEl = document.getElementById('saved-status');
+          if (statusEl) statusEl.textContent = `進度已自動儲存`;
+        } catch (err) {
+          // Ignore transient storage errors
+        }
+      }
+    }
+
+    function updateProgressUI() {
+      const count = appState.mastered.length;
+      const countEl = document.getElementById('mastery-count');
+      const barEl = document.getElementById('mastery-bar');
+      if (countEl) countEl.textContent = `${count} / 5`;
+      if (barEl) barEl.style.width = `${(count / 5) * 100}%`;
+
+      [42, 43, 44, 45, 46].forEach(ch => {
+        const btn = document.getElementById(`mastery-btn-${ch}`);
+        if (!btn) return;
+        const done = appState.mastered.includes(ch);
+        btn.classList.toggle('mastered', done);
+        btn.textContent = done ? `已完成溫習` : `標記為已溫習`;
+      });
+
+      let score = 0;
+      QUIZ_DATA.forEach((q, idx) => {
+        if (appState.quizAnswers[idx] === q.ans) score++;
+      });
+      const scoreEl = document.getElementById('quiz-score-badge');
+      if (scoreEl) scoreEl.textContent = `${score} / ${QUIZ_DATA.length}`;
+    }
+
+    function toggleMastery(ch) {
+      const idx = appState.mastered.indexOf(ch);
+      if (idx === -1) appState.mastered.push(ch);
+      else appState.mastered.splice(idx, 1);
+      updateProgressUI();
+      persistState();
+    }
+
+    function saveNotesDebounced() {
+      const el = document.getElementById('personal-notes');
+      if (!el) return;
+      appState.notes = el.value;
+      clearTimeout(notesTimer);
+      notesTimer = setTimeout(() => {
+        persistState();
+      }, 350);
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `再按確認重設`;
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `重設進度`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `重設進度`;
+      appState.mastered = [];
+      appState.quizAnswers = {};
+      appState.notes = ``;
+      const notesEl = document.getElementById('personal-notes');
+      if (notesEl) notesEl.value = ``;
+      renderQuiz();
+      updateProgressUI();
+      persistState();
+    }
+
+    // =====================================================
+    // CH.42 VISUALIZER: BOILING POINTS & INTERMOLECULAR FORCES
+    // =====================================================
+    const BP_DATASETS = {
+      branch: {
+        items: [
+          { name: `己烷 (直鏈)`, formula: `CH₃(CH₂)₄CH₃`, bp: 69, barPct: 92, cls: `` },
+          { name: `3-甲基戊烷 (1 支鏈)`, formula: `CH₃CH₂CH(CH₃)CH₂CH₃`, bp: 63, barPct: 84, cls: `accent` },
+          { name: `2,2-二甲基丁烷 (2 支鏈)`, formula: `(CH₃)₃CCH₂CH₃`, bp: 50, barPct: 67, cls: `pine` }
+        ],
+        svg: `
+          <svg viewBox="0 0 380 215" width="370" height="210" aria-hidden="true">
+            <text x="14" y="22" font-size="12" font-weight="700" fill="var(--secondary)">直鏈接觸面積大 → 范德華力較強</text>
+            <polyline points="24,52 54,36 84,52 114,36 144,52 174,36" fill="none" stroke="var(--data-1)" stroke-width="3"/>
+            <polyline points="24,78 54,62 84,78 114,62 144,78 174,62" fill="none" stroke="var(--data-1)" stroke-width="3"/>
+            <line x1="40" y1="53" x2="40" y2="63" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="2 2"/>
+            <line x1="84" y1="55" x2="84" y2="71" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="2 2"/>
+            <line x1="128" y1="45" x2="128" y2="61" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="2 2"/>
+            <line x1="164" y1="43" x2="164" y2="59" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="2 2"/>
+            <text x="195" y="60" font-size="11.5" font-weight="600" fill="var(--on-surface)">己烷 (69 °C)</text>
+
+            <line x1="14" y1="106" x2="366" y2="106" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+            <text x="14" y="128" font-size="12" font-weight="700" fill="var(--data-3)">高度支鏈趨向球狀 → 接觸面積小</text>
+            <circle cx="62" cy="166" r="24" fill="var(--surface-container)" stroke="var(--data-3)" stroke-width="2"/>
+            <circle cx="136" cy="166" r="24" fill="var(--surface-container)" stroke="var(--data-3)" stroke-width="2"/>
+            <line x1="88" y1="166" x2="110" y2="166" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="2 2"/>
+            <text x="62" y="170" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface)">球狀</text>
+            <text x="136" y="170" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface)">球狀</text>
+            <text x="178" y="170" font-size="11.5" font-weight="600" fill="var(--on-surface)">2,2-二甲基丁烷 (50 °C)</text>
+          </svg>`,
+        explain: `<strong>關鍵推論：</strong> 同分異構烷烴的分子質量完全相同，但隨着<strong>支鏈數目增加</strong>，分子形狀越接近球體，分子之間的<strong>接觸面積減小</strong>，范德華力隨之減弱，因此沸點依次遞減（69 °C → 63 °C → 50 °C）。`
+      },
+      fg: {
+        items: [
+          { name: `丙烷 (M=44, 范德華力)`, formula: `CH₃CH₂CH₃`, bp: -42, barPct: 12, cls: `` },
+          { name: `丙醛 (M=58, 偶極-偶極)`, formula: `CH₃CH₂CHO`, bp: 49, barPct: 58, cls: `` },
+          { name: `丙-1-醇 (M=60, 單組氫鍵)`, formula: `CH₃CH₂CH₂OH`, bp: 97, barPct: 82, cls: `accent` },
+          { name: `乙酸 (M=60, 二聚物雙氫鍵)`, formula: `CH₃COOH`, bp: 118, barPct: 95, cls: `pine` }
+        ],
+        svg: `
+          <svg viewBox="0 0 380 215" width="370" height="210" aria-hidden="true">
+            <text x="14" y="22" font-size="12" font-weight="700" fill="var(--secondary)">乙酸二聚物 (Dimer)：兩個分子間氫鍵</text>
+            <!-- Left CH3-C -->
+            <text x="20" y="114" font-size="13" font-weight="700" fill="var(--on-surface)">CH₃—C</text>
+            <line x1="76" y1="100" x2="104" y2="76" stroke="var(--on-surface)" stroke-width="2"/>
+            <line x1="80" y1="105" x2="108" y2="81" stroke="var(--on-surface)" stroke-width="2"/>
+            <text x="110" y="78" font-size="13" font-weight="700" fill="var(--data-4)">O</text>
+            <line x1="78" y1="118" x2="108" y2="142" stroke="var(--on-surface)" stroke-width="2"/>
+            <text x="110" y="148" font-size="13" font-weight="700" fill="var(--data-4)">O—H</text>
+
+            <!-- Hydrogen bonds -->
+            <line x1="126" y1="74" x2="220" y2="74" stroke="var(--data-2)" stroke-width="2.5" stroke-dasharray="5 3"/>
+            <text x="173" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--tertiary)">氫鍵 (1)</text>
+            <line x1="148" y1="144" x2="242" y2="144" stroke="var(--data-2)" stroke-width="2.5" stroke-dasharray="5 3"/>
+            <text x="195" y="162" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--tertiary)">氫鍵 (2)</text>
+
+            <!-- Right C-CH3 -->
+            <text x="225" y="78" font-size="13" font-weight="700" fill="var(--data-4)">H—O</text>
+            <text x="245" y="148" font-size="13" font-weight="700" fill="var(--data-4)">O</text>
+            <line x1="258" y1="78" x2="288" y2="102" stroke="var(--on-surface)" stroke-width="2"/>
+            <line x1="258" y1="140" x2="286" y2="116" stroke="var(--on-surface)" stroke-width="2"/>
+            <line x1="262" y1="145" x2="290" y2="121" stroke="var(--on-surface)" stroke-width="2"/>
+            <text x="292" y="114" font-size="13" font-weight="700" fill="var(--on-surface)">C—CH₃</text>
+            <text x="190" y="196" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">雙氫鍵形成穩定二聚物，有效摩爾質量倍增</text>
+          </svg>`,
+        explain: `<strong>關鍵推論：</strong> 丙-1-醇與乙酸摩爾質量同為 60 g mol<sup>−1</sup>，但乙酸沸點 (118 °C) 高於丙-1-醇 (97 °C)。原因：(1) 乙酸分子藉著<strong>兩組分子間氫鍵</strong>配對形成<strong>二聚物 (dimer)</strong>，減小分子分離的傾向；(2) 羧基同時含 C=O 及 –OH，極性比醇更高。`
+      }
+    };
+
+    function setBpMode(mode) {
+      appState.bpMode = mode;
+      const b1 = document.getElementById('bp-mode-branch');
+      const b2 = document.getElementById('bp-mode-fg');
+      if (b1) b1.classList.toggle('active', mode === 'branch');
+      if (b2) b2.classList.toggle('active', mode === 'fg');
+
+      const data = BP_DATASETS[mode];
+      if (!data) return;
+
+      const barsEl = document.getElementById('bp-bars-container');
+      const svgEl = document.getElementById('bp-svg-container');
+      const expEl = document.getElementById('bp-explain');
+
+      if (barsEl) {
+        barsEl.innerHTML = data.items.map(item => `
+          <div class="bp-row">
+            <div>
+              <div style="font-weight:700; font-size:0.9rem;">${item.name}</div>
+              <div class="dossier-meta" style="font-size:0.74rem;">${item.formula}</div>
+            </div>
+            <div class="bp-track"><div class="bp-fill ${item.cls}" style="width:${item.barPct}%;"></div></div>
+            <div class="mono-num" style="text-align:right; color:var(--on-surface);">${item.bp} °C</div>
+          </div>
+        `).join('');
+      }
+      if (svgEl) svgEl.innerHTML = data.svg;
+      if (expEl) expEl.innerHTML = data.explain;
+    }
+
+    // =====================================================
+    // CH.43 VISUALIZER: STEREOISOMERISM 3D SVG
+    // =====================================================
+    const ISO_VIEWS = {
+      single: {
+        svg: `
+          <svg viewBox="0 0 680 185" width="660" height="180" aria-hidden="true">
+            <text x="16" y="24" font-size="13" font-weight="700" fill="var(--secondary)">1,2-二氯乙烷：碳-碳單鍵 (σ鍵) 可自由轉動</text>
+            <!-- Left conformation -->
+            <line x1="90" y1="100" x2="170" y2="100" stroke="var(--on-surface)" stroke-width="3"/>
+            <path d="M 122 86 A 16 16 0 1 1 122 114" fill="none" stroke="var(--data-2)" stroke-width="2" stroke-dasharray="3 2"/>
+            <line x1="90" y1="100" x2="64" y2="62" stroke="var(--data-4)" stroke-width="2.5"/>
+            <text x="52" y="56" font-size="13" font-weight="700" fill="var(--data-4)">Cl</text>
+            <line x1="90" y1="100" x2="64" y2="138" stroke="var(--on-surface)" stroke-width="2"/>
+            <text x="54" y="150" font-size="12" fill="var(--on-surface)">H</text>
+            <line x1="170" y1="100" x2="196" y2="62" stroke="var(--data-4)" stroke-width="2.5"/>
+            <text x="192" y="56" font-size="13" font-weight="700" fill="var(--data-4)">Cl</text>
+            <line x1="170" y1="100" x2="196" y2="138" stroke="var(--on-surface)" stroke-width="2"/>
+            <text x="194" y="150" font-size="12" fill="var(--on-surface)">H</text>
+            <circle cx="90" cy="100" r="10" fill="var(--on-surface)"/>
+            <circle cx="170" cy="100" r="10" fill="var(--on-surface)"/>
+
+            <text x="305" y="104" text-anchor="middle" font-size="16" font-weight="700" fill="var(--secondary)">≡  (同一分子)</text>
+
+            <!-- Right rotated conformation -->
+            <line x1="420" y1="100" x2="500" y2="100" stroke="var(--on-surface)" stroke-width="3"/>
+            <line x1="420" y1="100" x2="394" y2="62" stroke="var(--data-4)" stroke-width="2.5"/>
+            <text x="382" y="56" font-size="13" font-weight="700" fill="var(--data-4)">Cl</text>
+            <line x1="420" y1="100" x2="394" y2="138" stroke="var(--on-surface)" stroke-width="2"/>
+            <text x="384" y="150" font-size="12" fill="var(--on-surface)">H</text>
+            <line x1="500" y1="100" x2="526" y2="62" stroke="var(--on-surface)" stroke-width="2"/>
+            <text x="524" y="56" font-size="12" fill="var(--on-surface)">H</text>
+            <line x1="500" y1="100" x2="526" y2="138" stroke="var(--data-4)" stroke-width="2.5"/>
+            <text x="522" y="150" font-size="13" font-weight="700" fill="var(--data-4)">Cl</text>
+            <circle cx="420" cy="100" r="10" fill="var(--on-surface)"/>
+            <circle cx="500" cy="100" r="10" fill="var(--on-surface)"/>
+            <text x="460" y="172" text-anchor="middle" font-size="11.5" fill="var(--on-surface-variant)">轉動 180° 後原子空間排列可隨時互變</text>
+          </svg>`,
+        explain: `<strong>重點：</strong> 1,2-二氯乙烷中的 <code>C–C</code> 單鍵可於室溫下自由轉動，不會造成固定的不同空間排列，因此<strong>沒有順-反異構體</strong>。`
+      },
+      cistrans: {
+        svg: `
+          <svg viewBox="0 0 680 190" width="660" height="185" aria-hidden="true">
+            <!-- Cis -->
+            <text x="145" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="var(--data-1)">順-1,2-二氯乙烯 (cis) · 沸點 60 °C</text>
+            <line x1="105" y1="98" x2="185" y2="98" stroke="var(--on-surface)" stroke-width="2.5"/>
+            <line x1="105" y1="106" x2="185" y2="106" stroke="var(--on-surface)" stroke-width="2.5"/>
+            <line x1="105" y1="102" x2="72" y2="62" stroke="var(--data-4)" stroke-width="2.5"/>
+            <text x="58" y="56" font-size="14" font-weight="700" fill="var(--data-4)">Cl</text>
+            <line x1="185" y1="102" x2="218" y2="62" stroke="var(--data-4)" stroke-width="2.5"/>
+            <text x="216" y="56" font-size="14" font-weight="700" fill="var(--data-4)">Cl</text>
+            <line x1="105" y1="102" x2="72" y2="142" stroke="var(--on-surface)" stroke-width="2"/>
+            <text x="60" y="156" font-size="13" fill="var(--on-surface)">H</text>
+            <line x1="185" y1="102" x2="218" y2="142" stroke="var(--on-surface)" stroke-width="2"/>
+            <text x="218" y="156" font-size="13" fill="var(--on-surface)">H</text>
+            <text x="145" y="178" text-anchor="middle" font-size="11.5" fill="var(--secondary)">極性分子 (偶極矩不抵消) · 熔點 -80 °C</text>
+
+            <line x1="340" y1="18" x2="340" y2="178" stroke="var(--outline-variant)" stroke-dasharray="4 4"/>
+
+            <!-- Trans -->
+            <text x="515" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="var(--data-3)">反-1,2-二氯乙烯 (trans) · 沸點 48 °C</text>
+            <line x1="475" y1="98" x2="555" y2="98" stroke="var(--on-surface)" stroke-width="2.5"/>
+            <line x1="475" y1="106" x2="555" y2="106" stroke="var(--on-surface)" stroke-width="2.5"/>
+            <line x1="475" y1="102" x2="442" y2="62" stroke="var(--data-4)" stroke-width="2.5"/>
+            <text x="428" y="56" font-size="14" font-weight="700" fill="var(--data-4)">Cl</text>
+            <line x1="555" y1="102" x2="588" y2="62" stroke="var(--on-surface)" stroke-width="2"/>
+            <text x="588" y="56" font-size="13" fill="var(--on-surface)">H</text>
+            <line x1="475" y1="102" x2="442" y2="142" stroke="var(--on-surface)" stroke-width="2"/>
+            <text x="430" y="156" font-size="13" fill="var(--on-surface)">H</text>
+            <line x1="555" y1="102" x2="588" y2="142" stroke="var(--data-4)" stroke-width="2.5"/>
+            <text x="586" y="156" font-size="14" font-weight="700" fill="var(--data-4)">Cl</text>
+            <text x="515" y="178" text-anchor="middle" font-size="11.5" fill="var(--data-3)">非極性 (偶極矩抵消) · 晶體堆砌緊密，熔點 -50 °C</text>
+          </svg>`,
+        explain: `<strong>比較要訣：</strong> 順式因兩個高電負性氯原子位於同側，整體分子具淨偶極矩（極性較高），分子間引力較強故<strong>沸點較高 (60 °C vs 48 °C)</strong>；反式則因形狀對稱，固態時能較緊密地排列成晶格，故<strong>熔點較高 (−50 °C vs −80 °C)</strong>。`
+      },
+      enant: {
+        svg: `
+          <svg viewBox="0 0 680 205" width="660" height="200" aria-hidden="true">
+            <text x="340" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="var(--secondary)">丁-2-醇的一對對映異構體（3D 楔形實虛線投影）</text>
+            <!-- Left enantiomer -->
+            <circle cx="170" cy="112" r="14" fill="var(--chip-bg)" stroke="var(--tertiary)" stroke-width="1.5"/>
+            <text x="170" y="117" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">*C</text>
+            <!-- Up: OH -->
+            <line x1="170" y1="98" x2="170" y2="56" stroke="var(--data-4)" stroke-width="2.2"/>
+            <text x="170" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="var(--data-4)">OH</text>
+            <!-- Left-down plane: CH2CH3 -->
+            <line x1="158" y1="118" x2="105" y2="152" stroke="var(--on-surface)" stroke-width="2.2"/>
+            <text x="78" y="166" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--on-surface)">CH₂CH₃</text>
+            <!-- Wedge (front): CH3 -->
+            <polygon points="180,120 232,146 222,158" fill="var(--data-1)"/>
+            <text x="248" y="160" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--data-1)">CH₃</text>
+            <!-- Dash (back): H -->
+            <line x1="184" y1="106" x2="232" y2="92" stroke="var(--on-surface-variant)" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <text x="244" y="96" font-size="12.5" font-weight="600" fill="var(--on-surface-variant)">H</text>
+
+            <!-- Mirror Plane -->
+            <line x1="340" y1="36" x2="340" y2="188" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="6 4"/>
+            <rect x="314" y="182" width="52" height="18" rx="3" fill="var(--surface-container)"/>
+            <text x="340" y="195" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--secondary)">鏡面</text>
+
+            <!-- Right enantiomer (Mirror image) -->
+            <circle cx="510" cy="112" r="14" fill="var(--chip-bg)" stroke="var(--tertiary)" stroke-width="1.5"/>
+            <text x="510" y="117" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">*C</text>
+            <line x1="510" y1="98" x2="510" y2="56" stroke="var(--data-4)" stroke-width="2.2"/>
+            <text x="510" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="var(--data-4)">OH</text>
+            <line x1="522" y1="118" x2="575" y2="152" stroke="var(--on-surface)" stroke-width="2.2"/>
+            <text x="602" y="166" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--on-surface)">CH₂CH₃</text>
+            <polygon points="500,120 448,146 458,158" fill="var(--data-1)"/>
+            <text x="432" y="160" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--data-1)">CH₃</text>
+            <line x1="496" y1="106" x2="448" y2="92" stroke="var(--on-surface-variant)" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <text x="432" y="96" font-size="12.5" font-weight="600" fill="var(--on-surface-variant)">H</text>
+          </svg>`,
+        explain: `<strong>手性判斷：</strong> 丁-2-醇的 C2 (<code>*C</code>) 同時連有四個完全不同的基團：<code>–OH</code>、<code>–H</code>、<code>–CH<sub>3</sub></code> 及 <code>–CH<sub>2</sub>CH<sub>3</sub></code>，故具手性中心。這兩個鏡像分子不能在三維空間重疊，會使平面偏振光向相反方向旋轉相同角度。`
+      }
+    };
+
+    function setIsoView(mode) {
+      appState.isoView = mode;
+      ['single', 'cistrans', 'enant'].forEach(k => {
+        const b = document.getElementById(`iso-btn-${k}`);
+        if (b) b.classList.toggle('active', k === mode);
+      });
+      const item = ISO_VIEWS[mode];
+      if (!item) return;
+      const svgEl = document.getElementById('iso-svg-stage');
+      const expEl = document.getElementById('iso-explain');
+      if (svgEl) svgEl.innerHTML = item.svg;
+      if (expEl) expEl.innerHTML = item.explain;
+    }
+
+    // =====================================================
+    // CH.44 VISUALIZER: REACTION BENCH
+    // =====================================================
+    const RXN_BENCH_DATA = {
+      p1_reflux: {
+        reactant: `CH₃CH₂CH₂OH (丙-1-醇, 1°醇)`,
+        reagent: `過量 K₂Cr₂O₇(aq) / H⁺(aq)，加熱回流`,
+        product: `CH₃CH₂COOH (丙酸)`,
+        obs: `溶液由橙色變為綠色`,
+        eq: `CH₃CH₂CH₂OH + 2[O] → CH₃CH₂COOH + H₂O`,
+        note: `使用過量氧化劑並加熱回流時，生成的中間物丙醛不會逸出，繼續被徹底氧化為羧酸。`
+      },
+      p1_distill: {
+        reactant: `CH₃CH₂CH₂OH (丙-1-醇, 1°醇)`,
+        reagent: `適量 K₂Cr₂O₇(aq) / H⁺(aq)，加熱並立即蒸餾`,
+        product: `CH₃CH₂CHO (丙醛)`,
+        obs: `溶液由橙色變為綠色；蒸出無色液體丙醛 (b.p. 49 °C)`,
+        eq: `CH₃CH₂CH₂OH + [O] → CH₃CH₂CHO + H₂O`,
+        note: `丙醛缺乏氫鍵，沸點 (49 °C) 遠低於丙-1-醇 (97 °C)，因此一旦生成即氣化並被冷凝蒸出，防止進一步氧化。`
+      },
+      p2_ox: {
+        reactant: `CH₃CH(OH)CH₃ (丙-2-醇, 2°醇)`,
+        reagent: `K₂Cr₂O₇(aq) / H⁺(aq)，加熱回流`,
+        product: `CH₃COCH₃ (丙酮)`,
+        obs: `溶液由橙色變為綠色`,
+        eq: `CH₃CH(OH)CH₃ + [O] → CH₃COCH₃ + H₂O`,
+        note: `二級醇只可被氧化成酮；由於酮的羰基碳上沒有氫原子，不能再被重鉻酸鉀氧化。`
+      },
+      p3_ox: {
+        reactant: `(CH₃)₃COH (甲基丙-2-醇, 3°醇)`,
+        reagent: `K₂Cr₂O₇(aq) / H⁺(aq)，加熱`,
+        product: `沒有反應`,
+        obs: `沒有明顯變化（溶液維持橙色）`,
+        eq: `不發生氧化反應`,
+        note: `三級醇連著 –OH 的碳上沒有任何氫原子，無法經脫氫生成 C=O 雙鍵，可用來區分 3° 醇與 1°/2° 醇。`
+      },
+      propene_hbr: {
+        reactant: `CH₃CH=CH₂ (丙烯)`,
+        reagent: `HBr(g)，室溫（加成反應）`,
+        product: `CH₃CH(Br)CH₃ (2-溴丙烷，主要產物)`,
+        obs: `無色氣體反應生成液態溴代烷`,
+        eq: `CH₃CH=CH₂ + HBr → CH₃CH(Br)CH₃ (主) + CH₃CH₂CH₂Br (次)`,
+        note: `依馬科尼科夫規則：不對稱烯烴與 HX 加成時，氫原子主要加在已連接較多氫原子的雙鍵碳 (C1) 上。`
+      },
+      acid_red: {
+        reactant: `CH₃CH₂COOH (丙酸)`,
+        reagent: `(1) LiAlH₄，乾燥乙醚　(2) 稀 H⁺(aq)`,
+        product: `CH₃CH₂CH₂OH (丙-1-醇)`,
+        obs: `（注意：若改用 NaBH₄(aq)，則無反應！）`,
+        eq: `CH₃CH₂COOH + 4[H] → CH₃CH₂CH₂OH + H₂O`,
+        note: `LiAlH₄ 是極強還原劑，必須於無水乾燥乙醚中進行，再加稀酸水解把醇鹽轉為電中性的醇。`
+      },
+      ester_alk: {
+        reactant: `CH₃COOCH₂CH₃ (乙酸乙酯)`,
+        reagent: `NaOH(aq)，加熱回流（加鹼水解）`,
+        product: `CH₃COO⁻Na⁺ (乙酸鈉) ＋ CH₃CH₂OH (乙醇)`,
+        obs: `油層消失，果香味逐漸消散，變成均勻單一水層`,
+        eq: `CH₃COOCH₂CH₃ + NaOH → CH₃COONa + CH₃CH₂OH`,
+        note: `加鹼水解是不可逆反應，反應比加酸水解徹底；若目標是獲得純乙酸，需於冷卻後加入過量稀酸酸化。`
+      },
+      amide_alk: {
+        reactant: `CH₃CH₂CONH₂ (丙酰胺)`,
+        reagent: `NaOH(aq)，加熱回流（加鹼水解）`,
+        product: `CH₃CH₂COO⁻Na⁺ (丙酸鈉) ＋ NH₃(g)`,
+        obs: `釋出有刺激性氣味的無色氣體，使濕潤紅色石蕊試紙變藍`,
+        eq: `CH₃CH₂CONH₂ + NaOH → CH₃CH₂COONa + NH₃`,
+        note: `酰胺加鹼水解放出 NH₃ 氣體，這是鑑別酰胺官能基的經典反應；若改為加酸水解則生成丙酸與 NH₄⁺ 鹽。`
+      }
+    };
+
+    function renderRxnBench(key) {
+      const d = RXN_BENCH_DATA[key];
+      if (!d) return;
+      const svgEl = document.getElementById('rxn-bench-svg');
+      const infoEl = document.getElementById('rxn-bench-info');
+      if (svgEl) {
+        svgEl.innerHTML = `
+          <svg viewBox="0 0 700 130" width="680" height="126" aria-hidden="true">
+            <rect x="10" y="28" width="215" height="72" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="117" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface-variant)">反應物</text>
+            <text x="117" y="78" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--on-surface)">${d.reactant}</text>
+
+            <line x1="234" y1="64" x2="436" y2="64" stroke="var(--secondary)" stroke-width="2.5"/>
+            <polygon points="434,58 446,64 434,70" fill="var(--secondary)"/>
+            <rect x="242" y="16" width="186" height="36" rx="4" fill="var(--chip-bg)"/>
+            <text x="335" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="var(--tertiary)">${d.reagent.slice(0, 26)}</text>
+            <text x="335" y="88" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--on-surface-variant)">${d.reagent.length > 26 ? d.reagent.slice(26) : ''}</text>
+
+            <rect x="454" y="28" width="236" height="72" rx="6" fill="var(--surface-container-low)" stroke="var(--data-3)" stroke-width="2"/>
+            <text x="572" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="var(--data-3)">主要生成物</text>
+            <text x="572" y="78" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--on-surface)">${d.product}</text>
+          </svg>`;
+      }
+      if (infoEl) {
+        infoEl.innerHTML = `
+          <div><strong>化學方程式：</strong> <span class="chem-eq">${d.eq}</span></div>
+          <div style="margin-top:var(--space-xs);"><strong>可觀察變化：</strong> ${d.obs}</div>
+          <div style="margin-top:var(--space-xs); color:var(--on-surface-variant);"><strong>考點解析：</strong> ${d.note}</div>
+        `;
+      }
+    }
+
+    // =====================================================
+    // CH.45 VISUALIZER: SYNTHESIS ROUTE MAP
+    // =====================================================
+    const EDGE_DETAILS = {
+      'alk-halo': { title: `烷烴 → 鹵烷 (取代反應)`, reagent: `Cl₂ 或 Br₂（溶於有機溶劑），紫外光或漫射陽光`, tip: `產率低且會產生多取代副產物，在多步合成中僅當起點是烷烴時才迫不得已使用。` },
+      'ene-alk': { title: `烯烴 → 烷烴 (催化氫化加成)`, reagent: `H₂(g)，Ni 或 Pt 催化劑，加熱`, tip: `不飽和度消失，液態植物油氫化成固態人造牛油亦屬此類反應。` },
+      'ene-halo': { title: `烯烴 → 鹵烷 (親電加成)`, reagent: `HX(g) (例如 HBr 或 HCl)，室溫`, tip: `遵從馬科尼科夫規則：H 優先加到原本連有較多 H 原子的雙鍵碳上，是將 1-官能基轉移至 2-官能基的關鍵橋樑！` },
+      'halo-alc': { title: `鹵烷 ⇌ 醇 (取代反應)`, reagent: `正向：NaOH(aq) 加熱回流；逆向：HX 或 PX₃ (如 PCl₃ / PBr₃) 加熱`, tip: `工業或考題要把烯烴變醇時，DSE 標準合成通常寫：(1) 烯烴 + HX → 鹵烷；(2) 鹵烷 + NaOH(aq) 加熱 → 醇。` },
+      'alc-ene': { title: `醇 → 烯烴 (脫水反應)`, reagent: `過量濃硫酸 (約 170–180 °C) 或氧化鋁 Al₂O₃ (300–350 °C)`, tip: `2° 醇脫水時可能生成順-反異構烯烴混合物，是改變官能基位置的起手式。` },
+      'alc-carb': { title: `醇 ⇌ 醛 / 酮`, reagent: `氧化：K₂Cr₂O₇/H⁺(aq) 溫和加熱立即蒸餾（1°醇→醛；2°醇→酮）；還原：NaBH₄(aq) 或 LiAlH₄`, tip: `要停留在「醛」階段必須「蒸餾」，防止繼續氧化成羧酸。` },
+      'ald-acid': { title: `醛 → 羧酸 (氧化反應)`, reagent: `K₂Cr₂O₇(aq) / H⁺(aq)，加熱回流`, tip: `注意酮不能進行此步驟，只有醛可被酸化重鉻酸鉀進一步氧化成羧酸。` },
+      'alc-acid': { title: `1°醇 ⇌ 羧酸`, reagent: `氧化：過量 K₂Cr₂O₇/H⁺(aq) 加熱回流；還原：(1) LiAlH₄ 乾燥乙醚 (2) 稀 H⁺(aq)`, tip: `記牢 NaBH₄ 無法還原羧酸！只有 LiAlH₄ 才能將羧酸一步還原回一級醇。` },
+      'acid-ester': { title: `羧酸 ⇌ 酯 (酯化 / 水解)`, reagent: `酯化：醇 + 濃 H₂SO₄ 催化劑，加熱回流；水解：稀酸加熱（可逆）或 NaOH(aq) 加熱後酸化`, tip: `酯化屬可逆反應，濃硫酸兼作催化劑及吸水劑。` },
+      'acid-amide': { title: `羧酸 ⇌ 未經取代的酰胺`, reagent: `生成：先加 NH₃(aq) 中和成羧酸銨鹽，再加熱脫水；水解：稀酸或 NaOH(aq) 加熱`, tip: `考題常先用 PCl₃ 轉為酰氯再加 NH₃，或直接寫「(1) 氨水 (2) 加熱」。` }
+    };
+
+    const ROUTE_PRESETS = {
+      all: {
+        edges: [],
+        desc: `<strong>全域反應網絡總覽：</strong> 點擊圖中任何白色反應條件方框，即可查看該轉化的精確試劑與得分陷阱；或點選上方「路線 A / B / C」高亮常見多步考題路線。`
+      },
+      ester: {
+        edges: ['alk-halo', 'halo-alc', 'alc-acid', 'acid-ester'],
+        desc: `<strong>路線 A：由乙烷合成乙酸乙酯 (4 步經典設計)</strong><br>
+          1. 乙烷 <span class="mono-num">→[Cl₂, UV]</span> 氯乙烷<br>
+          2. 氯乙烷 <span class="mono-num">→[NaOH(aq), Δ]</span> 乙醇<br>
+          3. 將一半乙醇 <span class="mono-num">→[過量 Cr₂O₇²⁻/H⁺, 回流]</span> 乙酸<br>
+          4. 乙酸 ＋ 另一半乙醇 <span class="mono-num">→[濃 H₂SO₄, 回流]</span> 乙酸乙酯`
+      },
+      shift: {
+        edges: ['alc-ene', 'ene-halo', 'halo-alc'],
+        desc: `<strong>路線 B：官能基移位 — 丙-1-醇 → 丙-2-醇 (3 步技巧)</strong><br>
+          1. 丙-1-醇 <span class="mono-num">→[濃 H₂SO₄, Δ]</span> 丙烯 (脫水)<br>
+          2. 丙烯 <span class="mono-num">→[HBr(g)]</span> 2-溴丙烷 (馬科尼科夫規則主要產物)<br>
+          3. 2-溴丙烷 <span class="mono-num">→[NaOH(aq), 回流]</span> 丙-2-醇 (取代)`
+      },
+      amide: {
+        edges: ['ene-halo', 'halo-alc', 'alc-acid', 'acid-amide'],
+        desc: `<strong>路線 C：由乙烯合成乙酰胺 (4 步轉化)</strong><br>
+          1. 乙烯 <span class="mono-num">→[HCl(g)]</span> 氯乙烷<br>
+          2. 氯乙烷 <span class="mono-num">→[NaOH(aq), 回流]</span> 乙醇<br>
+          3. 乙醇 <span class="mono-num">→[過量 Cr₂O₇²⁻/H⁺, 回流]</span> 乙酸<br>
+          4. 乙酸 <span class="mono-num">→[(1) NH₃(aq) (2) 加熱]</span> 乙酰胺`
+      }
+    };
+
+    function highlightRoute(preset) {
+      appState.routePreset = preset;
+      ['all', 'ester', 'shift', 'amide'].forEach(k => {
+        const b = document.getElementById(`route-btn-${k}`);
+        if (b) b.classList.toggle('active', k === preset);
+      });
+      const activeEdges = ROUTE_PRESETS[preset] ? ROUTE_PRESETS[preset].edges : [];
+      Object.keys(EDGE_DETAILS).forEach(edgeId => {
+        const g = document.getElementById(`edge-${edgeId}`);
+        if (!g) return;
+        const isActive = activeEdges.includes(edgeId);
+        g.querySelectorAll('line, path').forEach(line => {
+          line.setAttribute('stroke', isActive ? 'var(--data-4)' : 'var(--on-surface-variant)');
+          line.setAttribute('stroke-width', isActive ? '3' : '1.8');
+          line.setAttribute('marker-end', isActive ? 'url(#arrow-active)' : 'url(#arrow-ink)');
+        });
+        g.querySelectorAll('rect').forEach(rect => {
+          rect.setAttribute('fill', isActive ? 'var(--chip-bg)' : 'var(--background)');
+          rect.setAttribute('stroke', isActive ? 'var(--data-4)' : 'var(--outline-variant)');
+        });
+      });
+      const insp = document.getElementById('route-inspector');
+      if (insp && ROUTE_PRESETS[preset]) {
+        insp.innerHTML = ROUTE_PRESETS[preset].desc;
+      }
+    }
+
+    function inspectEdge(edgeId) {
+      const info = EDGE_DETAILS[edgeId];
+      if (!info) return;
+      Object.keys(EDGE_DETAILS).forEach(id => {
+        const g = document.getElementById(`edge-${id}`);
+        if (!g) return;
+        const hit = id === edgeId;
+        g.querySelectorAll('line, path').forEach(line => {
+          line.setAttribute('stroke', hit ? 'var(--data-4)' : 'var(--on-surface-variant)');
+          line.setAttribute('stroke-width', hit ? '3' : '1.8');
+          line.setAttribute('marker-end', hit ? 'url(#arrow-active)' : 'url(#arrow-ink)');
+        });
+        g.querySelectorAll('rect').forEach(rect => {
+          rect.setAttribute('fill', hit ? 'var(--chip-bg)' : 'var(--background)');
+          rect.setAttribute('stroke', hit ? 'var(--data-4)' : 'var(--outline-variant)');
+        });
+      });
+      const insp = document.getElementById('route-inspector');
+      if (insp) {
+        insp.innerHTML = `
+          <div style="font-weight:700; color:var(--secondary);">${info.title}</div>
+          <div style="margin-top:var(--space-xs);"><strong>試劑與條件：</strong> ${info.reagent}</div>
+          <div style="margin-top:var(--space-xs); color:var(--on-surface-variant);"><strong>考場貼士：</strong> ${info.tip}</div>
+        `;
+      }
+    }
+
+    // =====================================================
+    // CH.46 VISUALIZER: ASPIRIN / MICELLE / POLYMERS
+    // =====================================================
+    const CH46_VIZ = {
+      aspirin: {
+        svg: `
+          <svg viewBox="0 0 680 190" width="660" height="185" aria-hidden="true">
+            <text x="20" y="24" font-size="13" font-weight="700" fill="var(--secondary)">阿士匹靈 (乙酰水楊酸) 的雙官能基反應位點</text>
+            <!-- Benzene ring -->
+            <polygon points="150,62 195,88 195,140 150,166 105,140 105,88" fill="none" stroke="var(--on-surface)" stroke-width="2.2"/>
+            <circle cx="150" cy="114" r="24" fill="none" stroke="var(--on-surface)" stroke-width="1.6"/>
+            <!-- Carboxylic acid at top-right -->
+            <line x1="195" y1="88" x2="245" y2="62" stroke="var(--data-1)" stroke-width="2.4"/>
+            <rect x="248" y="42" width="132" height="36" rx="4" fill="var(--surface-container)" stroke="var(--data-1)" stroke-width="1.5"/>
+            <text x="314" y="65" text-anchor="middle" font-size="13" font-weight="700" fill="var(--data-1)">–COOH (羧基)</text>
+
+            <!-- Ester at bottom-right -->
+            <line x1="195" y1="140" x2="245" y2="162" stroke="var(--data-4)" stroke-width="2.4"/>
+            <rect x="248" y="140" width="168" height="36" rx="4" fill="var(--error-bg)" stroke="var(--data-4)" stroke-width="1.5"/>
+            <text x="332" y="163" text-anchor="middle" font-size="13" font-weight="700" fill="var(--data-4)">–O–CO–CH₃ (酯基)</text>
+
+            <!-- Summary labels on right -->
+            <text x="442" y="64" font-size="12" font-weight="700" fill="var(--on-surface)">室溫＋NaHCO₃(aq)：僅此處反應 (1:1)</text>
+            <text x="442" y="148" font-size="12" font-weight="700" fill="var(--data-4)">加熱＋NaOH(aq)：酯基水解並釋出酚羥基</text>
+            <text x="442" y="168" font-size="11.5" fill="var(--on-surface-variant)">（故與過量熱 NaOH 共反應消耗 3 mol 鹼！）</text>
+          </svg>`,
+        explain: `<strong>藥物化學重點：</strong> 阿士匹靈具<strong>止痛、退熱、消炎</strong>及小劑量預防血栓塞功效。因含羧基故微酸性，可能刺激胃壁（有些配方會加入碳酸氫鈉等中和成水溶性鹽並減少刺激）。`
+      },
+      micelle: {
+        svg: `
+          <svg viewBox="0 0 680 185" width="660" height="180" aria-hidden="true">
+            <text x="20" y="22" font-size="13" font-weight="700" fill="var(--secondary)">清潔劑陰離子結構與水包油微胞 (Micelle) 乳化過程</text>
+            <!-- Single ion anatomy -->
+            <path d="M 30 96 Q 48 80 66 96 T 102 96 T 138 96" fill="none" stroke="var(--on-surface)" stroke-width="2.5"/>
+            <circle cx="152" cy="96" r="14" fill="var(--data-1)"/>
+            <text x="152" y="101" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-primary)">−</text>
+            <text x="84" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface-variant)">疏水碳氫尾部 (親油)</text>
+            <text x="152" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="var(--data-1)">親水離子頭部</text>
+
+            <!-- Step arrow -->
+            <line x1="205" y1="96" x2="255" y2="96" stroke="var(--secondary)" stroke-width="2"/>
+            <polygon points="252,91 262,96 252,101" fill="var(--secondary)"/>
+            <text x="230" y="84" text-anchor="middle" font-size="10.5" fill="var(--secondary)">攪動乳化</text>
+
+            <!-- Micelle 1 -->
+            <circle cx="355" cy="100" r="24" fill="var(--chip-bg)" stroke="var(--data-2)" stroke-width="1.5"/>
+            <text x="355" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="var(--tertiary)">油滴</text>
+            <!-- Tails & Heads around -->
+            <line x1="355" y1="76" x2="355" y2="54" stroke="var(--on-surface)" stroke-width="2"/><circle cx="355" cy="48" r="7" fill="var(--data-1)"/>
+            <line x1="355" y1="124" x2="355" y2="146" stroke="var(--on-surface)" stroke-width="2"/><circle cx="355" cy="152" r="7" fill="var(--data-1)"/>
+            <line x1="331" y1="100" x2="309" y2="100" stroke="var(--on-surface)" stroke-width="2"/><circle cx="303" cy="100" r="7" fill="var(--data-1)"/>
+            <line x1="379" y1="100" x2="401" y2="100" stroke="var(--on-surface)" stroke-width="2"/><circle cx="407" cy="100" r="7" fill="var(--data-1)"/>
+
+            <!-- Repulsion between two micelles -->
+            <text x="458" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="var(--data-4)">← 靜電排斥 →</text>
+
+            <!-- Micelle 2 -->
+            <circle cx="565" cy="100" r="24" fill="var(--chip-bg)" stroke="var(--data-2)" stroke-width="1.5"/>
+            <text x="565" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="var(--tertiary)">油滴</text>
+            <line x1="565" y1="76" x2="565" y2="54" stroke="var(--on-surface)" stroke-width="2"/><circle cx="565" cy="48" r="7" fill="var(--data-1)"/>
+            <line x1="565" y1="124" x2="565" y2="146" stroke="var(--on-surface)" stroke-width="2"/><circle cx="565" cy="152" r="7" fill="var(--data-1)"/>
+            <line x1="541" y1="100" x2="519" y2="100" stroke="var(--on-surface)" stroke-width="2"/><circle cx="513" cy="100" r="7" fill="var(--data-1)"/>
+            <line x1="589" y1="100" x2="611" y2="100" stroke="var(--on-surface)" stroke-width="2"/><circle cx="617" cy="100" r="7" fill="var(--data-1)"/>
+            <text x="460" y="175" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">微胞表面均帶負電荷，互相排斥而均勻懸浮於水中</text>
+          </svg>`,
+        explain: `<strong>乳化性質：</strong> 清潔劑為界面活性劑，能同時(1) 減低水的表面張力以潤濕表面，及(2) 形成帶負電的微胞包裹油滴，防止油滴重新聚結並隨水沖走。`
+      },
+      polymer: {
+        svg: `
+          <svg viewBox="0 0 680 185" width="660" height="180" aria-hidden="true">
+            <text x="20" y="24" font-size="13" font-weight="700" fill="var(--secondary)">縮合聚合：消除水分子形成酰胺鍵 (Nylon-6,6) 與酯鍵 (PET)</text>
+            <!-- Nylon-6,6 -->
+            <rect x="20" y="42" width="640" height="58" rx="5" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+            <text x="34" y="62" font-size="11.5" font-weight="700" fill="var(--data-1)">尼龍-6,6 重複單位 (含酰胺鍵 –CONH–)：</text>
+            <text x="34" y="86" font-size="13.5" font-family="var(--font-label)" font-weight="600" fill="var(--on-surface)">—[ NH—(CH₂)₆—NH—C(=O)—(CH₂)₄—C(=O) ]ₙ—</text>
+            <rect x="204" y="69" width="76" height="22" rx="3" fill="none" stroke="var(--data-4)" stroke-width="1.8" stroke-dasharray="3 2"/>
+
+            <!-- PET -->
+            <rect x="20" y="114" width="640" height="58" rx="5" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+            <text x="34" y="134" font-size="11.5" font-weight="700" fill="var(--data-3)">PET 聚酯重複單位 (含酯鍵 –COO–)：</text>
+            <text x="34" y="158" font-size="13.5" font-family="var(--font-label)" font-weight="600" fill="var(--on-surface)">—[ O—CH₂CH₂—O—C(=O)—(C₆H₄)—C(=O) ]ₙ—</text>
+            <rect x="190" y="141" width="74" height="22" rx="3" fill="none" stroke="var(--data-4)" stroke-width="1.8" stroke-dasharray="3 2"/>
+          </svg>`,
+        explain: `<strong>拆解單體秘訣：</strong> 遇到縮合聚合物的結構式時，只需在紅框標示的<strong>酰胺鍵 (–CO–NH–)</strong> 或<strong>酯鍵 (–CO–O–)</strong> 中間切斷 <code>C–N</code> 或 <code>C–O</code> 單鍵，於 <code>C=O</code> 加上 <code>–OH</code>（恢復為二羧酸），於 <code>N</code> 或 <code>O</code> 加上 <code>–H</code>（恢復為二胺或二醇），即可秒殺推導原單體！`
+      }
+    };
+
+    function setCh46Viz(mode) {
+      appState.ch46Viz = mode;
+      ['aspirin', 'micelle', 'polymer'].forEach(k => {
+        const b = document.getElementById(`ch46-btn-${k}`);
+        if (b) b.classList.toggle('active', k === mode);
+      });
+      const item = CH46_VIZ[mode];
+      if (!item) return;
+      const svgEl = document.getElementById('ch46-svg-stage');
+      const expEl = document.getElementById('ch46-viz-explain');
+      if (svgEl) svgEl.innerHTML = item.svg;
+      if (expEl) expEl.innerHTML = item.explain;
+    }
+
+    // =====================================================
+    // CROSS-CHAPTER INTERACTIVE QUIZ
+    // =====================================================
+    const QUIZ_DATA = [
+      {
+        ch: `第 42 章`,
+        q: `下列哪個化合物的 IUPAC 系統名稱正確？`,
+        opts: [`A. 3-氯己-1-烯-5-醇`, `B. 4-氯己-5-烯-2-醇`, `C. 3-氯己-4-烯-1-醇`, `D. 4-氯-2-羥基己-5-烯`],
+        ans: 1,
+        explain: `羥基 (–OH) 的優先次序高於碳-碳雙鍵 (C=C) 及鹵素，故必須令 –OH 的位置編號最小（C2），由此定出雙鍵在 C5–C6、氯在 C4，正確名稱為 4-氯己-5-烯-2-醇。`
+      },
+      {
+        ch: `第 42 章`,
+        q: `丁酸 (C₃H₇COOH, M = 88) 的沸點明顯高於戊-1-醇 (C₅H₁₁OH, M = 88)，最主要的原因是甚麼？`,
+        opts: [`A. 丁酸的相對分子質量較高`, `B. 丁酸的羥基數量較多`, `C. 丁酸分子藉兩組分子間氫鍵形成二聚物`, `D. 丁酸分子之間含有較強的離子鍵`],
+        ans: 2,
+        explain: `兩者摩爾質量同為 88，分子間皆有氫鍵，但羧酸分子能透過兩組氫鍵配對成二聚物 (dimer)，令分子間引力更強，需要更多能量克服。`
+      },
+      {
+        ch: `第 43 章`,
+        q: `下列哪一個烯烴能夠展示「順-反異構」？`,
+        opts: [`A. 丁-1-烯`, `B. 2-甲基丙烯`, `C. 戊-2-烯`, `D. 2-甲基丁-2-烯`],
+        ans: 2,
+        explain: `戊-2-烯 (CH₃CH=CHCH₂CH₃) 的 C2 連着 –CH₃ 與 –H，C3 連着 –CH₂CH₃ 與 –H，兩個雙鍵碳各自連有兩個不同基團，故有順-反異構。其餘三者均至少有一個雙鍵碳連着兩個相同基團（如兩個 H 或兩個 CH₃）。`
+      },
+      {
+        ch: `第 43 章`,
+        q: `某對對映異構體在實驗室中的性質比較，哪項陳述正確？`,
+        opts: [`A. 兩者的沸點不同，但熔點相同`, `B. 兩者使平面偏振光向相同方向旋轉不同角度`, `C. 兩者在非手性溶劑中的溶解度完全相同`, `D. 兩者與人體內所有酶的作用效果完全相同`],
+        ans: 2,
+        explain: `對映異構體的一般物理性質（熔點、沸點、非手性溶劑中溶解度）完全相同；僅旋光方向相反（角度相同），以及與其他手性分子（如酶）的反應不同。`
+      },
+      {
+        ch: `第 44 章`,
+        q: `下列哪一個試劑與條件能把「苯甲酸」還原為「苯甲醇」，而不會停留在苯甲醛？`,
+        opts: [`A. NaBH₄(aq)，室溫`, `B. (1) LiAlH₄ 溶於乾燥乙醚　(2) 稀 H⁺(aq)`, `C. K₂Cr₂O₇/H⁺(aq)，加熱回流`, `D. H₂(g)，Ni 催化劑，室溫`],
+        ans: 1,
+        explain: `NaBH₄ 不能還原羧酸！必須採用強還原劑 LiAlH₄ 溶於乾燥乙醚，隨後加稀酸酸化，才能把羧酸還原成一級醇。`
+      },
+      {
+        ch: `第 44 章`,
+        q: `把丙酰胺與 NaOH(aq) 一起加熱回流時，可觀察到以下哪項變化？`,
+        opts: [`A. 產生白色沉澱`, `B. 釋出無色氣泡，使石灰水變乳濁`, `C. 釋出刺激性氣味氣體，使濕潤紅色石蕊試紙變藍`, `D. 溶液由橙色變為綠色`],
+        ans: 2,
+        explain: `酰胺進行加鹼水解時，生成羧酸鈉鹽及氨氣 (NH₃)，NH₃ 為鹼性氣體，能使濕潤紅色石蕊試紙變藍。`
+      },
+      {
+        ch: `第 45 章`,
+        q: `在合成路線設計中，欲把「丙-1-醇」經最少步驟轉化為「丙-2-醇」，正確的反應順序應為：`,
+        opts: [`A. 氧化 → 還原 → 取代`, `B. 脫水 → 與 HBr 加成 → 與 NaOH(aq) 共熱取代`, `C. 與 PBr₃ 取代 → 與 NaOH(aq) 共熱`, `D. 脫水 → 催化氫化 → 氯取代`],
+        ans: 1,
+        explain: `丙-1-醇先經濃 H₂SO₄ 脫水生成丙烯，再與 HBr 加成（依馬科尼科夫規則主要生成 2-溴丙烷），最後與 NaOH(aq) 加熱取代得丙-2-醇。`
+      },
+      {
+        ch: `第 46 章`,
+        q: `有關阿士匹靈、清潔劑及 PET 聚酯的敘述，哪一項不正確？`,
+        opts: [`A. 1 mol 阿士匹靈加熱時可與 3 mol NaOH(aq) 完全反應`, `B. 肥皂性清潔劑在酸性溶液中會失去潔淨能力`, `C. 非肥皂性清潔劑在硬水中仍可有效乳化油污`, `D. PET 聚酯衣物接觸濃 NaOH(aq) 不會受破壞，因為聚酯非常惰性`],
+        ans: 3,
+        explain: `PET 分子鏈含有大量酯鍵 (–COO–)，接觸強鹼如濃 NaOH(aq) 時會發生不可逆的加鹼水解，令聚合物斷鏈破損。`
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+      container.innerHTML = QUIZ_DATA.map((item, qIdx) => {
+        const chosen = appState.quizAnswers[qIdx];
+        const answered = typeof chosen === 'number';
+        const isCorrect = answered && chosen === item.ans;
+        return `
+          <div class="quiz-item">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+              <span class="tag-chip">${item.ch} · 第 ${qIdx + 1} 題</span>
+              ${answered ? `<span class="tag-chip ${isCorrect ? 'ok' : 'err'}">${isCorrect ? '答對' : '須重溫'}</span>` : ''}
+            </div>
+            <div style="font-weight:700;">${item.q}</div>
+            <div class="quiz-options">
+              ${item.opts.map((opt, oIdx) => {
+                let cls = 'quiz-opt';
+                if (answered) {
+                  if (oIdx === item.ans) cls += ' selected-correct';
+                  else if (oIdx === chosen) cls += ' selected-wrong';
+                }
+                return `<button type="button" class="${cls}" onclick="answerQuiz(${qIdx}, ${oIdx})">${opt}</button>`;
+              }).join('')}
+            </div>
+            <div class="feedback-box ${answered ? 'show ' + (isCorrect ? 'ok' : 'err') : ''}">
+              <strong>${isCorrect ? '解答正確：' : '陷阱剖析：'}</strong>${item.explain}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function answerQuiz(qIdx, optIdx) {
+      appState.quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+      updateProgressUI();
+      persistState();
+    }
+
+    // =====================================================
+    // INITIALIZATION
+    // =====================================================
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.mastered)) appState.mastered = saved.mastered;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+            if (typeof saved.notes === 'string') appState.notes = saved.notes;
+            if (typeof saved.bpMode === 'string') appState.bpMode = saved.bpMode;
+            if (typeof saved.isoView === 'string') appState.isoView = saved.isoView;
+            if (typeof saved.ch46Viz === 'string') appState.ch46Viz = saved.ch46Viz;
+            if (typeof saved.routePreset === 'string') appState.routePreset = saved.routePreset;
+          }
+        } catch (err) {
+          // Proceed with defaults
+        }
+      }
+
+      const notesEl = document.getElementById('personal-notes');
+      if (notesEl) notesEl.value = appState.notes || ``;
+
+      setBpMode(appState.bpMode || 'branch');
+      setIsoView(appState.isoView || 'single');
+      renderRxnBench('p1_reflux');
+      highlightRoute(appState.routePreset || 'all');
+      setCh46Viz(appState.ch46Viz || 'aspirin');
+      renderQuiz();
+      updateProgressUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
