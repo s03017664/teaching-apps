@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-21T05:27:56.893Z",
+  "updatedAt": "2026-12-27T12:00:55.662Z",
   "folders": [
     "中三",
     "中四",
@@ -12,6 +12,16 @@
     "未分類"
   ],
   "items": [
+    {
+      "fileName": "親子棋館 v2.0.0 — 八合一親子棋藝 AI 對戰合集.html",
+      "originalFileName": "親子棋館 v2.0.0 — 八合一親子棋藝 AI 對戰合集.html",
+      "displayName": "親子棋館 v2.0.0 — 八合一親子棋藝 AI 對戰合集.html",
+      "folder": "互動遊戲",
+      "pinned": false,
+      "size": 236585,
+      "createdAt": "2026-12-27T12:00:54.723Z",
+      "updatedAt": "2026-12-27T12:00:54.723Z"
+    },
     {
       "fileName": "Chap 10 平衡化學反應方程式.html",
       "originalFileName": "Chap 10 平衡化學反應方程式.html",
