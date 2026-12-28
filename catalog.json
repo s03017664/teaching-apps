@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-27T12:00:55.662Z",
+  "updatedAt": "2026-12-28T12:15:52.829Z",
   "folders": [
     "中三",
     "中四",
@@ -13,14 +13,14 @@
   ],
   "items": [
     {
-      "fileName": "親子棋館 v2.0.0 — 八合一親子棋藝 AI 對戰合集.html",
-      "originalFileName": "親子棋館 v2.0.0 — 八合一親子棋藝 AI 對戰合集.html",
-      "displayName": "親子棋館 v2.0.0 — 八合一親子棋藝 AI 對戰合集.html",
+      "fileName": "FamilyChess-Portable-v5.0.1.html",
+      "originalFileName": "FamilyChess-Portable-v5.0.1.html",
+      "displayName": "FamilyChess-Portable-v5.0.1.html",
       "folder": "互動遊戲",
       "pinned": false,
-      "size": 236585,
-      "createdAt": "2026-12-27T12:00:54.723Z",
-      "updatedAt": "2026-12-27T12:00:54.723Z"
+      "size": 3682270,
+      "createdAt": "2026-12-28T12:15:52.438Z",
+      "updatedAt": "2026-12-28T12:15:52.438Z"
     },
     {
       "fileName": "Chap 10 平衡化學反應方程式.html",
@@ -391,6 +391,16 @@
       "size": 144965,
       "createdAt": "2026-11-25T08:10:40.895Z",
       "updatedAt": "2026-11-25T08:10:40.895Z"
+    },
+    {
+      "fileName": "親子棋館 v2.0.0 — 八合一親子棋藝 AI 對戰合集.html",
+      "originalFileName": "親子棋館 v2.0.0 — 八合一親子棋藝 AI 對戰合集.html",
+      "displayName": "親子棋館 v2.0.0 — 八合一親子棋藝 AI 對戰合集.html",
+      "folder": "互動遊戲",
+      "pinned": false,
+      "size": 236585,
+      "createdAt": "2026-12-27T12:00:54.723Z",
+      "updatedAt": "2026-12-27T12:00:54.723Z"
     }
   ]
 }
